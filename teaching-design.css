@@ -1,4 +1,4 @@
-/* Teaching: plain cards and navy accents, preserving course layout and navigation. */
+/* Teaching page layout and theme. */
 #teaching { --link: #0076b3; --link-dark: #005c8c; --teaching-border: #d7dde3; }
 body.theme-dark #teaching { --link: #81d2fa; --link-dark: #b9e9ff; --teaching-border: #354452; }
 #teaching .publications-heading { padding-bottom: 18px; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
@@ -30,13 +30,14 @@ body.theme-dark #teaching { --link: #81d2fa; --link-dark: #b9e9ff; --teaching-bo
 #teaching .teaching-projects > .teaching-section-heading { margin-top: 0; }
 #teaching .teaching-section-heading { color: var(--text); font-size: 1.35rem; font-weight: 650; letter-spacing: -.025em; }
 #teaching .teaching-projects-meta { font-size: .85rem; }
-.talk-list {
+.teaching-rows {
   list-style: none;
   padding: 0;
   margin: 1rem 0 0;
   border-bottom: 1px solid var(--teaching-border);
 }
-.talk-row {
+.teaching-semester + .teaching-rows { margin-top: 0; }
+.teaching-row {
   display: grid;
   grid-template-columns: 7rem minmax(0, 1fr) 5rem;
   align-items: start;
@@ -44,18 +45,18 @@ body.theme-dark #teaching { --link: #81d2fa; --link-dark: #b9e9ff; --teaching-bo
   padding: 1.15rem 0;
   border-top: 1px solid var(--teaching-border);
 }
-.talk-date {
+.teaching-row-key {
   display: flex;
   flex-direction: column;
   gap: .2rem;
   color: var(--muted);
   font-size: .78rem;
 }
-.talk-date time { color: var(--ink); font-size: .9rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-.talk-details h3 { margin: 0; color: var(--ink); font-size: 1.05rem; line-height: 1.4; }
-.talk-details p { margin: .3rem 0 0; color: var(--muted); font-size: .88rem; line-height: 1.45; }
-.talk-links { display: flex; flex-direction: column; align-items: flex-end; }
-.talk-links a {
+.teaching-row-key :is(time, strong) { color: var(--ink); font-size: .9rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.teaching-row-details h3 { margin: 0; color: var(--ink); font-size: 1.05rem; line-height: 1.4; }
+.teaching-row-details p { margin: .3rem 0 0; color: var(--muted); font-size: .88rem; line-height: 1.45; }
+.teaching-row-links { display: flex; flex-direction: column; align-items: flex-end; }
+.teaching-row-links a {
   padding: .2rem 0;
   color: var(--link);
   font-size: .85rem;
@@ -63,11 +64,11 @@ body.theme-dark #teaching { --link: #81d2fa; --link-dark: #b9e9ff; --teaching-bo
   text-decoration: underline;
   text-underline-offset: .2em;
 }
-.talk-links a:hover, .talk-links a:focus-visible { color: var(--link-dark); }
+.teaching-row-links a:hover, .teaching-row-links a:focus-visible { color: var(--link-dark); }
 @media (max-width: 650px) {
   #teaching .teaching-heading-actions { align-items: flex-start; }
   #teaching .teaching-section-heading { font-size: 1.25rem; }
-  .talk-row { grid-template-columns: minmax(0, 1fr); }
-  .talk-date { flex-direction: row; align-items: baseline; gap: .75rem; }
-  .talk-links { flex-flow: row wrap; gap: .25rem 1rem; }
+  .teaching-row { grid-template-columns: minmax(0, 1fr); }
+  .teaching-row-key { flex-direction: row; align-items: baseline; gap: .75rem; }
+  .teaching-row-links { flex-flow: row wrap; gap: .25rem 1rem; }
 }
