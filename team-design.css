@@ -106,3 +106,33 @@ body.theme-dark .team-page .profile-card { background: transparent; }
   outline-offset: 6px;
   border-radius: 5px;
 }
+
+.team-intern-year > h4 {
+  margin: 0 0 0.6rem;
+  color: var(--text);
+  font-size: 1.1rem;
+}
+
+.team-intern-seasons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 2rem;
+}
+
+.team-intern-season {
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--team-border);
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.team-intern-season > b {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+@media (max-width: 700px) {
+  .team-intern-seasons {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
