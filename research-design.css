@@ -23,6 +23,7 @@ body.theme-dark #research { --link: #81d2fa; --link-dark: #b9e9ff; }
 #research .research-method-card a,
 #research .research-recent-list h3 a { color: var(--link); font-weight: 600; text-underline-offset: 3px; }
 #research a:hover { color: var(--link-dark); }
+#research .research-reading-step a + a { margin-top: 8px; }
 #research .research-reading-details strong { font-weight: 600; }
 #research .research-interest-grid article {
   padding: 16px 0;
