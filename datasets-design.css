@@ -10,10 +10,11 @@ body .datasets-section .dataset-card { background: var(--paper); border: 1px sol
 .datasets-section .dataset-card-header h2 { color: var(--ink); font-size: 1.25rem; font-weight: 600; letter-spacing: -.015em; }
 body .datasets-section .dataset-card-header p { color: var(--muted); font-weight: 400; font-size: .86rem; line-height: 1.5; }
 .datasets-section .dataset-venue-label { background: var(--tag-publication-bg); color: var(--tag-publication-text); border: 1px solid var(--tag-publication-border); border-radius: 5px; font-size: .68rem; font-weight: 600; }
-.datasets-section .dataset-card-header > a { background: transparent; color: var(--link); border: 1px solid color-mix(in srgb, var(--line) 72%, transparent); border-radius: 6px; font-size: .8rem; font-weight: 600; box-shadow: none; }
+.datasets-section .dataset-card-header > a { background: var(--paper); color: var(--link); border: 1px solid var(--card-border, var(--line)); border-radius: 7px; font-size: .8rem; font-weight: 600; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04); transition: border-color 140ms ease, background-color 140ms ease; }
 .datasets-section .dataset-card-header > a:hover,
-.datasets-section .dataset-card-header > a:focus-visible { background: var(--panel); border-color: var(--link); box-shadow: none; }
-.datasets-section .dataset-image-grid a { border-radius: 6px; }
+.datasets-section .dataset-card-header > a:focus-visible { background: var(--control-hover-bg, #f0f9ff); border-color: var(--link); box-shadow: none; }
+.datasets-section .dataset-image-grid a { background: var(--surface-subtle, #f8fafc); border: 1px solid var(--light-line); border-radius: 8px; transition: border-color 160ms ease; }
+.datasets-section .dataset-image-grid a:hover { border-color: color-mix(in srgb, var(--link) 48%, var(--card-border)); }
 @media (max-width: 650px) {
   .datasets-section .dataset-card { padding: 14px; }
   .datasets-section .dataset-card-header { flex-wrap: wrap; gap: 12px; }

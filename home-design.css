@@ -41,6 +41,7 @@ body .home-page .home-framework-overview-link { padding: 0; background: none; bo
 .home-page .home-news .news-language-toggle button.is-active { background: #0076b3; color: #fff; }
 .home-page .home-research-videos { padding: 26px; background: #fff; border: 1px solid #dbe8ef; border-radius: 20px; }
 .home-page .home-research-videos .home-section-heading h2::before { background: #f53670; }
+.home-page .home-video-scroll { max-height: calc(84.375cqw + 4px); }
 .home-page .home-video-grid { gap: 16px; }
 .home-page .home-video-grid iframe { border-radius: 10px; }
 .home-page .home-video-actions { margin-top: 22px; }
@@ -85,23 +86,24 @@ body .home-page .home-hero { padding: 8px 0 0; background: transparent; border: 
 .home-page .home-hero-points { gap: 15px; }
 .home-page .home-vision-summary { border: 0; padding-left: 0; }
 body .home-page .home-vision-label { display: inline; margin-right: 9px; font-size: .8rem; }
-body .home-page .home-recruiting { padding: 20px 0; background: transparent; border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 0; }
-.home-page .home-recruiting .news-tag { color: var(--muted); }
-.home-page .home-recruiting h2 { font-size: 1.25rem; margin: 5px 0 7px; }
-.home-page .home-recruiting p { color: var(--text); font-size: .9rem; }
-.home-page .home-recruiting p a { color: var(--link); }
-.home-page .home-recruiting > a { color: var(--link); background: transparent; border: 1px solid #9ac9dd; padding: 9px 17px; border-radius: 7px; font-size: .85rem; font-weight: 600; }
-.home-page .home-recruiting > a:hover,
-.home-page .home-recruiting > a:focus-visible { background: #edf8fe; color: var(--link-dark); }
+body .home-page .home-recruiting { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; column-gap: 14px; row-gap: 4px; padding: 10px 0; background: transparent; border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none; }
+.home-page .home-recruiting-lead { display: inline-flex; align-items: center; gap: 9px; flex-shrink: 0; }
+.home-page .home-recruiting-lead::after { content: ''; width: 1px; height: 13px; margin-left: 4px; background: var(--line); }
+.home-page .home-recruiting .news-tag { display: inline-flex; align-items: center; color: var(--muted); font-size: .78rem; font-weight: 600; line-height: 1.3; margin: 0; padding: 0; }
+.home-page .home-recruiting h2 { font-size: .95rem; font-weight: 700; letter-spacing: -.015em; margin: 0; line-height: 1.4; color: var(--ink); }
+.home-page .home-recruiting p { margin: 0; color: var(--text); font-size: .89rem; line-height: 1.45; }
+.home-page .home-recruiting p a { color: var(--link); font-weight: 600; text-decoration: underline; text-decoration-color: rgba(0, 118, 179, 0.45); text-underline-offset: 3px; }
+.home-page .home-recruiting p a:hover,
+.home-page .home-recruiting p a:focus-visible { color: var(--link-dark); text-decoration-color: currentColor; }
 body.theme-dark .home-page .home-kicker span { color: var(--ink); }
 body.theme-dark .home-page .home-recruiting p { color: var(--text); }
 body.theme-dark .home-page .home-recruiting .news-tag { color: var(--muted); }
 body.theme-dark .home-page .home-recruiting p a { color: var(--link); }
-body.theme-dark .home-page .home-recruiting > a:hover,
-body.theme-dark .home-page .home-recruiting > a:focus-visible { background: #142e3b; }
 @media (max-width: 650px) {
   .home-page h1.home-kicker { font-size: 1.65rem; }
   .home-page .home-hero-points { gap: 13px; }
+  body .home-page .home-recruiting { padding: 10px 0; flex-direction: column; align-items: flex-start; gap: 4px; }
+  .home-page .home-recruiting-lead::after { display: none; }
 }
 body.theme-dark .home-page .home-hero,
 body.theme-dark .home-page .home-recruiting { background: transparent; }
@@ -132,18 +134,7 @@ body.theme-dark .home-page .home-news li { background: transparent; }
   margin-right: 7px;
   border-radius: 50%;
   background: #ffd21c;
-  vertical-align: 1px;
-}
-body .home-page .home-recruiting > a {
-  background: #0076b3;
-  border-color: #0076b3;
-  color: #fff;
-}
-body .home-page .home-recruiting > a:hover,
-body .home-page .home-recruiting > a:focus-visible {
-  background: #005c8c;
-  border-color: #005c8c;
-  color: #fff;
+  vertical-align: 0;
 }
 
 /* Home photo carousel: two photos remain visible at every width. */

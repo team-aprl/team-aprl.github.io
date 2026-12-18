@@ -6,7 +6,17 @@ body.theme-dark .gallery-section { --link: #81d2fa; }
 .gallery-section .gallery-year-group { border-top: 0; padding-top: 0; gap: 16px; }
 .gallery-section .gallery-year-group + .gallery-year-group { margin-top: 30px; }
 .gallery-section .gallery-year-heading { color: var(--text); font-size: 1.35rem; font-weight: 650; letter-spacing: -.025em; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
-body .gallery-section .gallery-grid figure { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; box-shadow: none; }
+body .gallery-section .gallery-grid figure {
+  background: var(--paper);
+  border: 1px solid var(--card-border, var(--line));
+  border-radius: 10px;
+  box-shadow: var(--card-shadow, none);
+  overflow: hidden;
+}
+.gallery-section .gallery-grid figure > a,
+.gallery-section .gallery-grid figure > .gallery-carousel {
+  background: var(--surface-subtle, #f8fafc);
+}
 .gallery-section .gallery-grid figure[id] { scroll-margin-top: calc(var(--sticky-utility-height, 38px) + var(--sticky-nav-height, 44px) + 24px); }
 body .gallery-section .gallery-grid figure:target {
   border-color: #e4b323;

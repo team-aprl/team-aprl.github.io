@@ -57,6 +57,10 @@ body [data-news-id="ugrp-2026-dori-excellence"] p a {
 
 /* Console-inspired crisp slate borders, subtle cell framing, and ink hierarchy on APRL's pure white canvas. */
 :root {
+  --aprl-brand: #0076b3;
+  --aprl-brand-dark: #005c8c;
+  --aprl-brand-soft: #eaf5fc;
+  --aprl-brand-ink: #082f57;
   --ink: #0f172a;
   --text: #1e293b;
   --muted: #475569;
@@ -72,6 +76,10 @@ body [data-news-id="ugrp-2026-dori-excellence"] p a {
 }
 
 body.theme-dark {
+  --aprl-brand: #38bdf8;
+  --aprl-brand-dark: #7dd3fc;
+  --aprl-brand-soft: rgba(129, 210, 250, 0.16);
+  --aprl-brand-ink: #f0f9ff;
   --ink: #f8fafc;
   --text: #e2e8f0;
   --muted: #94a3b8;
@@ -185,7 +193,6 @@ body :is(.page, #funded-projects) .language-control.language-control {
 
 body :is(
   #funded-projects .project-status-row button:not(.project-summary-label):not(.is-active),
-  #publications .publication-filter-panel button:not(.is-active):not([data-filter-group="type"]),
   #teaching .teaching-course-search,
   #teaching .teaching-toggle-all,
   .news-page .news-filter-buttons button:not(.is-active),
@@ -200,7 +207,6 @@ body :is(
 
 body :is(
   #funded-projects .project-status-row button:not(.project-summary-label).is-active,
-  #publications .publication-filter-panel button.is-active:not([data-filter-group="type"]),
   .news-page .news-filter-buttons button.is-active
 ) {
   border-radius: 8px;
@@ -209,7 +215,6 @@ body :is(
 
 body :is(
   #funded-projects .project-status-row button:not(.project-summary-label):not(.is-active),
-  #publications .publication-filter-panel button:not(.is-active):not([data-filter-group="type"]),
   #teaching .teaching-course-search,
   #teaching .teaching-toggle-all,
   .news-page .news-filter-buttons button:not(.is-active),
@@ -220,21 +225,9 @@ body :is(
   border-color: var(--link);
 }
 
-#publications .publication-filter-panel {
-  background: var(--paper);
-  border: 1px solid var(--card-border);
-  border-radius: 10px;
-  box-shadow: var(--card-shadow);
-}
-
 /* Home hero & recruiting cards: subtle depth without altering brand colors */
 .home-page .home-hero {
   border-color: #c2e3f4;
-  box-shadow: var(--card-shadow);
-}
-
-.home-page .home-recruiting {
-  border-color: #edd488;
   box-shadow: var(--card-shadow);
 }
 

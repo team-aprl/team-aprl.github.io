@@ -1,7 +1,7 @@
 (function () {
   const button = document.querySelector(".nav-toggle");
   const nav = document.querySelector("#primary-navigation");
-  const mobileQuery = window.matchMedia("(max-width: 640px)");
+  const mobileQuery = window.matchMedia("(max-width: 960px)");
   if (!button || !nav) return;
 
   function setOpen(open) {

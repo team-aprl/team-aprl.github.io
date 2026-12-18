@@ -3,23 +3,23 @@
 body.theme-dark .contact-page { --link: #81d2fa; --link-dark: #b9e9ff; }
 .contact-page .publications-heading { padding-bottom: 18px; border-bottom: 1px solid var(--line); }
 .contact-page .publications-heading h1 { letter-spacing: -.025em; }
-body .contact-page .contact-card { padding: 18px 20px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; box-shadow: none; }
+body .contact-page .contact-card { padding: 18px 20px; background: var(--paper); border: 1px solid var(--card-border, var(--line)); border-radius: 10px; box-shadow: var(--card-shadow, none); transition: border-color 160ms ease, box-shadow 160ms ease; }
+body .contact-page .contact-card:hover { border-color: var(--card-border-hover, var(--line)); box-shadow: var(--card-shadow-hover, none); }
 .contact-page .contact-card h2 { color: var(--text); font-size: 1.2rem; font-weight: 600; letter-spacing: -.015em; margin: 0 0 14px; padding-bottom: 12px; border-bottom: 1px solid var(--light-line); }
 .contact-page .contact-card dl { gap: 12px; }
 .contact-page .contact-card dt { color: var(--muted); font-size: .75rem; font-weight: 600; letter-spacing: .035em; }
 .contact-page .contact-card dd { color: var(--text); font-size: .9rem; line-height: 1.5; margin-top: 4px; }
 .contact-page .contact-card dd a { color: var(--link); font-weight: 600; }
 .contact-page .contact-card dd a:hover { color: var(--link-dark); }
-.contact-page .contact-map-placeholder iframe,
-.contact-page .contact-room-scan iframe { border-color: var(--line); border-radius: 10px; }
-.contact-page .contact-room-scan { margin-top: 28px; }
-.contact-page .contact-room-scan h2 { color: var(--text); font-size: 1.35rem; font-weight: 650; letter-spacing: -.025em; padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
+.contact-page .contact-copy-address { display: inline; padding: 2px 6px; margin: -2px -6px; border-radius: 6px; cursor: pointer; box-decoration-break: clone; -webkit-box-decoration-break: clone; transition: background-color 140ms ease, color 140ms ease; }
+.contact-page .contact-copy-address:hover { background: rgba(0, 118, 179, 0.08); color: var(--link); text-decoration: underline; text-decoration-style: dashed; text-underline-offset: 3px; text-decoration-color: rgba(0, 118, 179, 0.45); }
+.contact-page .contact-copy-address:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; background: rgba(0, 118, 179, 0.08); }
+body.theme-dark .contact-page .contact-copy-address:hover,
+body.theme-dark .contact-page .contact-copy-address:focus-visible { background: rgba(129, 210, 250, 0.14); text-decoration-color: rgba(129, 210, 250, 0.55); }
+.contact-copy-toast { position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none; padding: 4px 10px; border-radius: 999px; background: var(--aprl-brand, #0076b3); color: #ffffff; font-size: 0.78rem; font-weight: 600; line-height: 1.2; letter-spacing: 0.01em; box-shadow: 0 6px 16px rgba(0, 118, 179, 0.28); opacity: 0; transform: translate(-50%, calc(-100% + 4px)); transition: opacity 150ms ease, transform 150ms ease; }
+.contact-copy-toast.is-visible { opacity: 1; transform: translate(-50%, -100%); }
+body.theme-dark .contact-copy-toast { background: #38bdf8; color: #082f49; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45); }
+.contact-page .contact-map-placeholder iframe { border-color: var(--line); border-radius: 10px; }
 @media (max-width: 650px) {
   body .contact-page .contact-card { padding: 16px; }
-}
-
-/* Give the full tour enough room for its scene and controls. */
-.contact-page .contact-room-scan iframe { height: 760px; min-height: 620px; }
-@media (max-width: 720px) {
-  .contact-page .contact-room-scan iframe { height: 780px; }
 }

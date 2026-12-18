@@ -1,119 +1,626 @@
-/* Publications: keep the two-column cards and semantic badges. */
-#publications { --link: #0076b3; --link-dark: #005c8c; }
-body.theme-dark #publications { --link: #81d2fa; --link-dark: #b9e9ff; }
-#publications .publications-heading { padding-bottom: 16px; border-bottom: 1px solid var(--line); }
-#publications .publications-heading h1 { letter-spacing: -.025em; }
-#publications .publication-author-note > span { color: var(--muted); font-weight: 600; }
-#publications .publication-author-note em { background: transparent; border: 0; border-radius: 6px; padding: 3px 6px; }
-#publications .publication-filter-panel { background: var(--paper); border-color: color-mix(in srgb, var(--line) 82%, transparent); border-radius: 8px; gap: 8px; }
-#publications .publication-filter-panel span { color: var(--text); font-weight: 600; }
-#publications .publication-filter-panel button,
-#publications .publication-filter-panel select { border-radius: 6px; box-shadow: none; font-size: .8rem; font-weight: 600; }
-#publications .publication-filter-panel button { color: var(--link); background: var(--paper); border-color: color-mix(in srgb, var(--line) 72%, transparent); }
-#publications .publication-filter-panel > div:first-child { gap: 6px; }
-#publications .publication-filter-panel > div:first-child > span { margin-right: 2px; }
-#publications .publication-filter-panel button[data-filter-group="region"] { margin-left: 0; border-radius: 6px; }
-#publications .publication-filter-panel button.is-active { color: #fff; background: #0076b3; border-color: #0076b3; }
-#publications .publication-filter-panel button:hover { border-color: var(--link); transform: none; box-shadow: none; }
-#publications .publication-filter-panel button:focus-visible,
-#publications .publication-facets button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-#publications .publication-facets button { background: var(--paper); border-color: color-mix(in srgb, var(--line) 72%, transparent); border-radius: 6px; color: var(--text); box-shadow: none; font-size: .8rem; }
-#publications .publication-facets button.is-active { background: #0076b3; border-color: #0076b3; color: #fff; }
-#publications .publication-filter-total { background: none; border: 0; padding: 0; color: var(--muted); font-weight: 500; }
-#publications .publication-year { color: var(--text); font-size: 1.35rem; font-weight: 650; letter-spacing: -.025em; border-top: 0; padding-top: 0; padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
-#publications .publication-card { background: var(--paper); color: var(--text); border: 1px solid color-mix(in srgb, var(--line) 82%, transparent); border-radius: 8px; padding: 14px; box-shadow: none; }
-#publications .publication-card h3 { color: var(--text); font-weight: 650; line-height: 1.4; margin-top: 5px; margin-bottom: 14px; position: relative; padding-left: 12px; }
-#publications .publication-card h3::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: .2em;
-  width: 4px;
-  height: 1em;
-  border-radius: 4px;
-  background: #009fe8;
+/* Publications: editorial monochrome-first filter toolbar, collapsible venue drawer, and crisp paper cards. */
+#publications {
+  --link: #0076b3;
+  --link-dark: #005c8c;
+  --pub-brand-soft: #eaf5fc;
+  --pub-brand-ink: #082f57;
+  --pub-track-bg: #f1f5f9;
 }
-#publications .publication-meta { color: var(--muted); line-height: 1.4; }
-#publications .publication-meta b { color: var(--text); font-weight: 600; }
-#publications .publication-title-en { color: var(--muted); font-weight: 500; }
-#publications .pub-badge { border-radius: 5px; font-size: .68rem; font-weight: 600; }
-#publications .pub-badge.pub-year,
-#publications .pub-badge.badge-region-international,
-#publications .pub-badge.badge-region-domestic { color: var(--muted); background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
-#publications .publication-actions a,
-#publications .publication-actions button { color: var(--link); background: transparent; border: 1px solid color-mix(in srgb, var(--line) 72%, transparent); border-radius: 6px; font-size: .78rem; font-weight: 600; }
-#publications .publication-actions a:hover,
-#publications .publication-actions button:hover { border-color: var(--link); background: var(--panel); }
-#publications .publication-figure { border-radius: 6px; }
-/* Let titles span the card, with figures beside the details below. */
+
+body.theme-dark #publications {
+  --link: #81d2fa;
+  --link-dark: #b9e9ff;
+  --pub-brand-soft: rgba(129, 210, 250, 0.16);
+  --pub-brand-ink: #f0f9ff;
+  --pub-track-bg: #152230;
+}
+
+/* 1. Compact heading + inline author legend */
+#publications .publications-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 20px;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  border-bottom: 0;
+}
+
+#publications .publications-heading-main {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+#publications .publications-heading h1 {
+  margin: 0;
+  letter-spacing: -0.025em;
+}
+
+#publications .publication-updated {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+#publications .publications-heading .publication-author-note {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 8px;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+#publications .publications-heading .publication-author-note em {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 0;
+  font-style: normal;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+  color: var(--muted);
+}
+
+#publications .publications-heading .publication-author-note em b,
+#publications .publications-heading .publication-author-note em strong {
+  display: inline;
+  min-width: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+#publications .author-note-sep {
+  color: var(--line);
+}
+
+/* 2. Unified compact filter toolbar */
+#publications .publication-filter-panel {
+  display: grid;
+  gap: 0;
+  padding: 0;
+  margin-bottom: 20px;
+  background: var(--paper);
+  border: 1px solid var(--card-border, var(--line));
+  border-radius: 10px;
+  box-shadow: var(--card-shadow, none);
+  overflow: visible;
+}
+
+#publications .pub-toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  padding: 10px 14px;
+}
+
+#publications .pub-toolbar-primary {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--light-line);
+}
+
+#publications .pub-toolbar-secondary {
+  justify-content: space-between;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  background: var(--surface-subtle, #f8fafc);
+  border-radius: 0 0 10px 10px;
+}
+
+#publications .publication-filter-panel:has(.publication-advanced-facets:not([hidden])) .pub-toolbar-secondary {
+  border-radius: 0;
+  border-bottom: 1px solid var(--light-line);
+}
+
+#publications .pub-filter-group,
+#publications .pub-year-strip,
+#publications .pub-toolbar-utilities {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+#publications .pub-group-label {
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Segmented controls (Region & Scope) */
+#publications .pub-segment-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  background: var(--pub-track-bg);
+  border: 1px solid var(--light-line);
+  border-radius: 8px;
+}
+
+#publications .pub-segment-track button {
+  min-height: 26px;
+  padding: 3px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  box-shadow: none;
+  cursor: pointer;
+  transition: color 130ms ease, background-color 130ms ease, box-shadow 130ms ease;
+}
+
+#publications .pub-segment-track button:hover {
+  color: var(--ink);
+}
+
+#publications .pub-segment-track button.is-active {
+  background: var(--paper);
+  color: #005c8c;
+  font-weight: 700;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1);
+}
+
+body.theme-dark #publications .pub-segment-track button.is-active {
+  background: #223548;
+  color: #b9e9ff;
+}
+
+/* Type pills: monochrome slate + subtle 6px semantic color dot (no rainbow blocks!) */
+#publications .pub-chip-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+#publications .pub-chip-row button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 3px 10px;
+  background: var(--paper);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  box-shadow: none;
+  cursor: pointer;
+  transition: color 130ms ease, background-color 130ms ease, border-color 130ms ease;
+}
+
+#publications .pub-chip-row button:hover {
+  color: var(--ink);
+  border-color: var(--card-border-hover, var(--muted));
+  background: var(--surface-subtle, #f8fafc);
+}
+
+#publications .pub-chip-row button.is-active {
+  background: var(--pub-brand-soft);
+  color: var(--pub-brand-ink);
+  border-color: var(--link);
+  font-weight: 700;
+  box-shadow: 0 1px 2px rgba(0, 118, 179, 0.12);
+}
+
+body.theme-dark #publications .pub-chip-row button.is-active {
+  background: rgba(129, 210, 250, 0.16);
+  color: #f0f9ff;
+  border-color: #81d2fa;
+  box-shadow: none;
+}
+
+#publications .pub-chip-row button[data-filter-value="conference"]::before,
+#publications .pub-chip-row button[data-filter-value="journal"]::before,
+#publications .pub-chip-row button[data-filter-value="book"]::before,
+#publications .pub-chip-row button[data-filter-value="preprint"]::before,
+#publications .pub-chip-row button[data-filter-value="workshop"]::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex: 0 0 6px;
+}
+
+#publications .pub-chip-row button[data-filter-value="conference"]::before { background: #2563eb; }
+#publications .pub-chip-row button[data-filter-value="journal"]::before { background: #059669; }
+#publications .pub-chip-row button[data-filter-value="book"]::before { background: #7c3aed; }
+#publications .pub-chip-row button[data-filter-value="preprint"]::before { background: #64748b; }
+#publications .pub-chip-row button[data-filter-value="workshop"]::before { background: #d97706; }
+
+/* Inline Year strip */
+#publications .pub-year-strip .facet-buttons {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+#publications .pub-year-strip button {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  min-height: 26px;
+  padding: 2px 8px;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 130ms ease, border-color 130ms ease, color 130ms ease;
+}
+
+#publications .pub-year-strip button:hover {
+  background: var(--paper);
+  border-color: var(--line);
+}
+
+#publications .pub-year-strip button b {
+  font-weight: 500;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+#publications .pub-year-strip button .facet-count-total {
+  color: var(--muted);
+  opacity: 0.72;
+}
+
+#publications .pub-year-strip button.is-active {
+  background: var(--link);
+  color: #ffffff;
+  border-color: var(--link);
+}
+
+#publications .pub-year-strip button.is-active b,
+#publications .pub-year-strip button.is-active .facet-count-total {
+  color: rgba(255, 255, 255, 0.88);
+  opacity: 1;
+}
+
+/* Right-side utilities: count, Venues drawer toggle, Default/All/Export */
+#publications .publication-filter-total {
+  margin: 0;
+  padding: 0 4px;
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+#publications .pub-drawer-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: auto;
+  min-width: 0;
+  min-height: 27px;
+  padding: 3px 10px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  font-size: 0.77rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 130ms ease, background-color 130ms ease;
+}
+
+#publications .pub-drawer-toggle:hover,
+#publications .pub-drawer-toggle.is-open {
+  border-color: var(--link);
+  color: var(--link);
+}
+
+#publications .pub-drawer-toggle.is-open .pub-drawer-caret {
+  transform: rotate(180deg);
+}
+
+#publications .pub-drawer-toggle .pub-drawer-caret {
+  display: inline-block;
+  min-width: 0;
+  width: auto;
+  font-size: 0.72rem;
+  transition: transform 160ms ease;
+}
+
+#publications .publication-filter-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-left: 8px;
+  border-left: 1px solid var(--line);
+}
+
+#publications .publication-filter-actions button {
+  min-height: 27px;
+  padding: 3px 9px;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 130ms ease, background-color 130ms ease, border-color 130ms ease;
+}
+
+#publications .publication-filter-actions button:hover {
+  color: var(--ink);
+  background: var(--paper);
+  border-color: var(--line);
+}
+
+#publications .publication-filter-actions button[data-export-bib] {
+  color: var(--link);
+}
+
+/* 3. Collapsible Venues & Year Range drawer */
+#publications .publication-advanced-facets {
+  margin: 0;
+  padding: 12px 14px 14px;
+  display: grid;
+  gap: 10px;
+  background: var(--paper);
+  border-radius: 0 0 10px 10px;
+}
+
+#publications .publication-advanced-facets[hidden] {
+  display: none;
+}
+
+#publications .publication-advanced-facets .facet-row {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  align-items: start;
+  gap: 8px 14px;
+}
+
+#publications .publication-advanced-facets .facet-row > span {
+  padding-top: 5px;
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+#publications .publication-advanced-facets .facet-year-range {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+#publications .publication-advanced-facets .facet-year-range label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+#publications .publication-advanced-facets .facet-venue-groups {
+  display: grid;
+  gap: 8px;
+}
+
+#publications .publication-advanced-facets .facet-subgroup {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+}
+
+#publications .publication-advanced-facets .facet-subgroup em {
+  padding-top: 4px;
+  font-style: normal;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+#publications .publication-advanced-facets .facet-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+#publications .publication-advanced-facets .facet-buttons button {
+  min-height: 26px;
+  padding: 2px 9px;
+  background: var(--surface-subtle, #f8fafc);
+  color: var(--text);
+  border: 1px solid var(--light-line);
+  border-radius: 6px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: border-color 130ms ease, background-color 130ms ease, color 130ms ease;
+}
+
+#publications .publication-advanced-facets .facet-buttons button:hover {
+  background: var(--paper);
+  border-color: var(--link);
+  color: var(--ink);
+}
+
+#publications .publication-advanced-facets .facet-buttons button b {
+  font-weight: 500;
+  color: var(--muted);
+}
+
+#publications .publication-advanced-facets .facet-buttons button.is-active {
+  background: var(--link);
+  border-color: var(--link);
+  color: #ffffff;
+}
+
+#publications .publication-advanced-facets .facet-buttons button.is-active b,
+#publications .publication-advanced-facets .facet-buttons button.is-active .facet-count-total {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+#publications button:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+/* 4. Year headings & crisp publication cards */
+#publications .publication-year {
+  color: var(--ink);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  border-top: 0;
+  padding-top: 4px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 14px;
+}
+
 #publications .publication-card {
+  background: var(--paper);
+  color: var(--text);
+  border: 1px solid var(--card-border, var(--line));
+  border-radius: 10px;
+  padding: 16px 18px;
   grid-template-areas: "title title" "subtitle subtitle" "meta figure" "actions figure";
   grid-template-rows: auto auto auto 1fr;
   row-gap: 0;
 }
+
 #publications .publication-body { display: contents; }
 #publications .publication-title-row { grid-area: title; min-width: 0; }
-#publications .publication-title-en { grid-area: subtitle; min-width: 0; }
-#publications .publication-meta { grid-area: meta; min-width: 0; }
+#publications .publication-title-en { grid-area: subtitle; min-width: 0; color: var(--muted); font-weight: 500; }
+#publications .publication-meta { grid-area: meta; min-width: 0; color: var(--muted); line-height: 1.45; }
 #publications .publication-actions { grid-area: actions; align-self: start; }
-#publications .publication-figure { grid-area: figure; }
+#publications .publication-figure { grid-area: figure; border-radius: 8px; }
+
 #publications .publication-card-text-only {
   grid-template-areas: "title" "subtitle" "meta" "actions";
 }
+
+#publications .publication-card h3 {
+  color: var(--ink);
+  font-weight: 650;
+  line-height: 1.38;
+  margin-top: 6px;
+  margin-bottom: 12px;
+  position: relative;
+  padding-left: 12px;
+}
+
+#publications .publication-card h3::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.2em;
+  width: 3.5px;
+  height: 1em;
+  border-radius: 4px;
+  background: #009fe8;
+}
+
+#publications .publication-meta > span > b {
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  vertical-align: 0.06em;
+}
+
+#publications .pub-badge {
+  border-radius: 5px;
+  font-size: 0.68rem;
+  font-weight: 650;
+}
+
+#publications .pub-badge.pub-year,
+#publications .pub-badge.badge-region-international,
+#publications .pub-badge.badge-region-domestic {
+  color: var(--muted);
+  background: var(--surface-subtle, #f8fafc);
+  box-shadow: inset 0 0 0 1px var(--light-line);
+}
+
+#publications .publication-actions a,
+#publications .publication-actions button {
+  color: var(--link);
+  background: var(--paper);
+  border: 1px solid var(--card-border, var(--line));
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+#publications .publication-actions a:hover,
+#publications .publication-actions button:hover {
+  border-color: var(--link);
+  background: var(--control-hover-bg, #f0f9ff);
+}
+
+#publications .publication-card:target {
+  background: var(--paper);
+  border-color: var(--link);
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+
+@media (max-width: 780px) {
+  #publications .publication-advanced-facets .facet-row,
+  #publications .publication-advanced-facets .facet-subgroup {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+  }
+
+  #publications .publication-filter-actions {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
 @media (max-width: 640px) {
   #publications .publication-card {
     grid-template-areas: "title" "subtitle" "meta" "actions" "figure";
     grid-template-rows: auto;
+    padding: 14px;
   }
-  #publications .publication-figure { margin-top: 12px; }
-}
-#publications .publication-card:target { background: var(--paper); border-color: var(--link); outline: 2px solid var(--link); outline-offset: 3px; box-shadow: none; }
 
-/* Preserve publication-type colors in the filter controls. */
-#publications .publication-filter-panel button[data-filter-group="type"][data-filter-value="conference"] { color: var(--type-conference-text); border-color: var(--type-conference-border); }
-#publications .publication-filter-panel button[data-filter-group="type"][data-filter-value="conference"].is-active { color: #fff; background: var(--type-conference-active); border-color: var(--type-conference-active); }
-#publications .publication-filter-panel button[data-filter-group="type"][data-filter-value="journal"] { color: var(--type-journal-text); border-color: var(--type-journal-border); }
-#publications .publication-filter-panel button[data-filter-group="type"][data-filter-value="journal"].is-active { color: #fff; background: var(--type-journal-active); border-color: var(--type-journal-active); }
-#publications .publication-filter-panel button[data-filter-group="type"][data-filter-value="book"] { color: var(--type-book-text); border-color: var(--type-book-border); }
-#publications .publication-filter-panel button[data-filter-group="type"][data-filter-value="book"].is-active { color: #fff; background: var(--type-book-active); border-color: var(--type-book-active); }
-#publications .publication-filter-panel button[data-filter-group="type"][data-filter-value="preprint"] { color: var(--type-preprint-text); border-color: var(--type-preprint-border); }
-#publications .publication-filter-panel button[data-filter-group="type"][data-filter-value="preprint"].is-active { color: #fff; background: var(--type-preprint-active); border-color: var(--type-preprint-active); }
-#publications .publication-filter-panel button[data-filter-group="type"][data-filter-value="workshop"] { color: var(--type-workshop-text); border-color: var(--type-workshop-border); }
-#publications .publication-filter-panel button[data-filter-group="type"][data-filter-value="workshop"].is-active { color: #fff; background: var(--type-workshop-active); border-color: var(--type-workshop-active); }
-
-/* APRL authorship filter matches the yellow APRL publication badge. */
-#publications .publication-filter-panel button[data-filter-group="aprl"][data-filter-value="aprl"].is-active { color: #101820; background: var(--aprl-yellow); border-color: #d6a900; }
-
-/* Keep all supporting publication text as legible as the main copy. */
-#publications { --muted: var(--text); }
-#publications .publication-updated,
-#publications .publication-author-note em,
-#publications .publication-author-note em b,
-#publications .publication-author-note em strong,
-#publications .facet-row > span,
-#publications .facet-subgroup em,
-#publications .facet-subgroup em span,
-#publications .facet-year-range label,
-#publications .facet-count-total { color: var(--text); }
-#publications .publication-facets button.is-active .facet-count-total { color: #fff; }
-
-/* Section labels echo the home page's Our Vision typography. */
-#publications .publication-author-note > span,
-#publications .publication-filter-panel > div > span,
-#publications .facet-row > span {
-  color: var(--text);
-  font-size: .68rem;
-  font-weight: 700;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-}
-
-/* Match metadata labels to the small uppercase section labels. */
-#publications .publication-meta > span > b {
-  color: var(--text);
-  font-size: .68rem;
-  font-weight: 700;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  vertical-align: .08em;
+  #publications .publication-figure {
+    margin-top: 12px;
+  }
 }
