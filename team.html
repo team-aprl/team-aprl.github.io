@@ -200,13 +200,39 @@ extra_scripts:
           </article>
         </div>
 
-        <details class="team-student-programs">
+        <details class="team-student-programs" open>
           <summary>Student Programs</summary>
+          <h3>Interns</h3>
+          <section class="team-simple-list team-intern-year">
+            <div class="team-intern-year-header">
+              <h4>2027</h4>
+            </div>
+            <p class="team-intern-notice">We do not plan to recruit interns in 2027.</p>
+          </section>
           <h3 class="team-ugrp-heading"><a href="https://www.dgist.ac.kr/en_college/sub06_01.do">UGRP @ DGIST</a></h3>
-          <div class="team-simple-list">
-            <p><b>2027</b></p>
-            <p><span class="team-ugrp-project-label">Project Title</span><strong class="team-ugrp-project-title">Under discussion</strong><br /><span class="team-ugrp-project-label">Team Members</span><span class="team-ugrp-members">TBA</span></p>
-          </div>
+          <section class="team-simple-list team-intern-year team-ugrp-year">
+            <div class="team-intern-year-header">
+              <h4>2027</h4>
+            </div>
+            <div class="team-intern-table-wrap">
+              <table class="team-intern-table team-ugrp-table">
+                <thead>
+                  <tr>
+                    <th scope="col" class="col-ugrp-title">Project Title</th>
+                    <th scope="col" class="col-ugrp-members">Team Members</th>
+                    <th scope="col" class="col-ugrp-note">Note</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="col-ugrp-title"><strong class="team-ugrp-project-title">RoboRacer 2027</strong></td>
+                    <td class="col-ugrp-members">Sangmin Lee, Junho Cho, Myojeong Koh, Yeonseo Tae</td>
+                    <td class="col-ugrp-note team-intern-topic-empty">&mdash;</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
         </details>
 
         <div class="publications-heading team-members-subsection-heading">
@@ -223,33 +249,118 @@ extra_scripts:
           <summary>Student Programs</summary>
           <h3>Interns</h3>
           <section class="team-simple-list team-intern-year">
-            <h4>2026</h4>
-            <div class="team-intern-seasons">
-              <div class="team-intern-season">
-                <b>Winter</b>
-                <div><span><span id="team-member-hyeonwoo-jeong" class="team-intern-name">Hyeonwoo Jeong</span> (DGIST, Topic: DGIST Multi-session LiDAR Mapping)</span>, <span><span id="team-member-yewon-kim" class="team-intern-name">Yewon Kim</span> (DGIST, Topic: Camera-LiDAR System Calibration)</span>, <span>Ayun Lee (DGIST, Topic: Intelligent Robot Exploration)</span></div>
-              </div>
-              <div class="team-intern-season">
-                <b>Spring</b>
-                <div><span>Ayun Lee (DGIST, Topic: VLN for Exploration)</span>, <span>Hyunwoo Kim (DGIST, Topic: <a href="{{ '/publications.html' | relative_url }}?region=domestic&amp;type=conference&amp;aprl=aprl&amp;year=2026&amp;venue=icros&amp;q=RUBIK%20기반%2018개%20image%20matcher의%20geometrical%20강건성%20및%20속도-정확도%20Pareto%20Frontier%20분석#rubik-image-matcher-pareto">Image Matching</a>)</span></div>
-              </div>
-              <div class="team-intern-season">
-                <b>Summer</b>
-                <div><span><span id="team-member-ayun-lee" class="team-intern-name">Ayun Lee</span> (DGIST, Topic: <a href="{{ '/publications.html' | relative_url }}?region=domestic&amp;type=conference&amp;aprl=aprl&amp;year=2026&amp;venue=icros&amp;q=%ED%8F%89%EB%A9%B4%EB%8F%84#floorplan-point-language-grounded-navigation">Point-to-Language Grounded Navigation</a>)</span>, <span><span id="team-member-hyunwoo-kim" class="team-intern-name">Hyunwoo Kim</span> (DGIST, Topic: Image Matching Benchmark)</span>, <span><span id="team-member-mingyu-lee" class="team-intern-name">Mingyu Lee</span> (DGIST, Topic: VLM for Multi-robot Exploration)</span>, <span><span id="team-member-minseok-oh" class="team-intern-name">Minseok Oh</span> (Inha, Topic: Monocular Dense Mapping)</span></div>
-              </div>
-              <div class="team-intern-season">
-                <b>Fall</b>
-                <div><span><span id="team-member-ayun-lee-2026-fall" class="team-intern-name">Ayun Lee</span> (DGIST)</span>, <span><span id="team-member-hyunwoo-kim-2026-fall" class="team-intern-name">Hyunwoo Kim</span> (DGIST)</span>, <span>Mingyu Lee (DGIST)</span></div>
-              </div>
+            <div class="team-intern-year-header">
+              <h4>2026</h4>
+            </div>
+            <div class="team-intern-table-wrap">
+              <table class="team-intern-table">
+                <thead>
+                  <tr>
+                    <th scope="col" class="col-term">Term</th>
+                    <th scope="col" class="col-name">Name</th>
+                    <th scope="col" class="col-affiliation">Affiliation</th>
+                    <th scope="col" class="col-topic">Topic</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="team-intern-term-start">
+                    <td class="col-term" rowspan="3"><span class="team-intern-term-badge">Winter</span></td>
+                    <td class="col-name"><span id="team-member-hyeonwoo-jeong" class="team-intern-name">Hyeonwoo Jeong</span></td>
+                    <td class="col-affiliation"><span class="team-intern-affil">DGIST</span></td>
+                    <td class="col-topic">DGIST Multi-session LiDAR Mapping</td>
+                  </tr>
+                  <tr>
+                    <td class="col-name"><span id="team-member-yewon-kim" class="team-intern-name">Yewon Kim</span></td>
+                    <td class="col-affiliation"><span class="team-intern-affil">DGIST</span></td>
+                    <td class="col-topic">Camera-LiDAR System Calibration</td>
+                  </tr>
+                  <tr>
+                    <td class="col-name"><span class="team-intern-name">Ayun Lee</span></td>
+                    <td class="col-affiliation"><span class="team-intern-affil">DGIST</span></td>
+                    <td class="col-topic">Intelligent Robot Exploration</td>
+                  </tr>
+                  <tr class="team-intern-term-start">
+                    <td class="col-term" rowspan="2"><span class="team-intern-term-badge">Spring</span></td>
+                    <td class="col-name"><span class="team-intern-name">Ayun Lee</span></td>
+                    <td class="col-affiliation"><span class="team-intern-affil">DGIST</span></td>
+                    <td class="col-topic">VLN for Exploration</td>
+                  </tr>
+                  <tr>
+                    <td class="col-name"><span class="team-intern-name">Hyunwoo Kim</span></td>
+                    <td class="col-affiliation"><span class="team-intern-affil">DGIST</span></td>
+                    <td class="col-topic"><a href="{{ '/publications.html' | relative_url }}?region=domestic&amp;type=conference&amp;aprl=aprl&amp;year=2026&amp;venue=icros&amp;q=RUBIK%20기반%2018개%20image%20matcher의%20geometrical%20강건성%20및%20속도-정확도%20Pareto%20Frontier%20분석#rubik-image-matcher-pareto">Image Matching</a></td>
+                  </tr>
+                  <tr class="team-intern-term-start">
+                    <td class="col-term" rowspan="4"><span class="team-intern-term-badge">Summer</span></td>
+                    <td class="col-name"><span id="team-member-ayun-lee" class="team-intern-name">Ayun Lee</span></td>
+                    <td class="col-affiliation"><span class="team-intern-affil">DGIST</span></td>
+                    <td class="col-topic"><a href="{{ '/publications.html' | relative_url }}?region=domestic&amp;type=conference&amp;aprl=aprl&amp;year=2026&amp;venue=icros&amp;q=%ED%8F%89%EB%A9%B4%EB%8F%84#floorplan-point-language-grounded-navigation">Point-to-Language Grounded Navigation</a></td>
+                  </tr>
+                  <tr>
+                    <td class="col-name"><span id="team-member-hyunwoo-kim" class="team-intern-name">Hyunwoo Kim</span></td>
+                    <td class="col-affiliation"><span class="team-intern-affil">DGIST</span></td>
+                    <td class="col-topic">Image Matching Benchmark</td>
+                  </tr>
+                  <tr>
+                    <td class="col-name"><span id="team-member-mingyu-lee" class="team-intern-name">Mingyu Lee</span></td>
+                    <td class="col-affiliation"><span class="team-intern-affil">DGIST</span></td>
+                    <td class="col-topic">VLM for Multi-robot Exploration</td>
+                  </tr>
+                  <tr>
+                    <td class="col-name"><span id="team-member-minseok-oh" class="team-intern-name">Minseok Oh</span></td>
+                    <td class="col-affiliation"><span class="team-intern-affil">Inha University</span></td>
+                    <td class="col-topic">Monocular Dense Mapping</td>
+                  </tr>
+                  <tr class="team-intern-term-start">
+                    <td class="col-term" rowspan="3"><span class="team-intern-term-badge">Fall</span></td>
+                    <td class="col-name"><span id="team-member-ayun-lee-2026-fall" class="team-intern-name">Ayun Lee</span></td>
+                    <td class="col-affiliation"><span class="team-intern-affil">DGIST</span></td>
+                    <td class="col-topic">NAVIRRATOR: Robot Navigation from Human-Readable Maps</td>
+                  </tr>
+                  <tr>
+                    <td class="col-name"><span id="team-member-hyunwoo-kim-2026-fall" class="team-intern-name">Hyunwoo Kim</span></td>
+                    <td class="col-affiliation"><span class="team-intern-affil">DGIST</span></td>
+                    <td class="col-topic team-intern-topic-empty">&mdash;</td>
+                  </tr>
+                  <tr>
+                    <td class="col-name"><span class="team-intern-name">Mingyu Lee</span></td>
+                    <td class="col-affiliation"><span class="team-intern-affil">DGIST</span></td>
+                    <td class="col-topic team-intern-topic-empty">&mdash;</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </section>
 
           <h3>UGRP @ DGIST</h3>
-          <div class="team-simple-list">
-            <p><b>2026</b></p>
-            <p><span class="team-ugrp-project-label">Project Title</span><strong class="team-ugrp-project-title">Rendezvous Briefing: VLM-based Semantic Task Allocation for Multi-Robot Exploration</strong><br /><span class="team-ugrp-project-label">Team Members</span><span class="team-ugrp-members">Ayun Lee, Hakyung Yun, Sanghyuk Park, Mingyu Lee</span></p>
-            <p id="ugrp-2026-dori"><span class="team-ugrp-project-label">Project Title</span><strong class="team-ugrp-project-title"><a href="https://dgist-dori.github.io/" target="_blank" rel="noopener noreferrer">Development of an Autonomous Spherical Robot Capable of Robust Operation in Diverse Campus Environments</a></strong><br /><span class="team-ugrp-project-label">Team Members</span><span class="team-ugrp-members">Jihu Kim, Seonghun Yuk, Hyeondong Kim, Jaewon Jang</span><br /><span class="team-ugrp-project-label">Note</span><span>Co-supervised with <a href="https://sites.google.com/view/joonpark/home" target="_blank" rel="noopener noreferrer">Prof. Joon-hyuk Park (WEAR Lab, DGIST)</a>.</span></p>
-          </div>
+          <section class="team-simple-list team-intern-year team-ugrp-year">
+            <div class="team-intern-year-header">
+              <h4>2026</h4>
+            </div>
+            <div class="team-intern-table-wrap">
+              <table class="team-intern-table team-ugrp-table">
+                <thead>
+                  <tr>
+                    <th scope="col" class="col-ugrp-title">Project Title</th>
+                    <th scope="col" class="col-ugrp-members">Team Members</th>
+                    <th scope="col" class="col-ugrp-note">Note</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="col-ugrp-title"><strong class="team-ugrp-project-title">Rendezvous Briefing: VLM-based Semantic Task Allocation for Multi-Robot Exploration</strong></td>
+                    <td class="col-ugrp-members">Ayun Lee, Hakyung Yun, Sanghyuk Park, Mingyu Lee</td>
+                    <td class="col-ugrp-note team-intern-topic-empty">&mdash;</td>
+                  </tr>
+                  <tr id="ugrp-2026-dori">
+                    <td class="col-ugrp-title"><strong class="team-ugrp-project-title"><a href="https://dgist-dori.github.io/" target="_blank" rel="noopener noreferrer">Development of an Autonomous Spherical Robot Capable of Robust Operation in Diverse Campus Environments</a></strong></td>
+                    <td class="col-ugrp-members">Jihu Kim, Seonghun Yuk, Hyeondong Kim, Jaewon Jang</td>
+                    <td class="col-ugrp-note">Co-supervised with <a href="https://sites.google.com/view/joonpark/home" target="_blank" rel="noopener noreferrer">Prof. Joon-hyuk Park (WEAR Lab, DGIST)</a>.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
         </details>
 
       </section>

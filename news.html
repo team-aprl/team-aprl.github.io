@@ -6,7 +6,7 @@ lang: "en"
 extra_styles:
   - /news-design.css
 extra_scripts:
-  - /news-language.js?v=20261118-wira-finalist-link
+  - /news-language.js?v=20261219-funding-news
   - /news-award-carousel.js?v=20260830-icros
 ---
 
@@ -29,7 +29,7 @@ extra_scripts:
             <button class="is-active" type="button" data-news-filter="all" data-news-text-en="All" data-news-text-ko="전체" aria-pressed="true">All</button>
             <button type="button" data-news-filter="funding" data-news-text-en="Funding" data-news-text-ko="연구비" aria-pressed="false">Funding</button>
             <button type="button" data-news-filter="award" data-news-text-en="Award" data-news-text-ko="수상" aria-pressed="false">Award</button>
-            <button type="button" data-news-filter="publication" data-news-text-en="Publication" data-news-text-ko="논문" aria-pressed="false">Publication</button>
+            <button type="button" data-news-filter="publication" data-news-text-en="Paper" data-news-text-ko="논문" aria-pressed="false">Paper</button>
             <button type="button" data-news-filter="people" data-news-text-en="People" data-news-text-ko="구성원" aria-pressed="false">People</button>
             <button type="button" data-news-filter="service" data-news-text-en="Service" data-news-text-ko="학술봉사" aria-pressed="false">Service</button>
             <button type="button" data-news-filter="event" data-news-text-en="Event" data-news-text-ko="행사" aria-pressed="false">Event</button>
@@ -42,6 +42,14 @@ extra_scripts:
 
         <div class="publication-year" data-news-year>2026</div>
         <ol class="news-list">
+          <li data-news-category="funding" data-news-id="regional-ax-multisensory" data-home-reveal="true">
+            <time datetime="2026-12">Dec 2026</time>
+            <p><span class="news-tag tag-funding">Funding</span>APRL has been selected for the <a href="projects.html#regional-ax-multisensory">2026 Regional AX Innovation Technology Development Program</a> funded by the Ministry of Science and ICT. In this project, we will develop multi-sensory perception and integrated sensing intelligence for fully autonomous robots.</p>
+          </li>
+          <li data-news-category="funding" data-news-id="shape-augmentation-multiarm" data-home-reveal="true">
+            <time datetime="2026-11">Nov 2026</time>
+            <p><span class="news-tag tag-funding">Funding</span>APRL has been selected for the <a href="projects.html#shape-augmentation-multiarm">2026 4-Pole 3-Special Science and Technology Innovation Support Program (Daegu-Gyeongbuk)</a> funded by the Ministry of Science and ICT, developing perception and state estimation technologies for shape-augmented multi-arm robots.</p>
+          </li>
           <li data-news-category="award" data-news-id="lt-mem-best-paper-award" data-home-reveal="true">
             <time datetime="2026-10">Oct 2026</time>
             <p><span class="news-tag tag-award">Award</span><a href="publications.html?year=2026&amp;venue=iros&amp;q=LT-Mem#lt-mem">LT-Mem</a> has won the <a href="assets/gallery/previews/gallery-2026-09-27-10-01-iros2026-best1.webp">Best Paper Award</a> at <a href="https://2026.ieee-iros.org/">IROS 2026</a>. Huge congratulations to <a href="{{ '/team.html' | relative_url }}#team-member-yumin-lee">Yumin</a> and the team! (<a href="assets/news/lt-mem-iros2026-best-paper-certificate-preview.webp">Certificate</a>, <a href="https://www.irobotnews.com/news/articleView.html?idxno=48879">News</a>)</p>
@@ -56,7 +64,7 @@ extra_scripts:
           </li>
           <li data-news-category="publication" data-news-id="iros-workshops-2026" data-home-reveal="true">
             <time datetime="2026-09-16">Sep 16, 2026</time>
-            <p><span class="news-tag tag-publication">Publication</span><a href="publications.html?year=2026&amp;type=workshop&amp;venue=iros-ws#publications">Two APRL workshop papers</a> have been accepted to IROS 2026 workshops: <a href="publications.html?year=2026&amp;type=workshop&amp;venue=iros-ws#fieldmatch-iros-2026">FieldMatch</a> by <a href="team.html#team-member-hyunwoo-kim-2026-fall">Hyunwoo Kim</a> at <a href="https://jonasfrey96.github.io/data_in_field_robotics/">Data in Field Robotics (DFR)</a>, and <a href="publications.html?year=2026&amp;type=workshop&amp;venue=iros-ws#v2l-nav-iros-2026">From Clicks to Motion (V2L-Nav)</a> by <a href="team.html#team-member-ayun-lee-2026-fall">Ayun Lee</a> at <a href="https://bridging-navigation.github.io/website/">Bridge4Navigation</a>. Congratulations, <a href="team.html#team-member-hyunwoo-kim-2026-fall">Hyunwoo</a> and <a href="team.html#team-member-ayun-lee-2026-fall">Ayun</a>!</p>
+            <p><span class="news-tag tag-publication">Paper</span><a href="publications.html?year=2026&amp;type=workshop&amp;venue=iros-ws#publications">Two APRL workshop papers</a> have been accepted to IROS 2026 workshops: <a href="publications.html?year=2026&amp;type=workshop&amp;venue=iros-ws#fieldmatch-iros-2026">FieldMatch</a> by <a href="team.html#team-member-hyunwoo-kim-2026-fall">Hyunwoo Kim</a> at <a href="https://jonasfrey96.github.io/data_in_field_robotics/">Data in Field Robotics (DFR)</a>, and <a href="publications.html?year=2026&amp;type=workshop&amp;venue=iros-ws#v2l-nav-iros-2026">From Clicks to Motion (V2L-Nav)</a> by <a href="team.html#team-member-ayun-lee-2026-fall">Ayun Lee</a> at <a href="https://bridging-navigation.github.io/website/">Bridge4Navigation</a>. Congratulations, <a href="team.html#team-member-hyunwoo-kim-2026-fall">Hyunwoo</a> and <a href="team.html#team-member-ayun-lee-2026-fall">Ayun</a>!</p>
           </li>
 
           <li data-news-category="award" data-news-id="ugrp-2026-dori-excellence" data-home-reveal="true">
@@ -73,7 +81,7 @@ extra_scripts:
           </li>
           <li data-news-category="publication" data-news-id="isparo-2026" data-home-reveal="true">
             <time datetime="2026-08">Aug 2026</time>
-            <p><span class="news-tag tag-publication">Publication</span><a href="publications.html?year=2026&amp;venue=isparo#publications">Two APRL papers</a> have been accepted to <a href="http://isparo.space">iSpaRo 2026</a>. Congratulations to <a href="{{ '/team.html' | relative_url }}#team-member-hoyun-kim">Hoyun</a> for <a href="publications.html?year=2026&amp;venue=isparo#marslab-isparo-2026">MarsLab</a> and the <a href="publications.html?year=2026&amp;venue=isparo#planetary-robotics-simulation-survey-isparo-2026">planetary robotics simulation survey</a>.</p>
+            <p><span class="news-tag tag-publication">Paper</span><a href="publications.html?year=2026&amp;venue=isparo#publications">Two APRL papers</a> have been accepted to <a href="http://isparo.space">iSpaRo 2026</a>. Congratulations to <a href="{{ '/team.html' | relative_url }}#team-member-hoyun-kim">Hoyun</a> for <a href="publications.html?year=2026&amp;venue=isparo#marslab-isparo-2026">MarsLab</a> and the <a href="publications.html?year=2026&amp;venue=isparo#planetary-robotics-simulation-survey-isparo-2026">planetary robotics simulation survey</a>.</p>
           </li>
           <li data-news-category="funding" data-news-id="spatial-rfm" data-home-reveal="true">
             <time datetime="2026-08">Aug 2026</time>
@@ -93,7 +101,7 @@ extra_scripts:
           </li>
           <li data-news-category="publication" data-news-id="iros-2026-papers" data-home-reveal="true">
             <time datetime="2026-06">Jun 2026</time>
-            <p><span class="news-tag tag-publication">Publication</span><a href="publications.html?year=2026&amp;venue=iros#publications">Two APRL papers</a> have been accepted to <a href="https://2026.ieee-iros.org/">IROS 2026</a>. Congratulations to <a href="{{ '/team.html' | relative_url }}#team-member-yumin-lee">Yumin</a> for <a href="publications.html?year=2026&amp;venue=iros&amp;q=LT-Mem#lt-mem">LT-Mem</a>, and to <a href="{{ '/team.html' | relative_url }}#team-member-bibhutibhusan-nayak">Nayak</a> and <a href="{{ '/team.html' | relative_url }}#team-member-hyoseok-ju">Hyoseok</a> for the <a href="publications.html?year=2026&amp;venue=iros&amp;q=Mag4D#mag4d-slam-dataset">Mag4D-SLAM Dataset</a>.</p>
+            <p><span class="news-tag tag-publication">Paper</span><a href="publications.html?year=2026&amp;venue=iros#publications">Two APRL papers</a> have been accepted to <a href="https://2026.ieee-iros.org/">IROS 2026</a>. Congratulations to <a href="{{ '/team.html' | relative_url }}#team-member-yumin-lee">Yumin</a> for <a href="publications.html?year=2026&amp;venue=iros&amp;q=LT-Mem#lt-mem">LT-Mem</a>, and to <a href="{{ '/team.html' | relative_url }}#team-member-bibhutibhusan-nayak">Nayak</a> and <a href="{{ '/team.html' | relative_url }}#team-member-hyoseok-ju">Hyoseok</a> for the <a href="publications.html?year=2026&amp;venue=iros&amp;q=Mag4D#mag4d-slam-dataset">Mag4D-SLAM Dataset</a>.</p>
           </li>
           <li data-news-category="funding" data-news-id="brl-2026" data-home-reveal="true">
             <time datetime="2026-06">Jun 2026</time>
@@ -105,11 +113,11 @@ extra_scripts:
           </li>
           <li data-news-category="publication" data-news-id="icra-workshop-papers">
             <time datetime="2026-05">May 2026</time>
-            <p><span class="news-tag tag-publication">Publication</span><a href="publications.html?year=2026&amp;type=workshop#publications">Three workshop papers</a> from our lab have been accepted to <a href="https://2026.ieee-icra.org/">ICRA 2026</a>. Congrats to <a href="{{ '/team.html' | relative_url }}#team-member-doyeon-kim">Doyeon</a> and <a href="{{ '/team.html' | relative_url }}#team-member-bibhutibhusan-nayak">Nayak</a>+<a href="{{ '/team.html' | relative_url }}#team-member-hyoseok-ju">Hyoseok</a> for their papers accepted to the <a href="https://xingxingzuo.github.io/MM-SpatialAI/">MM-SpatialAI Workshop</a>, and to <a href="{{ '/team.html' | relative_url }}#team-member-hoyun-kim">Hoyun</a> for his paper accepted to the <a href="https://icra2026-planetary-robotics.github.io/">Workshop on Perceptual Challenges for Planetary Exploration</a>.</p>
+            <p><span class="news-tag tag-publication">Paper</span><a href="publications.html?year=2026&amp;type=workshop#publications">Three workshop papers</a> from our lab have been accepted to <a href="https://2026.ieee-icra.org/">ICRA 2026</a>. Congrats to <a href="{{ '/team.html' | relative_url }}#team-member-doyeon-kim">Doyeon</a> and <a href="{{ '/team.html' | relative_url }}#team-member-bibhutibhusan-nayak">Nayak</a>+<a href="{{ '/team.html' | relative_url }}#team-member-hyoseok-ju">Hyoseok</a> for their papers accepted to the <a href="https://xingxingzuo.github.io/MM-SpatialAI/">MM-SpatialAI Workshop</a>, and to <a href="{{ '/team.html' | relative_url }}#team-member-hoyun-kim">Hoyun</a> for his paper accepted to the <a href="https://icra2026-planetary-robotics.github.io/">Workshop on Perceptual Challenges for Planetary Exploration</a>.</p>
           </li>
           <li data-news-category="publication" data-news-id="ifac-2026-paper">
             <time datetime="2026-04">Apr 2026</time>
-            <p><span class="news-tag tag-publication">Publication</span><a href="publications.html?q=What%20Matters%20for%20Real-World%20Long-Horizon%20Robot%20Navigation%3F%3A%20An%20Experimental%20Study%20of%20Implicit%20Goals%20and%20Sparse%20Memory">1 paper</a> accepted to <a href="https://www.ifac2026.org/">IFAC 2026</a>. Congratulations to <a href="{{ '/team.html' | relative_url }}#team-member-bokeon-suh">Bokeon</a>.</p>
+            <p><span class="news-tag tag-publication">Paper</span><a href="publications.html?q=What%20Matters%20for%20Real-World%20Long-Horizon%20Robot%20Navigation%3F%3A%20An%20Experimental%20Study%20of%20Implicit%20Goals%20and%20Sparse%20Memory">1 paper</a> accepted to <a href="https://www.ifac2026.org/">IFAC 2026</a>. Congratulations to <a href="{{ '/team.html' | relative_url }}#team-member-bokeon-suh">Bokeon</a>.</p>
           </li>
           <li data-news-category="funding" data-news-id="aims-grant" data-home-reveal="true">
             <time datetime="2026-03">Mar 2026</time>
@@ -121,7 +129,7 @@ extra_scripts:
           </li>
           <li data-news-category="publication" data-news-id="icra-scalemaster" data-home-reveal="true">
             <time datetime="2026-02">Feb 2026</time>
-            <p><span class="news-tag tag-publication">Publication</span><a href="https://scalemaster-dataset.github.io/">1 paper</a> accepted to <a href="https://2026.ieee-icra.org/">ICRA 2026</a>. Congratulations to <a href="{{ '/team.html' | relative_url }}#team-member-hyoseok-ju">Hyoseok</a>.</p>
+            <p><span class="news-tag tag-publication">Paper</span><a href="https://scalemaster-dataset.github.io/">1 paper</a> accepted to <a href="https://2026.ieee-icra.org/">ICRA 2026</a>. Congratulations to <a href="{{ '/team.html' | relative_url }}#team-member-hyoseok-ju">Hyoseok</a>.</p>
           </li>
           <li data-news-category="award" data-news-id="kroc-young-researcher" data-home-reveal="true">
             <time datetime="2026-02">Feb 2026</time>
@@ -145,7 +153,7 @@ extra_scripts:
           </li>
           <li data-news-category="publication" data-news-id="iros-workshops-2025">
             <time datetime="2025-10">Oct 2025</time>
-            <p><span class="news-tag tag-publication">Publication</span><a href="publications.html?year=2025&amp;type=workshop#publications">Three workshop papers</a> from our lab have been accepted to IROS 2025. Congrats to <a href="{{ '/team.html' | relative_url }}#team-member-hyoseok-ju">Hyoseok</a> for his paper accepted to the <a href="https://iros25-ppniv.github.io/">15th Workshop on Planning, Perception and Navigation for Intelligent Vehicles (PPNIV)</a>, and to <a href="{{ '/team.html' | relative_url }}#team-member-jiseon-kim">Jiseon</a> and <a href="{{ '/team.html' | relative_url }}#team-member-bokeon-suh">Bokeon</a> for their papers accepted to the <a href="https://heai-iros25-workshop.github.io/">Human-Aware Embodied AI (HEAI)</a> workshop.</p>
+            <p><span class="news-tag tag-publication">Paper</span><a href="publications.html?year=2025&amp;type=workshop#publications">Three workshop papers</a> from our lab have been accepted to IROS 2025. Congrats to <a href="{{ '/team.html' | relative_url }}#team-member-hyoseok-ju">Hyoseok</a> for his paper accepted to the <a href="https://iros25-ppniv.github.io/">15th Workshop on Planning, Perception and Navigation for Intelligent Vehicles (PPNIV)</a>, and to <a href="{{ '/team.html' | relative_url }}#team-member-jiseon-kim">Jiseon</a> and <a href="{{ '/team.html' | relative_url }}#team-member-bokeon-suh">Bokeon</a> for their papers accepted to the <a href="https://heai-iros25-workshop.github.io/">Human-Aware Embodied AI (HEAI)</a> workshop.</p>
           </li>
           <li data-news-category="people" data-news-id="nayak-joins">
             <time datetime="2025-10">Oct 2025</time>
@@ -153,7 +161,7 @@ extra_scripts:
           </li>
           <li data-news-category="publication" data-news-id="slam-handbook">
             <time datetime="2025-09">Sep 2025</time>
-            <p><span class="news-tag tag-publication">Publication</span><a href="{{ '/team.html' | relative_url }}#team-member-giseop-kim">Giseop</a> contributed to <a href="publications.html?year=2026&amp;type=book&amp;venue=slam-handbook#publications">Chapter 8: LiDAR SLAM of the SLAM Handbook</a>, which has now been released online.</p>
+            <p><span class="news-tag tag-publication">Paper</span><a href="{{ '/team.html' | relative_url }}#team-member-giseop-kim">Giseop</a> contributed to <a href="publications.html?year=2026&amp;type=book&amp;venue=slam-handbook#publications">Chapter 8: LiDAR SLAM of the SLAM Handbook</a>, which has now been released online.</p>
           </li>
           <li data-news-category="funding" data-news-id="glocal-lab" data-home-reveal="true">
             <time datetime="2025-09">Sep 2025</time>

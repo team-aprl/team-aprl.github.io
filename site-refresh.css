@@ -91,6 +91,7 @@ body :is(
   #funded-projects .project-card,
   #publications .publication-card,
   #teaching .teaching-card,
+  .team-page .team-member-card,
   .datasets-section .dataset-card,
   .contact-page .contact-card,
   .joining-page .joining-card,
@@ -107,6 +108,7 @@ body :is(
   #funded-projects .project-card,
   #publications .publication-card,
   #teaching .teaching-card,
+  .team-page .team-member-card,
   .datasets-section .dataset-card,
   .gallery-section .gallery-grid figure
 ):hover {
@@ -239,5 +241,36 @@ body :is(
 @media (max-width: 650px) {
   #teaching .teaching-row {
     padding: 0.95rem 1rem;
+  }
+}
+
+/* Align News category tags and descriptions into crisp uniform columns on Home and News pages. */
+:is(.news-list, .home-news ol) li > p:has(> .news-tag:first-child) {
+  position: relative;
+  padding-left: 88px;
+}
+
+:is(.news-list, .home-news ol) li > p > .news-tag:first-child {
+  position: absolute;
+  left: 0;
+  top: 0.08em;
+  width: 74px;
+  justify-content: center;
+  margin-right: 0;
+  padding-inline: 6px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+@media (max-width: 650px) {
+  :is(.news-list, .home-news ol) li > p:has(> .news-tag:first-child) {
+    padding-left: 0;
+  }
+
+  :is(.news-list, .home-news ol) li > p > .news-tag:first-child {
+    position: static;
+    width: auto;
+    margin-right: 8px;
+    padding-inline: 8px;
   }
 }
