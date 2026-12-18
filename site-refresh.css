@@ -54,3 +54,190 @@ body [data-news-id="ugrp-2026-dori-excellence"] p a {
   font-weight: 400;
   font-style: normal;
 }
+
+/* Console-inspired crisp slate borders, subtle cell framing, and ink hierarchy on APRL's pure white canvas. */
+:root {
+  --ink: #0f172a;
+  --text: #1e293b;
+  --muted: #475569;
+  --line: #d4dce5;
+  --light-line: #e2e8f0;
+  --wash: #f8fafc;
+  --surface-subtle: #f8fafc;
+  --card-border: #cfd8e3;
+  --card-border-hover: #94a3b8;
+  --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.045);
+  --card-shadow-hover: 0 4px 12px rgba(15, 23, 42, 0.07);
+  --control-hover-bg: #f0f9ff;
+}
+
+body.theme-dark {
+  --ink: #f8fafc;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --line: #2c3e50;
+  --light-line: #1e2e3d;
+  --wash: #111c28;
+  --surface-subtle: #111c28;
+  --card-border: #2c3e50;
+  --card-border-hover: #47627d;
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+  --card-shadow-hover: 0 6px 16px rgba(0, 0, 0, 0.36);
+  --control-hover-bg: rgba(129, 210, 250, 0.12);
+}
+
+/* Unified crisp card & cell framing */
+body :is(
+  #funded-projects .project-card,
+  #publications .publication-card,
+  #teaching .teaching-card,
+  .datasets-section .dataset-card,
+  .contact-page .contact-card,
+  .joining-page .joining-card,
+  .gallery-section .gallery-grid figure
+) {
+  background: var(--paper);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  box-shadow: var(--card-shadow);
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+body :is(
+  #funded-projects .project-card,
+  #publications .publication-card,
+  #teaching .teaching-card,
+  .datasets-section .dataset-card,
+  .gallery-section .gallery-grid figure
+):hover {
+  border-color: var(--card-border-hover);
+  box-shadow: var(--card-shadow-hover);
+}
+
+/* Nested figure/media cells inside cards */
+body :is(#funded-projects, #publications) .publication-figure {
+  background: var(--surface-subtle);
+  border: 1px solid var(--light-line);
+  border-radius: 8px;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+body :is(#funded-projects, #publications) a.publication-figure:hover {
+  border-color: color-mix(in srgb, var(--link) 48%, var(--card-border));
+}
+
+/* Teaching course & talk rows framed with crisp slate borders and gentle row hover */
+#teaching .teaching-rows {
+  background: var(--paper);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+}
+
+#teaching .teaching-row {
+  padding: 1.05rem 1.25rem;
+  border-top: 1px solid var(--light-line);
+  transition: background-color 140ms ease;
+}
+
+#teaching .teaching-row:first-child {
+  border-top: 0;
+}
+
+#teaching .teaching-row:hover {
+  background: var(--surface-subtle);
+}
+
+/* Crisp emerald/slate status badges on Projects */
+#funded-projects .project-card .project-current {
+  background: #ecfdf5;
+  border: 1px solid #6ee7b7;
+  color: #065f46;
+}
+
+#funded-projects .project-card .project-completed {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #475569;
+}
+
+body.theme-dark #funded-projects .project-card .project-current {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(110, 231, 183, 0.45);
+  color: #a7f3d0;
+}
+
+body.theme-dark #funded-projects .project-card .project-completed {
+  background: #1e293b;
+  border-color: #334155;
+  color: #cbd5e1;
+}
+
+/* Tactile controls, filter bars, and segmented toggles */
+body :is(.page, #funded-projects) .language-control.language-control {
+  background: var(--paper);
+  border-color: var(--card-border);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+body :is(
+  #funded-projects .project-status-row button:not(.project-summary-label):not(.is-active),
+  #publications .publication-filter-panel button:not(.is-active):not([data-filter-group="type"]),
+  #teaching .teaching-course-search,
+  #teaching .teaching-toggle-all,
+  .news-page .news-filter-buttons button:not(.is-active),
+  .news-page .news-collapse-actions button,
+  .datasets-section .dataset-card-header > a
+) {
+  background: var(--paper);
+  border-color: var(--card-border);
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+body :is(
+  #funded-projects .project-status-row button:not(.project-summary-label).is-active,
+  #publications .publication-filter-panel button.is-active:not([data-filter-group="type"]),
+  .news-page .news-filter-buttons button.is-active
+) {
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0, 118, 179, 0.22);
+}
+
+body :is(
+  #funded-projects .project-status-row button:not(.project-summary-label):not(.is-active),
+  #publications .publication-filter-panel button:not(.is-active):not([data-filter-group="type"]),
+  #teaching .teaching-course-search,
+  #teaching .teaching-toggle-all,
+  .news-page .news-filter-buttons button:not(.is-active),
+  .news-page .news-collapse-actions button,
+  .datasets-section .dataset-card-header > a
+):hover {
+  background: var(--control-hover-bg);
+  border-color: var(--link);
+}
+
+#publications .publication-filter-panel {
+  background: var(--paper);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  box-shadow: var(--card-shadow);
+}
+
+/* Home hero & recruiting cards: subtle depth without altering brand colors */
+.home-page .home-hero {
+  border-color: #c2e3f4;
+  box-shadow: var(--card-shadow);
+}
+
+.home-page .home-recruiting {
+  border-color: #edd488;
+  box-shadow: var(--card-shadow);
+}
+
+@media (max-width: 650px) {
+  #teaching .teaching-row {
+    padding: 0.95rem 1rem;
+  }
+}
