@@ -140,11 +140,18 @@ body {
   margin: 0;
   color: var(--text);
   background: var(--paper);
-  font-family: "Inter", "Helvetica Neue", "Source Sans Pro", "Segoe UI", Arial, sans-serif;
+  font-family: "Pretendard Variable", "Pretendard", "SUIT", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", "Segoe UI", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
   font-size: 15px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }
 
 body.theme-ready,

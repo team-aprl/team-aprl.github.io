@@ -9,7 +9,7 @@ extra_styles:
 
 <main class="page">
       <section id="funded-projects" class="publications-section projects-section">
-        <div class="publications-heading"><div><h1>Funded Projects</h1><p>10 entries &middot; updated Aug 25, 2026</p></div></div>
+        <div class="publications-heading"><div><h1>Funded Projects</h1><p>12 entries &middot; updated Dec 19, 2026</p></div></div>
         <div class="project-controls">
           <div class="project-language-toggle" aria-label="Funded project language">
             <span>Language</span>
@@ -21,10 +21,32 @@ extra_styles:
           <div class="project-status-row" aria-label="Project summary">
             <button class="project-summary-label" type="button" data-project-role-filter="all" aria-pressed="true"><span>Current</span></button>
             <button type="button" data-project-role-filter="pi" aria-pressed="false">1&#52293;</button>
-            <button type="button" data-project-role-filter="co" aria-pressed="false">4&#44277;</button>
+            <button type="button" data-project-role-filter="co" aria-pressed="false">5&#44277;</button>
           </div>
         </div>
         <div class="publication-year">Current</div><div class="publication-list project-current-list">
+          <article id="regional-ax-multisensory" class="publication-card project-card" data-project-roles="co">
+            <div class="publication-body"><div class="publication-title-row"><span class="pub-badge project-current">Current</span><h3>Regional AX Innovation Technology Development Program</h3></div><div class="publication-meta">
+                <span><b>Role</b>Participant (1공)</span>
+                <span><b>Period</b>2026.11 - 2028.12 (+2y)</span>
+                <span><b>Funding Source</b>Ministry of Science and ICT</span>
+                <span><b>Program</b>2026 Regional AX Innovation Technology Development Program (Humanoid-Specialized AX Core Technology Development)</span>
+                <span><b>Title</b>Development and Integrated Demonstration of Multi-Sensory Perception and Sensing Technology for Fully Autonomous Robots</span>
+            </div></div>
+            <div class="publication-figure project-figure-placeholder" data-reveal-after="2027-01-06T00:00:00+09:00" data-reveal-href="assets/funded-projects/regional-ax-multisensory.png" data-reveal-src="assets/funded-projects/thumbs/regional-ax-multisensory-thumb.webp" data-reveal-width="800" data-reveal-height="450" data-reveal-alt="Figure for Regional AX Innovation Technology Development Program"><img src="assets/funded-projects/project-figure-placeholder.svg" alt="Project overview figure coming soon" width="800" height="450" loading="lazy" decoding="async" data-lightbox="off" /></div>
+          </article>
+
+          <article id="shape-augmentation-multiarm" class="publication-card project-card" data-project-roles="">
+            <div class="publication-body"><div class="publication-title-row"><span class="pub-badge project-current">Current</span><h3>Regional Science and Technology Innovation Support Program</h3></div><div class="publication-meta">
+                <span><b>Role</b>Participant (0공)</span>
+                <span><b>Period</b>2026.11 - 2028.12 (+2y)</span>
+                <span><b>Funding Source</b>Ministry of Science and ICT</span>
+                <span><b>Program</b>2026 4-Pole 3-Special Science and Technology Innovation Support Program (Daegu-Gyeongbuk)</span>
+                <span><b>Title</b>Development of Multi-Arm Robot Technology Based on Shape Augmentation</span>
+            </div></div>
+            <div class="publication-figure project-figure-placeholder" data-reveal-after="2027-01-06T00:00:00+09:00" data-reveal-href="assets/funded-projects/shape-augmentation-multiarm.png" data-reveal-src="assets/funded-projects/thumbs/shape-augmentation-multiarm-thumb.webp" data-reveal-width="800" data-reveal-height="309" data-reveal-alt="Figure for Regional Science and Technology Innovation Support Program"><img src="assets/funded-projects/project-figure-placeholder.svg" alt="Project overview figure coming soon" width="800" height="450" loading="lazy" decoding="async" data-lightbox="off" /></div>
+          </article>
+
           <article id="spatial-rfm" class="publication-card project-card" data-project-roles="co">
             <div class="publication-body"><div class="publication-title-row"><span class="pub-badge project-current">Current</span><h3>Robot Industry Technology Development Program</h3></div><div class="publication-meta">
                 <span><b>Role</b>Co-PI (1공)</span>
@@ -165,6 +187,24 @@ extra_styles:
           };
 
           const projects = {
+            "Regional AX Innovation Technology Development Program": {
+              title: "지역거점 AX 혁신 기술개발사업",
+              meta: {
+                Role: "참여 (1공)",
+                "Funding Source": "과학기술정보통신부",
+                Program: "2026년도 지역거점 AX 혁신 기술개발사업(휴머노이드 특화 AX 핵심기술개발)",
+                Title: "완전자율로봇 다중 감각 인식 센싱 기술개발",
+              },
+            },
+            "Regional Science and Technology Innovation Support Program": {
+              title: "4극3특 과학기술혁신지원사업",
+              meta: {
+                Role: "참여 (0공)",
+                "Funding Source": "과학기술정보통신부",
+                Program: "2026년도 4극3특 과학기술혁신지원사업(대경권)",
+                Title: "형태증강 기술 기반 멀티암 로봇기술 개발",
+              },
+            },
             "Robot Industry Technology Development Program": {
               title: "로봇산업기술개발사업",
               meta: {
@@ -332,6 +372,29 @@ extra_styles:
             section.querySelector(".project-completed-group").hidden = filtering;
           }
 
+          function revealScheduledFigures() {
+            const params = new URLSearchParams(window.location.search);
+            const forceReveal = params.get("preview-figures") === "1";
+            const now = Date.now();
+            section.querySelectorAll(".project-figure-placeholder[data-reveal-after]").forEach((placeholder) => {
+              const revealAt = Date.parse(placeholder.dataset.revealAfter || "");
+              if (!forceReveal && (!Number.isFinite(revealAt) || now < revealAt)) return;
+              const link = document.createElement("a");
+              link.className = "publication-figure";
+              link.href = placeholder.dataset.revealHref || "";
+              const img = document.createElement("img");
+              img.src = placeholder.dataset.revealSrc || "";
+              img.alt = placeholder.dataset.revealAlt || "";
+              if (placeholder.dataset.revealWidth) img.width = Number(placeholder.dataset.revealWidth);
+              if (placeholder.dataset.revealHeight) img.height = Number(placeholder.dataset.revealHeight);
+              img.loading = "lazy";
+              img.decoding = "async";
+              link.appendChild(img);
+              placeholder.replaceWith(link);
+            });
+          }
+
+          revealScheduledFigures();
           cacheOriginals();
           setLanguage("en");
           section.querySelectorAll("[data-project-role-filter]").forEach((button) => {

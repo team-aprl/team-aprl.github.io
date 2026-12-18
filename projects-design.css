@@ -41,6 +41,8 @@ body.theme-dark #funded-projects { --link: #81d2fa; --link-dark: #b9e9ff; --proj
 #funded-projects .publication-meta { color: var(--muted); line-height: 1.5; gap: 5px; }
 #funded-projects .publication-meta b { color: var(--text); font-weight: 600; }
 #funded-projects .publication-figure { border-radius: 6px; }
+#funded-projects .project-figure-placeholder { cursor: default; }
+#funded-projects .project-figure-placeholder img { border-radius: 4px; }
 #funded-projects .project-card:target { outline: 2px solid var(--link); outline-offset: 3px; background: var(--paper); border-color: var(--link); box-shadow: none; }
 body.theme-dark #funded-projects .project-card .project-current { background: #1b6142; border-color: #3f9a6e; color: #e0f7e8; }
 body.theme-dark #funded-projects .project-card .project-completed { background: #283039; color: #c0c9d2; }

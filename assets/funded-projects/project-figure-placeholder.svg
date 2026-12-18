@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Project overview figure coming soon">
+  <defs>
+    <pattern id="aprl-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#dbe5ee" stroke-width="1" />
+    </pattern>
+    <linearGradient id="aprl-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#eef4f9" />
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#aprl-bg)" />
+  <rect width="800" height="450" fill="url(#aprl-grid)" opacity="0.65" />
+  <rect x="24" y="24" width="752" height="402" rx="14" fill="#ffffff" fill-opacity="0.72" stroke="#cbd8e4" stroke-width="1.5" stroke-dasharray="6 6" />
+
+  <!-- Subtle top accent bar -->
+  <rect x="352" y="114" width="96" height="4" rx="2" fill="#009fe8" opacity="0.85" />
+
+  <!-- Minimal schematic/image icon -->
+  <g transform="translate(362, 142)" fill="none" stroke="#4b647a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4" y="8" width="68" height="52" rx="8" fill="#f1f6fa" stroke="#7c96ad" />
+    <circle cx="25" cy="27" r="6" fill="#009fe8" fill-opacity="0.22" stroke="#0076b3" />
+    <path d="M 10 52 L 29 34 L 44 47 L 55 37 L 67 52" stroke="#0076b3" />
+  </g>
+
+  <text x="400" y="252" text-anchor="middle" font-family="'Noto Sans KR', 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#1e293b" letter-spacing="-0.3">
+    Figure Coming Soon
+  </text>
+  <text x="400" y="286" text-anchor="middle" font-family="'Noto Sans KR', 'Segoe UI', sans-serif" font-size="15.5" font-weight="500" fill="#52667a">
+    Project overview visual will be updated shortly
+  </text>
+
+  <g transform="translate(324, 316)">
+    <rect width="152" height="30" rx="15" fill="#e6f4fc" stroke="#b6ddf2" stroke-width="1" />
+    <text x="76" y="20" text-anchor="middle" font-family="'Noto Sans KR', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#005c8c" letter-spacing="0.4">
+      APRL · DGIST
+    </text>
+  </g>
+</svg>

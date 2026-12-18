@@ -55,6 +55,8 @@ body.theme-dark #teaching { --link: #81d2fa; --link-dark: #b9e9ff; --teaching-bo
 .teaching-row-key :is(time, strong) { color: var(--ink); font-size: .9rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .teaching-row-details h3 { margin: 0; color: var(--ink); font-size: 1.05rem; line-height: 1.4; }
 .teaching-row-details p { margin: .3rem 0 0; color: var(--muted); font-size: .88rem; line-height: 1.45; }
+.teaching-row-upcoming .teaching-row-key strong,
+.teaching-row-upcoming .teaching-row-details h3 { color: var(--muted); font-weight: 600; }
 .teaching-row-links { display: flex; flex-direction: column; align-items: flex-end; }
 .teaching-row-links a {
   padding: .2rem 0;
