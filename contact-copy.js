@@ -1,4 +1,7 @@
 (() => {
+  if (window.__aprlContactCopyInit) return;
+  window.__aprlContactCopyInit = true;
+
   const addresses = document.querySelectorAll(".contact-copy-address");
   if (!addresses.length) return;
 
@@ -87,6 +90,11 @@
 
   addresses.forEach((el) => {
     el.addEventListener("click", (event) => {
+      const selected = window.getSelection ? window.getSelection().toString().trim() : "";
+      if (selected) return;
+      if (el.tagName === "A" && !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) {
+        event.preventDefault();
+      }
       handleCopy(el, event);
     });
     el.addEventListener("keydown", (event) => {

@@ -1,6 +1,6 @@
 /* Contact: consistent restrained typography and framing. */
-.contact-page { --link: #0076b3; --link-dark: #005c8c; }
-body.theme-dark .contact-page { --link: #81d2fa; --link-dark: #b9e9ff; }
+.contact-page { --link: var(--aprl-brand); --link-dark: var(--aprl-brand-dark); }
+body.theme-dark .contact-page { --link: var(--aprl-brand-on-dark); --link-dark: var(--aprl-brand-on-dark-hover); }
 .contact-page .publications-heading { padding-bottom: 18px; border-bottom: 1px solid var(--line); }
 .contact-page .publications-heading h1 { letter-spacing: -.025em; }
 body .contact-page .contact-card { padding: 18px 20px; background: var(--paper); border: 1px solid var(--card-border, var(--line)); border-radius: 10px; box-shadow: var(--card-shadow, none); transition: border-color 160ms ease, box-shadow 160ms ease; }
@@ -12,14 +12,12 @@ body .contact-page .contact-card:hover { border-color: var(--card-border-hover, 
 .contact-page .contact-card dd a { color: var(--link); font-weight: 600; }
 .contact-page .contact-card dd a:hover { color: var(--link-dark); }
 .contact-page .contact-copy-address { display: inline; padding: 2px 6px; margin: -2px -6px; border-radius: 6px; cursor: pointer; box-decoration-break: clone; -webkit-box-decoration-break: clone; transition: background-color 140ms ease, color 140ms ease; }
-.contact-page .contact-copy-address:hover { background: rgba(0, 118, 179, 0.08); color: var(--link); text-decoration: underline; text-decoration-style: dashed; text-underline-offset: 3px; text-decoration-color: rgba(0, 118, 179, 0.45); }
-.contact-page .contact-copy-address:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; background: rgba(0, 118, 179, 0.08); }
+.contact-page .contact-copy-address:hover { background: var(--aprl-brand-tint); color: var(--link); text-decoration: underline; text-decoration-style: dashed; text-underline-offset: 3px; text-decoration-color: var(--aprl-brand-underline); }
+.contact-page .contact-copy-address:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; background: var(--aprl-brand-tint); }
 body.theme-dark .contact-page .contact-copy-address:hover,
-body.theme-dark .contact-page .contact-copy-address:focus-visible { background: rgba(129, 210, 250, 0.14); text-decoration-color: rgba(129, 210, 250, 0.55); }
-.contact-copy-toast { position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none; padding: 4px 10px; border-radius: 999px; background: var(--aprl-brand, #0076b3); color: #ffffff; font-size: 0.78rem; font-weight: 600; line-height: 1.2; letter-spacing: 0.01em; box-shadow: 0 6px 16px rgba(0, 118, 179, 0.28); opacity: 0; transform: translate(-50%, calc(-100% + 4px)); transition: opacity 150ms ease, transform 150ms ease; }
-.contact-copy-toast.is-visible { opacity: 1; transform: translate(-50%, -100%); }
-body.theme-dark .contact-copy-toast { background: #38bdf8; color: #082f49; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45); }
-.contact-page .contact-map-placeholder iframe { border-color: var(--line); border-radius: 10px; }
+body.theme-dark .contact-page .contact-copy-address:focus-visible { background: var(--aprl-brand-on-dark-soft); text-decoration-color: var(--aprl-brand-on-dark-border); }
+.contact-page .contact-map-placeholder iframe { height: 640px; min-height: 640px; border-color: var(--line); border-radius: 10px; }
 @media (max-width: 650px) {
   body .contact-page .contact-card { padding: 16px; }
+  .contact-page .contact-map-placeholder iframe { height: 460px; min-height: 460px; }
 }

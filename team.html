@@ -248,10 +248,12 @@ extra_scripts:
         <details class="team-student-programs team-former-student-programs">
           <summary>Student Programs</summary>
           <h3>Interns</h3>
-          <section class="team-simple-list team-intern-year">
-            <div class="team-intern-year-header">
-              <h4>2026</h4>
-            </div>
+          <details class="team-simple-list team-intern-year team-year-collapsible">
+            <summary class="team-intern-year-header">
+              <span class="team-year-chevron" aria-hidden="true"></span>
+              <span class="team-year-label">2026</span>
+              <span class="team-year-meta">4 terms &middot; 12 entries</span>
+            </summary>
             <div class="team-intern-table-wrap">
               <table class="team-intern-table">
                 <thead>
@@ -330,13 +332,15 @@ extra_scripts:
                 </tbody>
               </table>
             </div>
-          </section>
+          </details>
 
           <h3>UGRP @ DGIST</h3>
-          <section class="team-simple-list team-intern-year team-ugrp-year">
-            <div class="team-intern-year-header">
-              <h4>2026</h4>
-            </div>
+          <details class="team-simple-list team-intern-year team-ugrp-year team-year-collapsible">
+            <summary class="team-intern-year-header">
+              <span class="team-year-chevron" aria-hidden="true"></span>
+              <span class="team-year-label">2026</span>
+              <span class="team-year-meta">2 projects</span>
+            </summary>
             <div class="team-intern-table-wrap">
               <table class="team-intern-table team-ugrp-table">
                 <thead>
@@ -360,7 +364,7 @@ extra_scripts:
                 </tbody>
               </table>
             </div>
-          </section>
+          </details>
         </details>
 
       </section>
@@ -368,15 +372,32 @@ extra_scripts:
 
 <script>
   (() => {
-    function revealUgrpTeam() {
-      if (window.location.hash !== "#ugrp-2026-dori") return;
-      const target = document.getElementById("ugrp-2026-dori");
-      const section = target?.closest("details");
-      if (section) section.open = true;
-      requestAnimationFrame(() => target?.scrollIntoView({ block: "start" }));
+    function revealHashTarget() {
+      const rawHash = window.location.hash;
+      if (!rawHash || rawHash.length <= 1) return;
+      let id = "";
+      try {
+        id = decodeURIComponent(rawHash.slice(1));
+      } catch {
+        return;
+      }
+      const target = document.getElementById(id);
+      if (!target) return;
+      let opened = false;
+      let node = target.parentElement;
+      while (node) {
+        if (node.tagName === "DETAILS" && !node.open) {
+          node.open = true;
+          opened = true;
+        }
+        node = node.parentElement;
+      }
+      if (opened || id === "ugrp-2026-dori") {
+        requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
+      }
     }
-    window.addEventListener("hashchange", revealUgrpTeam);
-    window.addEventListener("pageshow", revealUgrpTeam);
-    revealUgrpTeam();
+    window.addEventListener("hashchange", revealHashTarget);
+    window.addEventListener("pageshow", revealHashTarget);
+    revealHashTarget();
   })();
 </script>

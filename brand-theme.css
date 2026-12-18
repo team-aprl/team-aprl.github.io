@@ -1,0 +1,33 @@
+/* =========================================================================
+   APRL Brand Color Singleton
+   Change ONLY `--aprl-brand` (and optionally `--aprl-brand-accent`) to
+   re-theme the entire site consistently across light and dark modes.
+   ========================================================================= */
+:root {
+  --aprl-brand: #0076b3;
+  --aprl-brand-accent: #ffd21c;
+
+  /* Auto-derived light-mode scale (neutral mixes keep any hue pure) */
+  --aprl-brand-dark: color-mix(in srgb, var(--aprl-brand) 78%, #000000);
+  --aprl-brand-vivid: color-mix(in srgb, var(--aprl-brand) 82%, #ffffff);
+  --aprl-brand-ink: color-mix(in srgb, var(--aprl-brand) 52%, #09131f);
+  --aprl-brand-soft: color-mix(in srgb, var(--aprl-brand) 10%, #ffffff);
+  --aprl-brand-soft-hover: color-mix(in srgb, var(--aprl-brand) 15%, #ffffff);
+  --aprl-brand-tint: color-mix(in srgb, var(--aprl-brand) 8%, transparent);
+  --aprl-brand-border: color-mix(in srgb, var(--aprl-brand) 36%, #ffffff);
+  --aprl-brand-underline: color-mix(in srgb, var(--aprl-brand) 45%, transparent);
+  --aprl-brand-shadow: color-mix(in srgb, var(--aprl-brand) 26%, transparent);
+  --aprl-brand-ring: color-mix(in srgb, var(--aprl-brand) 16%, transparent);
+
+  /* Auto-derived dark-mode scale (kept separate so --aprl-brand stays singleton) */
+  --aprl-brand-on-dark: color-mix(in srgb, var(--aprl-brand) 48%, #ffffff);
+  --aprl-brand-on-dark-hover: color-mix(in srgb, var(--aprl-brand) 28%, #ffffff);
+  --aprl-brand-on-dark-soft: color-mix(in srgb, var(--aprl-brand) 22%, transparent);
+  --aprl-brand-on-dark-border: color-mix(in srgb, var(--aprl-brand) 58%, #ffffff);
+
+  /* Semantic defaults */
+  --link: var(--aprl-brand);
+  --link-dark: var(--aprl-brand-dark);
+  --nav-accent: var(--aprl-brand);
+  --header-accent: var(--aprl-brand-vivid);
+}

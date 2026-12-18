@@ -1,13 +1,13 @@
 /* Team: retain portraits, member order and groups; clarify their visual hierarchy. */
 .team-page {
-  --link: #0076b3;
-  --link-dark: #005c8c;
+  --link: var(--aprl-brand);
+  --link-dark: var(--aprl-brand-dark);
   --team-surface: transparent;
   --team-border: #d5dfe8;
 }
 body.theme-dark .team-page {
-  --link: #81d2fa;
-  --link-dark: #b9e9ff;
+  --link: var(--aprl-brand-on-dark);
+  --link-dark: var(--aprl-brand-on-dark-hover);
   --team-surface: transparent;
   --team-border: #35495b;
 }
@@ -131,6 +131,73 @@ body .team-page .team-simple-list.team-intern-year {
   letter-spacing: -0.015em;
 }
 
+.team-intern-year + .team-intern-year {
+  margin-top: 10px;
+}
+
+details.team-year-collapsible > summary.team-intern-year-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 140ms ease;
+}
+
+details.team-year-collapsible > summary.team-intern-year-header::-webkit-details-marker {
+  display: none;
+}
+
+details.team-year-collapsible > summary.team-intern-year-header::marker {
+  content: "";
+}
+
+details.team-year-collapsible:not([open]) > summary.team-intern-year-header {
+  border-bottom: 0;
+}
+
+details.team-year-collapsible > summary.team-intern-year-header:hover,
+details.team-year-collapsible > summary.team-intern-year-header:focus-visible {
+  background: var(--surface-subtle, #f8fafc);
+  outline: none;
+}
+
+details.team-year-collapsible > summary.team-intern-year-header:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--link);
+}
+
+.team-year-chevron {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-right: 1.8px solid var(--muted);
+  border-bottom: 1.8px solid var(--muted);
+  transform: rotate(-45deg);
+  transition: transform 160ms ease, border-color 160ms ease;
+}
+
+details.team-year-collapsible[open] > summary.team-intern-year-header .team-year-chevron {
+  border-color: var(--link);
+  transform: rotate(45deg);
+}
+
+.team-year-label {
+  color: var(--ink);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums;
+}
+
+.team-year-meta {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
 .team-intern-notice {
   margin: 0;
   padding: 14px 18px;
@@ -230,8 +297,8 @@ body .team-page .team-simple-list.team-intern-year {
   font-size: 0.74rem;
   font-weight: 650;
   color: var(--link-dark);
-  background: #edf7fd;
-  border: 1px solid #c5e3f6;
+  background: var(--aprl-brand-soft);
+  border: 1px solid var(--aprl-brand-border);
 }
 
 .team-intern-affil {
@@ -287,17 +354,17 @@ body .team-page .team-simple-list.team-intern-year {
 }
 
 .team-page tr#ugrp-2026-dori:target td {
-  background: #f0f9ff;
+  background: var(--aprl-brand-soft);
 }
 
 body.theme-dark .team-page tr#ugrp-2026-dori:target td {
-  background: rgba(129, 210, 250, 0.12);
+  background: var(--aprl-brand-on-dark-soft);
 }
 
 body.theme-dark .team-intern-term-badge {
-  color: #b9e9ff;
-  background: rgba(129, 210, 250, 0.14);
-  border-color: rgba(129, 210, 250, 0.32);
+  color: var(--aprl-brand-on-dark-hover);
+  background: var(--aprl-brand-on-dark-soft);
+  border-color: var(--aprl-brand-on-dark-border);
 }
 
 body.theme-dark .team-intern-affil {

@@ -5,6 +5,8 @@ description: "Datasets and simulators released by the Autonomy and Perceptual Ro
 lang: "en"
 extra_styles:
   - /datasets-design.css
+extra_scripts:
+  - /datasets-toc.js?v=20261219-scrollspy
 ---
 
 <main class="page">
@@ -12,89 +14,93 @@ extra_styles:
         <div class="publications-heading">
           <div>
             <h1>Datasets</h1>
-            <p>Datasets, benchmarks, and simulators released by APRL</p>
+            <p>Datasets, benchmarks, and simulators released by APRL.</p>
           </div>
+          <p class="datasets-heading-count">4 releases &middot; 2026</p>
         </div>
 
-        <div class="datasets-layout">
-          <aside class="datasets-toc">
-            <nav aria-label="Dataset contents">
-              <p>Contents</p>
-              <ol>
-                <li><a href="#marslab-simulator" data-venue="iSpaRo26">MarsLab Simulator</a></li>
-                <li><a href="#lt-mem-dataset" data-venue="IROS26">LT-Mem Dataset</a></li>
-                <li><a href="#mag4d-slam-dataset" data-venue="IROS26">Mag4D-SLAM Dataset</a></li>
-                <li><a href="#scalemaster-dataset" data-venue="ICRA26">ScaleMaster Dataset</a></li>
+        <div class="datasets-shell">
+          <div class="datasets-card-stack">
+            <article id="marslab-simulator" class="dataset-card">
+              <div class="dataset-card-header">
+                <div>
+                  <span class="dataset-eyebrow"><span class="dataset-eyebrow-num">01</span> &middot; iSpaRo 2026</span>
+                  <h2><a href="https://kimhoyun-robotair.github.io/MarsLab/" target="_blank" rel="noopener noreferrer">MarsLab Simulator</a></h2>
+                  <p class="dataset-card-meta">Simulator for synthetic planetary data generation</p>
+                </div>
+                <a class="dataset-website-link" href="https://kimhoyun-robotair.github.io/MarsLab/" target="_blank" rel="noopener noreferrer">Project Website <span aria-hidden="true">&#8599;</span></a>
+              </div>
+
+              <div class="dataset-image-grid dataset-image-grid--contain">
+                <a href="assets/datasets/previews/marslab-overview-preview.webp"><img src="assets/datasets/thumbs/marslab-overview-thumb.webp" alt="MarsLab overview of navigation, RGB, depth, LiDAR, SLAM, and visual place recognition capabilities" width="800" height="946" loading="lazy" decoding="async" /></a>
+                <a href="assets/datasets/previews/marslab-environments-preview.webp"><img src="assets/datasets/thumbs/marslab-environments-thumb.webp" alt="MarsLab Main Crater, Mars Base, crater interior, and base assets environments" width="800" height="558" loading="lazy" decoding="async" /></a>
+                <a href="assets/datasets/previews/marslab-crater-viewpoints-preview.webp"><img src="assets/datasets/thumbs/marslab-crater-viewpoints-thumb.webp" alt="MarsLab crater rendered from two azimuth viewpoints" width="800" height="289" loading="lazy" decoding="async" /></a>
+              </div>
+            </article>
+
+            <article id="lt-mem-dataset" class="dataset-card">
+              <div class="dataset-card-header">
+                <div>
+                  <span class="dataset-eyebrow"><span class="dataset-eyebrow-num">02</span> &middot; IROS 2026</span>
+                  <h2><a href="https://lt-mem.github.io/" target="_blank" rel="noopener noreferrer">LT-Mem Dataset</a></h2>
+                  <p class="dataset-card-meta">Dataset for lifelong scene understanding and LT-VQA</p>
+                </div>
+                <a class="dataset-website-link" href="https://lt-mem.github.io/" target="_blank" rel="noopener noreferrer">Project Website <span aria-hidden="true">&#8599;</span></a>
+              </div>
+
+              <div class="dataset-image-grid">
+                <a href="assets/datasets/previews/lt-mem-paper-overview-preview.webp"><img src="assets/datasets/thumbs/lt-mem-paper-overview-thumb.webp" alt="LT-Mem paper overview contrasting state-only memory with volatility-aware Tri-Memory" width="800" height="500" loading="lazy" decoding="async" /></a>
+                <a href="assets/datasets/previews/lt-mem-lt-vqa-environments-preview.webp"><img src="assets/datasets/thumbs/lt-mem-lt-vqa-environments-thumb.webp" alt="LT-VQA dataset environments with aligned 3D maps and multi-session trajectories" width="800" height="500" loading="lazy" decoding="async" /></a>
+                <a href="assets/datasets/previews/lt-mem-tri-memory-example-preview.webp"><img src="assets/datasets/thumbs/lt-mem-tri-memory-example-thumb.webp" alt="LT-Mem Tri-Memory example tracking robot-dog movement across sessions" width="800" height="500" loading="lazy" decoding="async" /></a>
+              </div>
+            </article>
+
+            <article id="mag4d-slam-dataset" class="dataset-card">
+              <div class="dataset-card-header">
+                <div>
+                  <span class="dataset-eyebrow"><span class="dataset-eyebrow-num">03</span> &middot; IROS 2026</span>
+                  <h2><a href="https://mag4d-dataset.github.io/Mag4d-Dataset/" target="_blank" rel="noopener noreferrer">Mag4D-SLAM Dataset</a></h2>
+                  <p class="dataset-card-meta">Repeated-traversal multimodal geomagnetic dataset</p>
+                </div>
+                <a class="dataset-website-link" href="https://mag4d-dataset.github.io/Mag4d-Dataset/" target="_blank" rel="noopener noreferrer">Project Website <span aria-hidden="true">&#8599;</span></a>
+              </div>
+
+              <div class="dataset-image-grid">
+                <a href="assets/datasets/previews/mag4d-slam-dataset-1-preview.webp"><img src="assets/datasets/thumbs/mag4d-slam-dataset-1-thumb.webp" alt="Mag4D-SLAM Dataset overview 1" width="800" height="549" loading="lazy" decoding="async" /></a>
+                <a href="assets/datasets/previews/mag4d-slam-dataset-2-preview.webp"><img src="assets/datasets/thumbs/mag4d-slam-dataset-2-thumb.webp" alt="Mag4D-SLAM Dataset overview 2" width="800" height="448" loading="lazy" decoding="async" /></a>
+                <a href="assets/datasets/previews/mag4d-slam-dataset-3-preview.webp"><img src="assets/datasets/thumbs/mag4d-slam-dataset-3-thumb.webp" alt="Mag4D-SLAM Dataset overview 3" width="800" height="386" loading="lazy" decoding="async" /></a>
+              </div>
+            </article>
+
+            <article id="scalemaster-dataset" class="dataset-card">
+              <div class="dataset-card-header">
+                <div>
+                  <span class="dataset-eyebrow"><span class="dataset-eyebrow-num">04</span> &middot; ICRA 2026</span>
+                  <h2><a href="https://scalemaster-dataset.github.io/" target="_blank" rel="noopener noreferrer">ScaleMaster Dataset</a></h2>
+                  <p class="dataset-card-meta">Dataset and benchmark for scale-consistent monocular visual SLAM</p>
+                </div>
+                <a class="dataset-website-link" href="https://scalemaster-dataset.github.io/" target="_blank" rel="noopener noreferrer">Project Website <span aria-hidden="true">&#8599;</span></a>
+              </div>
+
+              <div class="dataset-image-grid">
+                <a href="assets/datasets/previews/scalemaster-overview-preview.webp"><img src="assets/datasets/thumbs/scalemaster-overview-thumb.webp" alt="ScaleMaster Dataset trajectory visualization" width="800" height="535" loading="lazy" decoding="async" /></a>
+                <a href="assets/datasets/previews/scalemaster-pgo-1-preview.webp"><img src="assets/datasets/thumbs/scalemaster-pgo-1-thumb.webp" alt="ScaleMaster Dataset pose graph optimization result 1" width="585" height="919" loading="lazy" decoding="async" /></a>
+                <a href="assets/datasets/previews/scalemaster-pgo-2-preview.webp"><img src="assets/datasets/thumbs/scalemaster-pgo-2-thumb.webp" alt="ScaleMaster Dataset pose graph optimization result 2" width="800" height="320" loading="lazy" decoding="async" /></a>
+              </div>
+            </article>
+          </div>
+
+          <aside class="datasets-rail" aria-label="On this page">
+            <nav>
+              <p class="datasets-rail-title">On this page</p>
+              <ol class="datasets-rail-list">
+                <li><a class="is-active" href="#marslab-simulator" aria-current="location"><span>MarsLab Simulator</span><small>iSpaRo 2026</small></a></li>
+                <li><a href="#lt-mem-dataset"><span>LT-Mem Dataset</span><small>IROS 2026</small></a></li>
+                <li><a href="#mag4d-slam-dataset"><span>Mag4D-SLAM Dataset</span><small>IROS 2026</small></a></li>
+                <li><a href="#scalemaster-dataset"><span>ScaleMaster Dataset</span><small>ICRA 2026</small></a></li>
               </ol>
             </nav>
           </aside>
-
-          <div class="datasets-card-stack">
-        <article id="marslab-simulator" class="dataset-card">
-          <div class="dataset-card-header">
-            <div>
-              <h2><a href="https://kimhoyun-robotair.github.io/MarsLab/">MarsLab Simulator</a></h2>
-              <p class="dataset-card-meta"><span class="dataset-venue-label">iSpaRo 2026</span><span>Simulator for synthetic planetary data generation</span></p>
-            </div>
-            <a href="https://kimhoyun-robotair.github.io/MarsLab/">Website</a>
-          </div>
-
-          <div class="dataset-image-grid dataset-image-grid--contain">
-            <a href="assets/datasets/previews/marslab-overview-preview.webp"><img src="assets/datasets/thumbs/marslab-overview-thumb.webp" alt="MarsLab overview of navigation, RGB, depth, LiDAR, SLAM, and visual place recognition capabilities" width="800" height="946" loading="lazy" decoding="async" /></a>
-            <a href="assets/datasets/previews/marslab-environments-preview.webp"><img src="assets/datasets/thumbs/marslab-environments-thumb.webp" alt="MarsLab Main Crater, Mars Base, crater interior, and base assets environments" width="800" height="558" loading="lazy" decoding="async" /></a>
-            <a href="assets/datasets/previews/marslab-crater-viewpoints-preview.webp"><img src="assets/datasets/thumbs/marslab-crater-viewpoints-thumb.webp" alt="MarsLab crater rendered from two azimuth viewpoints" width="800" height="289" loading="lazy" decoding="async" /></a>
-          </div>
-        </article>
-
-        <article id="lt-mem-dataset" class="dataset-card">
-          <div class="dataset-card-header">
-            <div>
-              <h2><a href="https://lt-mem.github.io/">LT-Mem Dataset</a></h2>
-              <p class="dataset-card-meta"><span class="dataset-venue-label">IROS 2026</span><span>Dataset for lifelong scene understanding and LT-VQA</span></p>
-            </div>
-            <a href="https://lt-mem.github.io/">Website</a>
-          </div>
-
-          <div class="dataset-image-grid">
-            <a href="assets/datasets/previews/lt-mem-paper-overview-preview.webp"><img src="assets/datasets/thumbs/lt-mem-paper-overview-thumb.webp" alt="LT-Mem paper overview contrasting state-only memory with volatility-aware Tri-Memory" width="800" height="500" loading="lazy" decoding="async" /></a>
-            <a href="assets/datasets/previews/lt-mem-lt-vqa-environments-preview.webp"><img src="assets/datasets/thumbs/lt-mem-lt-vqa-environments-thumb.webp" alt="LT-VQA dataset environments with aligned 3D maps and multi-session trajectories" width="800" height="500" loading="lazy" decoding="async" /></a>
-            <a href="assets/datasets/previews/lt-mem-tri-memory-example-preview.webp"><img src="assets/datasets/thumbs/lt-mem-tri-memory-example-thumb.webp" alt="LT-Mem Tri-Memory example tracking robot-dog movement across sessions" width="800" height="500" loading="lazy" decoding="async" /></a>
-          </div>
-        </article>
-
-        <article id="mag4d-slam-dataset" class="dataset-card">
-          <div class="dataset-card-header">
-            <div>
-              <h2><a href="https://mag4d-dataset.github.io/Mag4d-Dataset/">Mag4D-SLAM Dataset</a></h2>
-              <p class="dataset-card-meta"><span class="dataset-venue-label">IROS 2026</span><span>Repeated-traversal multimodal geomagnetic dataset</span></p>
-            </div>
-            <a href="https://mag4d-dataset.github.io/Mag4d-Dataset/">Website</a>
-          </div>
-
-          <div class="dataset-image-grid">
-            <a href="assets/datasets/previews/mag4d-slam-dataset-1-preview.webp"><img src="assets/datasets/thumbs/mag4d-slam-dataset-1-thumb.webp" alt="Mag4D-SLAM Dataset overview 1" width="800" height="549" loading="lazy" decoding="async" /></a>
-            <a href="assets/datasets/previews/mag4d-slam-dataset-2-preview.webp"><img src="assets/datasets/thumbs/mag4d-slam-dataset-2-thumb.webp" alt="Mag4D-SLAM Dataset overview 2" width="800" height="448" loading="lazy" decoding="async" /></a>
-            <a href="assets/datasets/previews/mag4d-slam-dataset-3-preview.webp"><img src="assets/datasets/thumbs/mag4d-slam-dataset-3-thumb.webp" alt="Mag4D-SLAM Dataset overview 3" width="800" height="386" loading="lazy" decoding="async" /></a>
-          </div>
-        </article>
-
-        <article id="scalemaster-dataset" class="dataset-card">
-          <div class="dataset-card-header">
-            <div>
-              <h2><a href="https://scalemaster-dataset.github.io/">ScaleMaster Dataset</a></h2>
-              <p class="dataset-card-meta"><span class="dataset-venue-label">ICRA 2026</span><span>Dataset and benchmark for scale-consistent monocular visual SLAM</span></p>
-            </div>
-            <a href="https://scalemaster-dataset.github.io/">Website</a>
-          </div>
-
-          <div class="dataset-image-grid">
-            <a href="assets/datasets/previews/scalemaster-overview-preview.webp"><img src="assets/datasets/thumbs/scalemaster-overview-thumb.webp" alt="ScaleMaster Dataset trajectory visualization" width="800" height="535" loading="lazy" decoding="async" /></a>
-            <a href="assets/datasets/previews/scalemaster-pgo-1-preview.webp"><img src="assets/datasets/thumbs/scalemaster-pgo-1-thumb.webp" alt="ScaleMaster Dataset pose graph optimization result 1" width="585" height="919" loading="lazy" decoding="async" /></a>
-            <a href="assets/datasets/previews/scalemaster-pgo-2-preview.webp"><img src="assets/datasets/thumbs/scalemaster-pgo-2-thumb.webp" alt="ScaleMaster Dataset pose graph optimization result 2" width="800" height="320" loading="lazy" decoding="async" /></a>
-          </div>
-        </article>
-
-          </div>
         </div>
 
       </section>

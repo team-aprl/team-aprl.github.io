@@ -1,18 +1,41 @@
 /* Projects: white cards, restrained accents, unchanged content and controls. */
-#funded-projects { --link: #0076b3; --link-dark: #005c8c; --project-border: #d7dde3; }
-body.theme-dark #funded-projects { --link: #81d2fa; --link-dark: #b9e9ff; --project-border: #354452; }
-#funded-projects .publications-heading { padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+#funded-projects { --link: var(--aprl-brand); --link-dark: var(--aprl-brand-dark); --project-border: #d7dde3; }
+body.theme-dark #funded-projects { --link: var(--aprl-brand-on-dark); --link-dark: var(--aprl-brand-on-dark-hover); --project-border: #354452; }
+#funded-projects .publications-heading { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 20px; padding-bottom: 10px; border-bottom: 0; margin-bottom: 6px; }
 #funded-projects .publications-heading h1 { letter-spacing: -.025em; }
-#funded-projects .project-controls { padding: 0; }
-#funded-projects .project-language-buttons { background: transparent; border-radius: 8px; border-color: color-mix(in srgb, var(--line) 82%, transparent); }
-#funded-projects .project-language-buttons button { color: var(--muted); border-radius: 6px; font-size: .82rem; font-weight: 600; }
-#funded-projects .project-language-buttons button.is-active { background: #0076b3; color: #fff; }
-#funded-projects .project-language-toggle > span { font-weight: 600; font-size: .75rem; }
-#funded-projects .project-status-row { padding: 0; background: transparent; border: 0; border-radius: 0; }
-#funded-projects .project-status-row span { color: var(--text); font-weight: 600; }
-#funded-projects .project-status-row button:not(.project-summary-label) { border-radius: 6px; padding: 4px 10px; color: var(--link); background: transparent; border-color: color-mix(in srgb, var(--line) 72%, transparent); font-weight: 600; }
-#funded-projects .project-status-row button.is-active:not(.project-summary-label) { color: #fff; background: #0076b3; border-color: #0076b3; }
-#funded-projects .project-status-row .project-summary-label.is-active span { color: var(--link); }
+#funded-projects .project-controls { display: flex; align-items: center; padding: 0; margin-bottom: 22px; border-bottom: 1px solid var(--light-line); }
+body #funded-projects .project-status-row { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 4px; padding: 0; margin: 0; background: transparent; border: 0; border-radius: 0; }
+body #funded-projects .project-status-row button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 8px 12px 10px;
+  margin-bottom: -1px;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 6px 6px 0 0;
+  font-size: .85rem;
+  font-weight: 600;
+  box-shadow: none;
+  cursor: pointer;
+  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+body #funded-projects .project-status-row span { color: inherit; font-size: inherit; font-weight: inherit; }
+body #funded-projects .project-status-row button:hover { color: var(--ink); background: var(--surface-subtle); }
+body #funded-projects .project-status-row button.is-active,
+body.theme-dark #funded-projects .project-status-row button.is-active,
+body #funded-projects .project-status-row .project-summary-label.is-active,
+body.theme-dark #funded-projects .project-status-row .project-summary-label.is-active {
+  color: var(--ink);
+  background: transparent;
+  border-color: transparent;
+  border-bottom-color: var(--aprl-brand);
+  font-weight: 700;
+}
+body #funded-projects .project-status-row .project-summary-label.is-active span,
+body.theme-dark #funded-projects .project-status-row .project-summary-label.is-active span { color: var(--ink); }
 #funded-projects .publication-year { color: var(--text); font-size: 1.35rem; letter-spacing: -.025em; font-weight: 650; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
 #funded-projects .project-controls + .publication-year { padding-top: 0; border-top: 0; }
 #funded-projects .project-completed-group > summary { margin-top: 28px; cursor: pointer; user-select: none; }
@@ -27,7 +50,7 @@ body.theme-dark #funded-projects { --link: #81d2fa; --link-dark: #b9e9ff; --proj
   width: 4px;
   height: 1em;
   border-radius: 4px;
-  background: #009fe8;
+  background: var(--aprl-brand-vivid);
 }
 #funded-projects .project-current-list .project-card:is([data-project-roles~="pi"], [data-project-roles~="co"]) .publication-title-row h3::before {
   background: #22a06b;

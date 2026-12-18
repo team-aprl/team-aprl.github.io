@@ -9,16 +9,15 @@ extra_styles:
 
 <main class="page">
       <section id="funded-projects" class="publications-section projects-section">
-        <div class="publications-heading"><div><h1>Funded Projects</h1><p>12 entries &middot; updated Dec 19, 2026</p></div></div>
-        <div class="project-controls">
-          <div class="project-language-toggle" aria-label="Funded project language">
-            <span>Language</span>
-            <div class="project-language-buttons language-control">
-              <button class="is-active" type="button" data-project-lang="en" aria-pressed="true">EN</button>
-              <button type="button" data-project-lang="ko" aria-pressed="false">한국어</button>
-            </div>
+        <div class="publications-heading">
+          <div><h1>Funded Projects</h1><p>12 entries &middot; updated Dec 19, 2026</p></div>
+          <div class="project-language-buttons language-control" role="group" aria-label="Funded project language">
+            <button class="is-active" type="button" data-project-lang="en" aria-pressed="true">EN</button>
+            <button type="button" data-project-lang="ko" aria-pressed="false">한국어</button>
           </div>
-          <div class="project-status-row" aria-label="Project summary">
+        </div>
+        <div class="project-controls">
+          <div class="project-status-row" role="tablist" aria-label="Project summary">
             <button class="project-summary-label" type="button" data-project-role-filter="all" aria-pressed="true"><span>Current</span></button>
             <button type="button" data-project-role-filter="pi" aria-pressed="false">1&#52293;</button>
             <button type="button" data-project-role-filter="co" aria-pressed="false">5&#44277;</button>

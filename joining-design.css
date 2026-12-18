@@ -1,11 +1,8 @@
 /* Joining APRL: restrained guide styling, preserving both language versions. */
-.joining-page { --link: #0076b3; --link-dark: #005c8c; }
-body.theme-dark .joining-page { --link: #81d2fa; --link-dark: #b9e9ff; }
+.joining-page { --link: var(--aprl-brand); --link-dark: var(--aprl-brand-dark); }
+body.theme-dark .joining-page { --link: var(--aprl-brand-on-dark); --link-dark: var(--aprl-brand-on-dark-hover); }
 .joining-page .publications-heading { padding-bottom: 18px; border-bottom: 1px solid var(--line); }
 .joining-page .publications-heading h1 { letter-spacing: -.025em; }
-body .joining-page .joining-language-tabs { background: var(--surface-subtle, #f8fafc); border-color: var(--card-border, var(--line)); border-radius: 8px; padding: 2px; }
-body .joining-page .joining-language-tabs button { color: var(--muted); border-radius: 6px; font-size: .82rem; font-weight: 600; }
-body .joining-page .joining-language-tabs button.is-active { color: #fff; background: #0076b3; }
 body .joining-page .joining-card { background: var(--paper); border: 1px solid var(--card-border, var(--line)); border-radius: 10px; box-shadow: var(--card-shadow, none); }
 .joining-page .joining-language-panel > .joining-card:first-child { border-top: 3px solid var(--link); }
 .joining-page .joining-card h2 { color: var(--text); font-size: 1.25rem; font-weight: 600; letter-spacing: -.015em; padding-bottom: 12px; border-bottom: 1px solid var(--light-line); }

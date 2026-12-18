@@ -1,10 +1,97 @@
 /* Gallery: restrained framing, preserving photo order and carousel layouts. */
-.gallery-section { --link: #0076b3; }
-body.theme-dark .gallery-section { --link: #81d2fa; }
-.gallery-section .publications-heading { padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.gallery-section { --link: var(--aprl-brand); }
+body.theme-dark .gallery-section { --link: var(--aprl-brand-on-dark); }
+.gallery-section .publications-heading { padding-bottom: 12px; border-bottom: 0; margin-bottom: 8px; }
 .gallery-section .publications-heading h1 { letter-spacing: -.025em; }
+.gallery-section .gallery-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin: 0 0 24px;
+  border-bottom: 1px solid var(--light-line);
+}
+.gallery-section .gallery-year-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+}
+body .gallery-section .gallery-year-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 8px 10px 10px;
+  margin-bottom: -1px;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 6px 6px 0 0;
+  font: inherit;
+  font-size: .86rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  box-shadow: none;
+  cursor: pointer;
+  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+body .gallery-section .gallery-year-tabs button:hover,
+body .gallery-section .gallery-year-tabs button:focus-visible {
+  color: var(--ink);
+  background: var(--surface-subtle);
+  border-color: transparent;
+  outline: none;
+}
+body .gallery-section .gallery-year-tabs button.is-active,
+body.theme-dark .gallery-section .gallery-year-tabs button.is-active {
+  color: var(--ink);
+  background: transparent;
+  border-color: transparent;
+  border-bottom-color: var(--aprl-brand);
+  font-weight: 700;
+  box-shadow: none;
+}
+body.theme-dark .gallery-section .gallery-year-tabs button.is-active {
+  border-bottom-color: var(--aprl-brand-on-dark);
+}
+.gallery-section .gallery-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  color: var(--muted);
+  font-size: .71rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+body .gallery-section .gallery-year-tabs button.is-active .gallery-tab-count {
+  background: var(--aprl-brand-soft);
+  color: var(--aprl-brand-ink);
+}
+body.theme-dark .gallery-section .gallery-year-tabs button.is-active .gallery-tab-count {
+  background: var(--aprl-brand-on-dark-soft);
+  color: var(--aprl-brand-on-dark-hover);
+}
+.gallery-section .gallery-toolbar-meta {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
 .gallery-section .gallery-year-group { border-top: 0; padding-top: 0; gap: 16px; }
+.gallery-section .gallery-year-group[hidden] { display: none; }
 .gallery-section .gallery-year-group + .gallery-year-group { margin-top: 30px; }
+.gallery-section .gallery-year-group.is-first-visible { margin-top: 0; }
 .gallery-section .gallery-year-heading { color: var(--text); font-size: 1.35rem; font-weight: 650; letter-spacing: -.025em; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
 body .gallery-section .gallery-grid figure {
   background: var(--paper);

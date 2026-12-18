@@ -6,7 +6,7 @@ lang: "en"
 extra_styles:
   - /gallery-design.css
 extra_scripts:
-  - "gallery-carousel.js"
+  - "gallery-carousel.js?v=20261219-year-tabs"
 ---
 
 <main class="page">
@@ -18,7 +18,16 @@ extra_scripts:
           </div>
         </div>
 
-        <section class="gallery-year-group" aria-labelledby="gallery-year-2026">
+        <div class="gallery-toolbar" aria-label="Gallery year filter">
+          <div class="gallery-year-tabs" role="tablist" aria-label="Filter gallery by year">
+            <button class="is-active" type="button" role="tab" data-gallery-year-tab="all" aria-selected="true"><span>All</span><span class="gallery-tab-count">23</span></button>
+            <button type="button" role="tab" data-gallery-year-tab="2026" aria-selected="false"><span>2026</span><span class="gallery-tab-count">14</span></button>
+            <button type="button" role="tab" data-gallery-year-tab="2025" aria-selected="false"><span>2025</span><span class="gallery-tab-count">9</span></button>
+          </div>
+          <p class="gallery-toolbar-meta" aria-live="polite">23 moments &middot; 2025–2026</p>
+        </div>
+
+        <section class="gallery-year-group is-first-visible" data-gallery-year="2026" aria-labelledby="gallery-year-2026">
           <h2 id="gallery-year-2026" class="gallery-year-heading">2026</h2>
           <div class="gallery-grid gallery-feature-grid">
           <figure id="year-end-party-2026">
@@ -183,7 +192,7 @@ extra_scripts:
           </div>
         </section>
 
-        <section class="gallery-year-group" aria-labelledby="gallery-year-2025">
+        <section class="gallery-year-group" data-gallery-year="2025" aria-labelledby="gallery-year-2025">
           <h2 id="gallery-year-2025" class="gallery-year-heading">2025</h2>
           <div class="gallery-grid gallery-feature-grid">
           <figure>

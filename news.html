@@ -23,21 +23,22 @@ extra_scripts:
           </div>
         </div>
 
-        <div class="news-filter-panel" aria-label="News category filters" data-news-aria-en="News category filters" data-news-aria-ko="소식 분류 필터">
-          <span data-news-text-en="Category" data-news-text-ko="분류">Category</span>
-          <div class="news-filter-buttons">
-            <button class="is-active" type="button" data-news-filter="all" data-news-text-en="All" data-news-text-ko="전체" aria-pressed="true">All</button>
-            <button type="button" data-news-filter="funding" data-news-text-en="Funding" data-news-text-ko="연구비" aria-pressed="false">Funding</button>
-            <button type="button" data-news-filter="award" data-news-text-en="Award" data-news-text-ko="수상" aria-pressed="false">Award</button>
-            <button type="button" data-news-filter="publication" data-news-text-en="Paper" data-news-text-ko="논문" aria-pressed="false">Paper</button>
-            <button type="button" data-news-filter="people" data-news-text-en="People" data-news-text-ko="구성원" aria-pressed="false">People</button>
-            <button type="button" data-news-filter="service" data-news-text-en="Service" data-news-text-ko="학술봉사" aria-pressed="false">Service</button>
-            <button type="button" data-news-filter="event" data-news-text-en="Event" data-news-text-ko="행사" aria-pressed="false">Event</button>
+        <div class="news-toolbar">
+          <div class="news-filter-panel" aria-label="News category filters" data-news-aria-en="News category filters" data-news-aria-ko="소식 분류 필터">
+            <div class="news-filter-buttons" role="tablist" aria-label="News categories">
+              <button class="is-active" type="button" data-news-filter="all" aria-pressed="true"><span class="news-tab-label" data-news-text-en="All" data-news-text-ko="전체">All</span><span class="news-tab-count"></span></button>
+              <button type="button" data-news-filter="funding" aria-pressed="false"><span class="news-tab-label" data-news-text-en="Funding" data-news-text-ko="연구비">Funding</span><span class="news-tab-count"></span></button>
+              <button type="button" data-news-filter="award" aria-pressed="false"><span class="news-tab-label" data-news-text-en="Award" data-news-text-ko="수상">Award</span><span class="news-tab-count"></span></button>
+              <button type="button" data-news-filter="publication" aria-pressed="false"><span class="news-tab-label" data-news-text-en="Paper" data-news-text-ko="논문">Paper</span><span class="news-tab-count"></span></button>
+              <button type="button" data-news-filter="people" aria-pressed="false"><span class="news-tab-label" data-news-text-en="People" data-news-text-ko="구성원">People</span><span class="news-tab-count"></span></button>
+              <button type="button" data-news-filter="service" aria-pressed="false"><span class="news-tab-label" data-news-text-en="Service" data-news-text-ko="학술봉사">Service</span><span class="news-tab-count"></span></button>
+              <button type="button" data-news-filter="event" aria-pressed="false"><span class="news-tab-label" data-news-text-en="Event" data-news-text-ko="행사">Event</span><span class="news-tab-count"></span></button>
+            </div>
           </div>
-        </div>
-        <div class="news-collapse-actions" aria-label="News year visibility controls" data-news-aria-en="News year visibility controls" data-news-aria-ko="연도별 소식 펼침 제어">
-          <button type="button" data-news-collapse-all data-news-text-en="Collapse all" data-news-text-ko="모두 접기">Collapse all</button>
-          <button type="button" data-news-expand-all data-news-text-en="Expand all" data-news-text-ko="모두 펼치기">Expand all</button>
+          <div class="news-collapse-actions" aria-label="News year visibility controls" data-news-aria-en="News year visibility controls" data-news-aria-ko="연도별 소식 펼침 제어">
+            <button type="button" data-news-collapse-all data-news-text-en="Collapse all" data-news-text-ko="모두 접기">Collapse all</button>
+            <button type="button" data-news-expand-all data-news-text-en="Expand all" data-news-text-ko="모두 펼치기">Expand all</button>
+          </div>
         </div>
 
         <div class="publication-year" data-news-year>2026</div>
@@ -260,6 +261,16 @@ extra_scripts:
       }
     }
 
+    filters.forEach((filter) => {
+      const category = filter.dataset.newsFilter;
+      const countEl = filter.querySelector(".news-tab-count");
+      if (!countEl) return;
+      const total = category === "all"
+        ? items.length
+        : items.filter((item) => item.dataset.newsCategory === category).length;
+      countEl.textContent = String(total);
+    });
+
     yearHeadings.forEach((yearHeading) => {
       const label = yearHeading.textContent.trim();
       yearHeading.dataset.yearLabel = label;
@@ -284,10 +295,11 @@ extra_scripts:
         if (category === "all") return;
         const total = yearHeading.nextElementSibling.querySelectorAll(`[data-news-category="${category}"]`).length;
         if (!total) return;
+        const labelEl = filter.querySelector(".news-tab-label") || filter;
         const badge = document.createElement("span");
         badge.className = `news-tag tag-${category}`;
-        badge.dataset.newsTextEn = `${filter.dataset.newsTextEn} ${total}`;
-        badge.dataset.newsTextKo = `${filter.dataset.newsTextKo} ${total}`;
+        badge.dataset.newsTextEn = `${labelEl.dataset.newsTextEn} ${total}`;
+        badge.dataset.newsTextKo = `${labelEl.dataset.newsTextKo} ${total}`;
         badge.textContent = badge.dataset.newsTextEn;
         summary.append(badge);
       });
