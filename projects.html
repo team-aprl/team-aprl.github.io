@@ -109,28 +109,31 @@ extra_styles:
             <a class="publication-figure" href="assets/funded-projects/start-up.png"><img src="assets/funded-projects/thumbs/start-up-thumb.webp" alt="Figure for Start-up" width="800" height="412" loading="lazy" decoding="async" /></a>
           </article>
         </div>
-        <div class="publication-year">Completed</div><div class="publication-list project-completed-list">
-          <article class="publication-card project-card">
-            <div class="publication-body"><div class="publication-title-row"><span class="pub-badge project-completed">Completed</span><h3>P2P</h3></div><div class="publication-meta">
-                <span><b>Role</b>Participant (1공)</span>
-                <span><b>Period</b>2025.09 - 2026.03</span>
-                <span><b>Funding Source</b>Ministry of Trade, Industry and Energy</span>
-                <span><b>Program</b>Autonomous Driving Technology Development Innovation Program, Korea Evaluation Institute of Industrial Technology</span>
-                <span><b>Title</b>Development of a Lv.4 passenger-van autonomous driving vehicle platform for point-to-point mobility in designated areas</span>
-            </div></div>
-            <a class="publication-figure" href="assets/funded-projects/p2p.png"><img src="assets/funded-projects/thumbs/p2p-thumb.webp" alt="Figure for P2P" width="800" height="449" loading="lazy" decoding="async" /></a>
-          </article>
+        <details class="project-completed-group">
+          <summary class="publication-year">Completed</summary>
+          <div class="publication-list project-completed-list">
+            <article class="publication-card project-card">
+              <div class="publication-body"><div class="publication-title-row"><span class="pub-badge project-completed">Completed</span><h3>P2P</h3></div><div class="publication-meta">
+                  <span><b>Role</b>Participant (1공)</span>
+                  <span><b>Period</b>2025.09 - 2026.03</span>
+                  <span><b>Funding Source</b>Ministry of Trade, Industry and Energy</span>
+                  <span><b>Program</b>Autonomous Driving Technology Development Innovation Program, Korea Evaluation Institute of Industrial Technology</span>
+                  <span><b>Title</b>Development of a Lv.4 passenger-van autonomous driving vehicle platform for point-to-point mobility in designated areas</span>
+              </div></div>
+              <a class="publication-figure" href="assets/funded-projects/p2p.png"><img src="assets/funded-projects/thumbs/p2p-thumb.webp" alt="Figure for P2P" width="800" height="449" loading="lazy" decoding="async" /></a>
+            </article>
 
-          <article class="publication-card project-card">
-            <div class="publication-body"><div class="publication-title-row"><span class="pub-badge project-completed">Completed</span><h3>N-HRHR</h3></div><div class="publication-meta">
-                <span><b>Role</b>Participant (0공)</span>
-                <span><b>Period</b>2025.07 - 2025.12</span>
-                <span><b>Funding Source</b>DGIST</span>
-                <span><b>Title</b>Exploring human-robot collaborative coexistence in the era of large-scale robots</span>
-            </div></div>
-            <a class="publication-figure" href="assets/funded-projects/n-hrhr.png"><img src="assets/funded-projects/thumbs/n-hrhr-thumb.webp" alt="Figure for N-HRHR" width="800" height="449" loading="lazy" decoding="async" /></a>
-          </article>
-        </div>
+            <article class="publication-card project-card">
+              <div class="publication-body"><div class="publication-title-row"><span class="pub-badge project-completed">Completed</span><h3>N-HRHR</h3></div><div class="publication-meta">
+                  <span><b>Role</b>Participant (0공)</span>
+                  <span><b>Period</b>2025.07 - 2025.12</span>
+                  <span><b>Funding Source</b>DGIST</span>
+                  <span><b>Title</b>Exploring human-robot collaborative coexistence in the era of large-scale robots</span>
+              </div></div>
+              <a class="publication-figure" href="assets/funded-projects/n-hrhr.png"><img src="assets/funded-projects/thumbs/n-hrhr-thumb.webp" alt="Figure for N-HRHR" width="800" height="449" loading="lazy" decoding="async" /></a>
+            </article>
+          </div>
+        </details>
       </section>
       <script>
         (() => {
@@ -326,10 +329,7 @@ extra_styles:
               card.classList.toggle("is-hidden", filtering && !roles.includes(activeProjectRoleFilter));
             });
 
-            const completedYear = section.querySelectorAll(".publication-year")[1];
-            const completedList = section.querySelector(".project-completed-list");
-            if (completedYear) completedYear.classList.toggle("is-hidden", filtering);
-            if (completedList) completedList.classList.toggle("is-hidden", filtering);
+            section.querySelector(".project-completed-group").hidden = filtering;
           }
 
           cacheOriginals();
