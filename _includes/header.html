@@ -15,7 +15,7 @@
   <div class="header-main-wrap">
     <div class="header-inner lab-header">
       <div class="lab-mark">
-        <a class="lab-logo-link" href="{{ '/assets/site/aprl-avatar.png' | relative_url }}" aria-label="View APRL logo"><img src="{{ '/assets/site/thumbs/aprl-avatar-thumb.webp' | relative_url }}" alt="APRL logo" width="256" height="256" loading="eager" decoding="async" /></a>
+        <a class="lab-logo-link" href="{{ '/assets/site/aprl-avatar.png' | relative_url }}" data-alt-href="{{ '/assets/site/aprl-avatar-jelly.jpg' | relative_url }}" data-alt-src="{{ '/assets/site/thumbs/aprl-avatar-jelly-thumb.webp' | relative_url }}" aria-label="View APRL logo"><img src="{{ '/assets/site/thumbs/aprl-avatar-thumb.webp' | relative_url }}" alt="APRL logo" width="256" height="256" loading="eager" decoding="async" /></a>
         <div class="lab-title-block">
           <a class="lab-title-link" href="{{ '/' | relative_url }}"><strong>APRL</strong><span class="lab-title-full">Autonomy &amp; Perceptual Robotics Lab</span></a>
           <a class="lab-department-link" href="https://www.dgist.ac.kr/robot/" target="_blank" rel="noopener noreferrer"><small>DGIST Robotics &amp; Mechatronics</small></a>
@@ -40,4 +40,16 @@
       </nav>
     </div>
   </div>
+  <script>
+    (() => {
+      if (Math.random() >= 0.5) return;
+      const link = document.querySelector(".site-header .lab-logo-link");
+      const img = link?.querySelector("img");
+      if (!link || !img) return;
+      const altHref = link.getAttribute("data-alt-href");
+      const altSrc = link.getAttribute("data-alt-src");
+      if (altHref) link.setAttribute("href", altHref);
+      if (altSrc) img.setAttribute("src", altSrc);
+    })();
+  </script>
 </header>
