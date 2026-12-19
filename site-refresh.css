@@ -279,10 +279,9 @@ body .datasets-section .dataset-card-header > a:hover {
   border-color: var(--link);
 }
 
-/* Home hero & recruiting cards: subtle depth without altering brand colors */
+/* Home hero stays clean and borderless without ghost box-shadow artifacts. */
 .home-page .home-hero {
-  border-color: var(--aprl-brand-border);
-  box-shadow: var(--card-shadow);
+  box-shadow: none;
 }
 
 @media (max-width: 650px) {
@@ -336,12 +335,18 @@ body .datasets-section .dataset-card-header > a:hover {
   --footer-glass: rgba(255, 255, 255, 0.09);
   --footer-glass-border: rgba(255, 255, 255, 0.24);
   margin-top: 64px;
-  padding: 0 24px;
+  padding: 0;
   background:
     radial-gradient(circle at 12% 0%, var(--footer-glow), transparent 30rem),
     linear-gradient(135deg, var(--footer-grad-start) 0%, var(--footer-grad-mid) 56%, var(--footer-grad-end) 100%);
   color: var(--footer-text);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.site-footer .footer-inner {
+  width: 100%;
+  max-width: var(--content-width);
+  padding: 0 24px;
 }
 
 .site-footer .footer-main {
@@ -619,8 +624,12 @@ body .datasets-section .dataset-card-header > a:hover {
 @media (max-width: 650px) {
   .site-footer {
     margin-top: 44px;
-    padding-left: 18px;
-    padding-right: 18px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .site-footer .footer-inner {
+    padding: 0 18px;
   }
 
   .site-footer .footer-main {

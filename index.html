@@ -22,6 +22,11 @@ extra_scripts:
             <li><strong>Autonomy and Perceptual Robotics Lab (APRL, &#47196;&#48391;&#51064;&#49885; &#48143; &#51088;&#50984;&#54868; &#50672;&#44396;&#49892;)</strong> at DGIST has been started in Dec 2024 by <a href="team.html">Giseop Kim</a>.</li>
             <li class="home-vision-summary"><span class="home-vision-label">Our Vision</span><strong>APRL</strong> develops embodied intelligence through a <a class="home-framework-overview-link" href="research.html#current-research-vision">three-part research framework</a>: the <a class="home-framework-link" href="https://gisbi-kim.github.io/aprl-research-vision/" target="_blank" rel="noopener noreferrer">Research Vision</a>, which defines the qualities we seek—<strong>Persistent, Intent-Grounded, and Resilient Embodied Intelligence</strong>; the <a class="home-framework-link" href="https://gisbi-kim.github.io/situated-spatial-intelligence/" target="_blank" rel="noopener noreferrer">Research Statement</a>, which organizes the capabilities required to realize them as <strong>Situated Spatial Intelligence</strong>; and the <a class="home-framework-link" href="https://gisbi-kim.github.io/aprl-research-philosophy/" target="_blank" rel="noopener noreferrer">Research Philosophy</a>, which explains how experience becomes reliable action—and how action becomes better understanding.</li>
           </ul>
+          <div class="home-hero-actions">
+            <a class="home-hero-cta home-hero-cta-primary" href="research.html#current-research-vision">Explore Research <span aria-hidden="true">→</span></a>
+            <a class="home-hero-cta home-hero-cta-secondary" href="publications.html">Publications</a>
+            <a class="home-hero-cta home-hero-cta-secondary" href="team.html">Meet the Team</a>
+          </div>
         </div>
       </section>
 
@@ -83,8 +88,8 @@ extra_scripts:
 
       <section class="home-research-videos" aria-label="Latest research videos">
         <div class="home-section-heading"><h2>Latest Research Videos</h2></div>
-        <div class="home-video-scroll" tabindex="0" aria-label="Latest research videos; scroll for more">
-          <div class="home-video-grid">
+        <div class="home-video-scroll">
+          <div class="home-video-grid is-collapsed" id="home-video-grid">
             <iframe src="https://www.youtube.com/embed/D50aLDebU4s" title="Moved the sofa a little… THUD! Even Robots Forget? | DGIST Research Series" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             <iframe src="https://www.youtube.com/embed/TUvGddA8uPc" title="👑학회 최우수 논문상 수상자를 향해 라우럴. | IROS 학회 출장기 3편 | Autonomy and Perceptual Robotics Lab(지도교수 김기섭)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             <iframe src="https://www.youtube.com/embed/LnogCUV9gZs" title="Giseop Kim | From Maps to Memory: Bridging the Perception-Reasoning Gap for Long-Term Robot Nav" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
@@ -101,7 +106,20 @@ extra_scripts:
           </div>
         </div>
         <div class="home-video-actions">
-          <a href="https://www.youtube.com/@APRL-DGIST">More Videos</a>
+          <button class="home-video-toggle" type="button" aria-controls="home-video-grid" aria-expanded="false">Show all 13 videos</button>
+          <a href="https://www.youtube.com/@APRL-DGIST" target="_blank" rel="noopener noreferrer">More on YouTube <span aria-hidden="true">→</span></a>
         </div>
       </section>
+      <script>
+        (() => {
+          const grid = document.querySelector("#home-video-grid");
+          const btn = document.querySelector(".home-video-toggle");
+          if (!grid || !btn) return;
+          btn.addEventListener("click", () => {
+            const expanded = !grid.classList.toggle("is-collapsed");
+            btn.setAttribute("aria-expanded", String(expanded));
+            btn.textContent = expanded ? "Show fewer videos" : "Show all 13 videos";
+          });
+        })();
+      </script>
     </main>
