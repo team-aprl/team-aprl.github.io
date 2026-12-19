@@ -192,8 +192,18 @@
         doc.querySelectorAll(
           "button, .publication-filter-panel, .publication-facets, .project-controls, .news-filter-panel, .joining-language-tabs, .publication-actions"
         ).forEach((node) => node.remove());
+        const mainEl = doc.querySelector("main") || doc.body;
+        const extractSpacedText = (root) => {
+          const parts = [];
+          const walker = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+          while (walker.nextNode()) {
+            const val = walker.currentNode.nodeValue?.trim();
+            if (val) parts.push(val);
+          }
+          return normalize(parts.join(" "));
+        };
         const heading = normalize(doc.querySelector("main h1")?.textContent || page.title);
-        const text = normalize(doc.querySelector("main")?.textContent || doc.body.textContent || "");
+        const text = extractSpacedText(mainEl);
         return {
           title: heading || page.title,
           url: page.url,

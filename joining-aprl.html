@@ -11,7 +11,7 @@ extra_styles:
       <section class="joining-page">
         <div class="publications-heading">
           <div>
-            <h1>A Guide to Joining APRL</h1>
+            <h1 class="joining-heading-title" data-text-ko="APRL 합류 가이드" data-text-en="A Guide to Joining APRL">APRL 합류 가이드</h1>
             <p class="joining-subtitle" data-text-ko="연구실 및 석박사과정 진학문의 또는 관련분야 진로상담을 원하는 학생들을 위한 안내입니다." data-text-en="This guide is for students interested in joining APRL for graduate study or seeking career counseling in related fields.">연구실 및 석박사과정 진학문의 또는 관련분야 진로상담을 원하는 학생들을 위한 안내입니다.</p>
           </div>
         </div>
@@ -23,18 +23,19 @@ extra_styles:
 
         <div id="joining-ko" class="joining-language-panel is-active" role="tabpanel">
         <section class="joining-card">
-          <h2>Current Lab Openings</h2>
+          <h2>현재 모집 중인 포지션</h2>
           <ul>
-            <li>2027년 7월부터: <strong class="position-open">1 Postdoc (InnoCORE 바이오 체화형 피지컬 AI 연구단)</strong></li>
-            <li>2028 Available Positions (<a href="https://www.dgist.ac.kr/robot/" target="_blank" rel="noopener noreferrer">로봇및기계전자공학과</a>): To be announced at Oct. 2027</li>
+            <li>2027년 7월부터: <strong class="position-open">박사후연구원 1명 (InnoCORE 바이오 체화형 피지컬 AI 연구단)</strong></li>
+            <li>2028년 모집 예정 (<a href="https://www.dgist.ac.kr/robot/" target="_blank" rel="noopener noreferrer">로봇및기계전자공학과</a>): 2027년 10월 공지 예정</li>
           </ul>
           <div class="embed-placeholder drive-embed">
-            <strong>Open Position Details (MS/PhD/Integrated/Postdoc)</strong>
+            <strong>모집 상세 안내 (MS/PhD/통합/Postdoc)</strong>
             <ul>
               <li>SLAM + Embodied AI (e.g., VLA or VLN) for <a href="projects.html#aims-project"><strong>AIMS project, 2026-2029</strong></a> <strong>and</strong> <a href="research.html#guiding-research-question"><strong>Guiding research questions</strong></a></li>
             </ul>
             <p class="joining-position-note">위 주제 외에도 APRL의 연구 방향과 맞는 좋은 주제 제안을 환영합니다. 관심 주제를 고민할 때는 <a href="publications.html">APRL publication list</a>를 함께 참고해주세요.</p>
             <iframe src="https://drive.google.com/file/d/1riZrdBLxpxrBbzPsRFEjUunkNA1d4nul/preview" title="Open Position Details" allow="autoplay"></iframe>
+            <a class="embed-fallback-link" href="https://drive.google.com/file/d/1riZrdBLxpxrBbzPsRFEjUunkNA1d4nul/view" target="_blank" rel="noopener noreferrer">Google Drive에서 원본 열기 &#8599;</a>
           </div>
         </section>
 
@@ -53,6 +54,7 @@ extra_styles:
           <div class="embed-placeholder drive-embed">
             <strong>RT604, 2026 Spring, W1-1 Orientation</strong>
             <iframe src="https://docs.google.com/presentation/d/1BCZqhXKd1yt_Ve70RCl7dMGtuOibd9vu8zkITIm1iwU/embed?start=false&amp;loop=false&amp;delayms=3000" title="RT604 orientation slides" allowfullscreen></iframe>
+            <a class="embed-fallback-link" href="https://docs.google.com/presentation/d/1BCZqhXKd1yt_Ve70RCl7dMGtuOibd9vu8zkITIm1iwU/view" target="_blank" rel="noopener noreferrer">Google Slides에서 열기 &#8599;</a>
           </div>
         </section>
 
@@ -133,6 +135,7 @@ extra_styles:
             </ul>
             <p class="joining-position-note">Research topic proposals beyond the listed direction are also welcome if they align with APRL's research scope. Please refer to the <a href="publications.html">APRL publication list</a> when shaping your interests.</p>
             <iframe src="https://drive.google.com/file/d/1riZrdBLxpxrBbzPsRFEjUunkNA1d4nul/preview" title="Open Position Details" allow="autoplay"></iframe>
+            <a class="embed-fallback-link" href="https://drive.google.com/file/d/1riZrdBLxpxrBbzPsRFEjUunkNA1d4nul/view" target="_blank" rel="noopener noreferrer">Open original PDF on Google Drive &#8599;</a>
           </div>
         </section>
 
@@ -218,6 +221,7 @@ extra_styles:
       const joiningTabButtons = Array.from(document.querySelectorAll("[data-joining-language]"));
       const joiningPanels = Array.from(document.querySelectorAll(".joining-language-panel"));
       const joiningSubtitle = document.querySelector(".joining-subtitle");
+      const joiningHeadingTitle = document.querySelector(".joining-heading-title");
       joiningTabButtons.forEach((button) => {
         button.addEventListener("click", () => {
           const language = button.dataset.joiningLanguage;
@@ -231,7 +235,9 @@ extra_styles:
             panel.classList.toggle("is-active", active);
             panel.hidden = !active;
           });
-          if (joiningSubtitle) joiningSubtitle.textContent = joiningSubtitle.dataset[`text${language.charAt(0).toUpperCase() + language.slice(1)}`];
+          const key = `text${language.charAt(0).toUpperCase() + language.slice(1)}`;
+          if (joiningSubtitle) joiningSubtitle.textContent = joiningSubtitle.dataset[key];
+          if (joiningHeadingTitle) joiningHeadingTitle.textContent = joiningHeadingTitle.dataset[key];
         });
       });
     </script>

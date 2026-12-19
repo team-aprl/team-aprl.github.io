@@ -10,7 +10,7 @@ extra_styles:
 <main class="page section-page"><section id="publications" class="publications-section">
         <div class="publications-heading">
           <div class="publications-heading-main">
-            <h1>Publications/Patents</h1>
+            <h1>Publications</h1>
             <p class="publication-updated">updated Dec 1, 2026</p>
           </div>
           <div class="publication-author-note" aria-label="Author notes">
@@ -21,7 +21,11 @@ extra_styles:
             <em><strong>bold</strong> APRL member</em>
           </div>
         </div>
-        <div class="publication-filter-panel" aria-label="Publication filters">
+        <button type="button" class="pub-mobile-filter-toggle" data-toggle-mobile-pub-filters aria-expanded="false" aria-controls="publication-filter-panel">
+          <span>Filters</span>
+          <span class="pub-filter-count-pill" data-mobile-pub-count>32 / 51</span>
+        </button>
+        <div id="publication-filter-panel" class="publication-filter-panel is-mobile-collapsed" aria-label="Publication filters">
           <div class="pub-toolbar-row pub-toolbar-primary">
             <div class="pub-filter-group pub-segmented" role="group" aria-label="Region">
               <span class="pub-group-label">Region</span>
@@ -379,7 +383,7 @@ extra_styles:
       function updateFilterButtons() { filterButtons.forEach((button) => { const group = button.dataset.filterGroup; const value = button.dataset.filterValue; const current = publicationFilters[group]; const active = Array.isArray(current) ? current.includes(value) : current === value; button.classList.toggle("is-active", active); }); }
       function updateFacetCounts() { filterButtons.forEach((button) => { const count = button.querySelector("b"); if (!count) return; const group = button.dataset.filterGroup; const value = button.dataset.filterValue; const nextFilters = { ...publicationFilters, [group]: value }; const visible = publicationCards.filter((card) => publicationMatchesWithFilters(card, nextFilters)).length; const total = publicationCards.filter((card) => filterMatches(card, group, value) && cardMatchesSearch(card)).length; count.innerHTML = `<span class="facet-count-current">${visible}</span><span class="facet-count-total">/${total}</span>`; }); }
       function setPublicationFilters(nextFilters) { Object.entries(nextFilters).forEach(([group, value]) => { publicationFilters[group] = Array.isArray(value) ? [...value] : value; }); publicationSearchQuery = ""; applyPublicationFilters(); syncYearRangeControls(); updatePublicationQuery(); }
-      function applyPublicationFilters() { let visible = 0; publicationCards.forEach((card) => { const matches = publicationMatches(card); card.classList.toggle("is-hidden", !matches); if (matches) visible += 1; }); if (publicationCount) publicationCount.textContent = visible + " of " + publicationCards.length + " entries"; if (publicationFilterTotal) publicationFilterTotal.textContent = visible + " / " + publicationCards.length + " papers"; updatePublicationYears(); updateFilterButtons(); updateFacetCounts(); }
+      function applyPublicationFilters() { let visible = 0; publicationCards.forEach((card) => { const matches = publicationMatches(card); card.classList.toggle("is-hidden", !matches); if (matches) visible += 1; }); if (publicationCount) publicationCount.textContent = visible + " of " + publicationCards.length + " entries"; if (publicationFilterTotal) publicationFilterTotal.textContent = visible + " / " + publicationCards.length + " papers"; const mobileCount = document.querySelector("[data-mobile-pub-count]"); if (mobileCount) mobileCount.textContent = visible + " / " + publicationCards.length; updatePublicationYears(); updateFilterButtons(); updateFacetCounts(); }
       function serializePublicationFilter(value) { return Array.isArray(value) ? value.join(",") : value; }
       function updatePublicationQuery() { const params = new URLSearchParams(); if (publicationFilters.region !== "international") params.set("region", publicationFilters.region); const defaultTypes = ["conference", "journal", "book", "preprint"]; const currentTypes = Array.isArray(publicationFilters.type) ? publicationFilters.type : publicationFilters.type === "all" ? ["all"] : [publicationFilters.type]; if (publicationFilters.type === "all" || currentTypes.length !== defaultTypes.length || currentTypes.some((value) => !defaultTypes.includes(value))) params.set("type", serializePublicationFilter(publicationFilters.type)); if (publicationFilters.aprl !== "all") params.set("aprl", publicationFilters.aprl); if (publicationFilters.year !== "all") params.set("year", serializePublicationFilter(publicationFilters.year)); if (publicationFilters.venue !== "all") params.set("venue", serializePublicationFilter(publicationFilters.venue)); if (publicationSearchQuery) params.set("q", publicationSearchQuery); const query = params.toString(); const nextUrl = `${window.location.pathname}${query ? "?" + query : ""}${window.location.hash}`; window.history.replaceState(null, "", nextUrl); }
       function availableValues(group) { return new Set(filterButtons.filter((button) => button.dataset.filterGroup === group).map((button) => button.dataset.filterValue)); }
@@ -453,6 +457,12 @@ extra_styles:
         advancedToggle.classList.toggle("is-open", open);
       }
       advancedToggle?.addEventListener("click", () => setAdvancedFacetsOpen(advancedDrawer?.hidden));
+      const mobileFilterToggle = document.querySelector("[data-toggle-mobile-pub-filters]");
+      const filterPanelEl = document.querySelector("#publication-filter-panel");
+      mobileFilterToggle?.addEventListener("click", () => {
+        const collapsed = filterPanelEl.classList.toggle("is-mobile-collapsed");
+        mobileFilterToggle.setAttribute("aria-expanded", String(!collapsed));
+      });
       enhanceYearRangeSelects(); syncAprlBadges(); syncPublicationBadgeColors(); applyPublicationQueryFilters(); applyPublicationFilters(); syncYearRangeControls();
       if (publicationFilters.venue !== "all") setAdvancedFacetsOpen(true);
     </script>

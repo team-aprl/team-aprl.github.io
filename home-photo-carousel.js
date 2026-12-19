@@ -14,11 +14,13 @@
   let index = 1;
   let moving = false;
   let timer;
+  const isSingleSlide = () => window.matchMedia('(max-width: 650px)').matches;
   const position = () => {
     const step = track.children[1].offsetLeft - track.children[0].offsetLeft;
     track.style.transform = `translateX(${-index * step}px)`;
+    const single = isSingleSlide();
     Array.from(track.children).forEach((item, i) => {
-      const visible = i === index || i === index + 1;
+      const visible = single ? i === index : (i === index || i === index + 1);
       item.tabIndex = visible ? 0 : -1;
       item.setAttribute('aria-hidden', String(!visible));
     });
