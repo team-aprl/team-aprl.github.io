@@ -295,6 +295,25 @@ body.header-compact-sticky .site-header .dgist-wordmark span {
   box-shadow: 0 8px 20px rgba(27, 34, 60, 0.24);
 }
 
+/* Keep navigation inside the space left by the lab wordmark. */
+@media (width > 960px) {
+  .site-header .primary-nav {
+    flex-wrap: wrap;
+  }
+}
+
+@media (960px < width <= 1080px) {
+  .site-header .primary-nav a,
+  .site-header .primary-nav a:first-child {
+    padding-inline: clamp(5px, 5vw - 43px, 10px);
+  }
+
+  .site-header .primary-nav .primary-nav-join {
+    margin-left: 4px;
+    padding-inline: 12px;
+  }
+}
+
 @media (max-width: 960px) {
   /* Keep mobile header compact and single-bar sticky (scroll top utility away) */
   .site-header {
