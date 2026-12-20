@@ -106,6 +106,7 @@ body.header-compact-sticky .site-header .dgist-wordmark span {
   box-shadow: 0 12px 32px rgba(15, 23, 42, 0.22);
 }
 
+.site-header .header-brandkit-link,
 .site-header .header-youtube-link {
   display: inline-flex;
   align-items: center;
@@ -120,6 +121,8 @@ body.header-compact-sticky .site-header .dgist-wordmark span {
   transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
 }
 
+.site-header .header-brandkit-link:hover,
+.site-header .header-brandkit-link:focus-visible,
 .site-header .header-youtube-link:hover,
 .site-header .header-youtube-link:focus-visible {
   color: var(--header-ink);

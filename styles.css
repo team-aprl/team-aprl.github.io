@@ -1457,6 +1457,8 @@ body.header-compact-sticky .primary-nav {
 
 .primary-nav a:hover,
 .primary-nav a:focus-visible,
+.header-brandkit-link:hover,
+.header-brandkit-link:focus-visible,
 .header-youtube-link:hover,
 .header-youtube-link:focus-visible,
 .dalgu-mode-toggle:hover,
@@ -1474,6 +1476,7 @@ body.header-compact-sticky .primary-nav {
   background: var(--header-accent);
 }
 
+.header-brandkit-link,
 .header-youtube-link {
   display: inline-flex;
   align-items: center;
@@ -1485,6 +1488,13 @@ body.header-compact-sticky .primary-nav {
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
+}
+
+.header-brandkit-icon {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 auto;
+  color: #1e7cf8;
 }
 
 .header-youtube-icon {
@@ -6773,6 +6783,7 @@ body.theme-dark .research-recent-visual {
     font-size: 0.76rem;
   }
 
+  .header-brandkit-link,
   .header-youtube-link {
     min-height: 26px;
     font-size: 0.76rem;

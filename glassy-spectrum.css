@@ -176,12 +176,20 @@ body.header-compact-sticky .site-header .dgist-wordmark span {
   padding: 0 3px;
 }
 
+.site-header .header-brandkit-link,
 .site-header .header-youtube-link {
   color: var(--aprl-ink-muted);
   background: rgba(255, 255, 255, 0.56);
   border: 1px solid rgba(27, 34, 60, 0.09);
   border-radius: 999px;
   padding: 0 10px;
+}
+
+.site-header .header-brandkit-link:hover,
+.site-header .header-brandkit-link:focus-visible {
+  color: #135cc4;
+  background: rgba(30, 124, 248, 0.12);
+  border-color: rgba(30, 124, 248, 0.34);
 }
 
 .site-header .header-youtube-link:hover,
