@@ -63,7 +63,7 @@
     }).sort((a,b)=>b.count-a.count);
     const total=rows.reduce((sum,r)=>sum+r.count,0);
     const n=rows.filter(row=>row.point).length;
-    totals.textContent=total.toLocaleString("en-US")+(total===1?" page view":" page views")+
+    totals.textContent=total.toLocaleString("en-US")+(total===1?" visitor":" visitors")+
       (n?" across "+n+(n===1?" country":" countries"):"");
     list.replaceChildren();
     for(const row of rows) {
@@ -91,7 +91,7 @@
     points=await (await fetch("/globe-points.json")).json();
     await refresh(window.aprlViews.initial);
   } catch {
-    totals.textContent="Page views temporarily unavailable.";
+    totals.textContent="Visitor totals temporarily unavailable.";
     spin.hidden=true;
     return;
   }

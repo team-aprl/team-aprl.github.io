@@ -44,20 +44,23 @@ and rotated from the original photographs without generated content. Their
 full-resolution PNG edits and bounded WebP previews are kept in `assets/news/`;
 both English and Korean news entries link to the corresponding preview.
 
-## Country-level page views
+## Unique browser visits
 
-The site loads pageviews.js once in the shared layout and once in the standalone
-CV viewer. Each HTML document loaded on the production origin sends one empty
-POST without credentials or referrer to the Cloudflare Worker at
-https://aprl-pageviews.gskim-webbooks-gateway.workers.dev/api/count.
-Contact uses /api/views to get totals in the same request. GET is read-only.
-Local builds do not record views. Reloads count. Script blockers, bots and free
-plan limits affect totals. Origin checks cannot authenticate arbitrary clients.
+The shared layout and CV viewer load pageviews.js. The first visit on the
+production origin creates a random UUID in localStorage. After a successful
+POST the browser saves a permanent counted flag. Web Locks serialize tabs.
+Contact reads the aggregate via GET. Local builds never register visits.
+The endpoint is https://aprl-pageviews.gskim-webbooks-gateway.workers.dev/api/visitors.
 
-The Worker uses request.cf.country and atomically increments one D1 row.
-Only country codes and cumulative counts are stored. ZZ represents unknown
-locations. No IP, cookie, page URL or visitor record is persisted by the
-counter. Worker logs are disabled. Hosts have independent operational logs.
+The Worker stores only SHA-256 digests in seen_browsers. A single D1 batch
+increments visitor_totals for a new digest and inserts that digest. Country
+comes from request.cf.country on first registration (ZZ if unknown). Neither
+table stores IP, URL or timestamps. Worker logs are disabled. Hosts have
+independent operational logs. Legacy page views remain frozen in totals.
+
+This counts persistent browser profiles. Clearing storage, using private windows
+or switching browsers can yield extra visits. Blocked storage skips registration.
+The public endpoint cannot authenticate people or prevent forged requests.
 
 Run node test.mjs inside _counter/ with Node 24. Initialize new D1 instances
 with schema.sql and set the binding in wrangler.toml. Run npx wrangler deploy
@@ -65,7 +68,7 @@ in _counter/ to update the Worker. Keep the production database intact.
 
 Build with bundle exec jekyll build. Check that each generated HTML file has
 one pageviews.js reference and no room number. Compare GET totals before and
-after opening a production page, then test rotation and country selection on
+after a first visit and a reload in the same profile, then test rotation on
 contact.html#visitors. The Jekyll build excludes _counter/ from the public site.
 GitHub Pages publishes from main. Deploy backend changes separately.
 

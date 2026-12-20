@@ -1,4 +1,8 @@
-CREATE TABLE IF NOT EXISTS totals (
+CREATE TABLE IF NOT EXISTS seen_browsers (
+  digest BLOB PRIMARY KEY CHECK (length(digest) = 32)
+) WITHOUT ROWID;
+
+CREATE TABLE IF NOT EXISTS visitor_totals (
   country TEXT PRIMARY KEY CHECK (country GLOB '[A-Z][A-Z]'),
-  views INTEGER NOT NULL CHECK (views>0)
+  visitors INTEGER NOT NULL CHECK (visitors > 0)
 ) WITHOUT ROWID;

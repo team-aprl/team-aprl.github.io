@@ -59,20 +59,20 @@ extra_styles:
             allowfullscreen
           ></iframe>
         </div>
-        <section class="visitors" id="visitors" aria-label="Worldwide page views">
+        <section class="visitors" id="visitors" aria-label="Worldwide visitors">
           <div class="earth">
             <canvas width="900" height="900" aria-label="Visitor globe. Choose a country from the list to rotate the globe."></canvas>
             <button type="button" id="spin">Pause rotation</button>
           </div>
           <div class="breakdown">
-            <small>SITE-WIDE PAGE VIEWS</small>
+            <small>UNIQUE VISITORS</small>
             <h2>APRL around the world</h2>
-            <p id="totals" aria-live="polite">Loading page views…</p>
+            <p id="totals" aria-live="polite">Loading visitors…</p>
             <div id="countries"></div>
-            <p class="hint">Drag the globe or select a country. Locations are approximate. Our counter stores only country totals.</p>
+            <p class="hint">Drag the globe or select a country. Each browser profile counts once. We store a random ID in your browser and its hash separately from country totals. Locations are approximate.</p>
           </div>
         </section>
       </section>
     </main>
     <script defer src="/geo.min.js"></script>
-    <script defer src="/visitor-globe.js"></script>
+    <script defer src="/visitor-globe.js?v=unique1"></script>
