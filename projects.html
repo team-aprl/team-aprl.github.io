@@ -12,7 +12,7 @@ extra_styles:
         <div class="publications-heading">
           <div>
             <h1 class="projects-heading-title" data-text-en="Funded Projects" data-text-ko="연구과제">Funded Projects</h1>
-            <p class="projects-heading-meta" data-text-en="12 entries &middot; updated Dec 19, 2026" data-text-ko="총 12건 &middot; 2026년 12월 19일 업데이트">12 entries &middot; updated Dec 19, 2026</p>
+            <p class="projects-heading-meta" data-text-en="12 projects (10 current, 2 completed) &middot; updated Dec 19, 2026" data-text-ko="총 12건 (진행 중 10건 · 완료 2건) &middot; 2026년 12월 19일 업데이트">12 projects (10 current, 2 completed) &middot; updated Dec 19, 2026</p>
           </div>
           <div class="project-language-buttons language-control" role="group" aria-label="Funded project language">
             <button class="is-active" type="button" data-project-lang="en" aria-pressed="true">EN</button>
@@ -26,7 +26,7 @@ extra_styles:
             <button type="button" data-project-role-filter="co" aria-pressed="false" data-text-en="5 Co-PI" data-text-ko="5공">5 Co-PI</button>
           </div>
         </div>
-        <div class="publication-year">Current</div><div class="publication-list project-current-list">
+        <div class="publication-year" data-project-section="current"><span class="project-section-label">Current</span><span class="project-section-count" data-project-count="current">10</span></div><div class="publication-list project-current-list">
           <article id="regional-ax-multisensory" class="publication-card project-card" data-project-roles="co">
             <div class="publication-body"><div class="publication-title-row"><span class="pub-badge project-current">Current</span><h3>Regional AX Innovation Technology Development Program</h3></div><div class="publication-meta">
                 <span><b>Role</b>Participant (Co-PI slot)</span>
@@ -134,7 +134,7 @@ extra_styles:
           </article>
         </div>
         <details class="project-completed-group">
-          <summary class="publication-year">Completed</summary>
+          <summary class="publication-year" data-project-section="completed"><span class="project-section-label">Completed</span><span class="project-section-count" data-project-count="completed">2</span></summary>
           <div class="publication-list project-completed-list">
             <article class="publication-card project-card">
               <div class="publication-body"><div class="publication-title-row"><span class="pub-badge project-completed">Completed</span><h3>P2P</h3></div><div class="publication-meta">
@@ -337,7 +337,7 @@ extra_styles:
               el.innerHTML = el.dataset[textKey];
             });
 
-            section.querySelectorAll(".project-status-row span, .publication-year, .project-card .pub-badge").forEach((element) => {
+            section.querySelectorAll(".project-status-row span, .publication-year .project-section-label, .project-card .pub-badge").forEach((element) => {
               const original = element.dataset.en || element.textContent.trim();
               element.dataset.en = original;
               const labelKey = element.closest(".project-status-row") && original === "Current" ? "CurrentSummary" : original;
@@ -363,6 +363,24 @@ extra_styles:
             applyProjectRoleFilter();
           }
 
+          const currentCount = section.querySelectorAll(".project-current-list .project-card").length;
+          const completedCount = section.querySelectorAll(".project-completed-list .project-card").length;
+          const totalCount = currentCount + completedCount;
+          const currentCountEl = section.querySelector("[data-project-count='current']");
+          const completedCountEl = section.querySelector("[data-project-count='completed']");
+          const headingMetaEl = section.querySelector(".projects-heading-meta");
+          if (completedCountEl) completedCountEl.textContent = String(completedCount);
+          if (headingMetaEl) {
+            const enRaw = headingMetaEl.dataset.textEn || "";
+            const koRaw = headingMetaEl.dataset.textKo || "";
+            const enDot = enRaw.lastIndexOf("·");
+            const koDot = koRaw.lastIndexOf("·");
+            const enSuffix = enDot !== -1 ? ` &middot; ${enRaw.slice(enDot + 1).trim()}` : "";
+            const koSuffix = koDot !== -1 ? ` &middot; ${koRaw.slice(koDot + 1).trim()}` : "";
+            headingMetaEl.dataset.textEn = `${totalCount} projects (${currentCount} current, ${completedCount} completed)${enSuffix}`;
+            headingMetaEl.dataset.textKo = `총 ${totalCount}건 (진행 중 ${currentCount}건 · 완료 ${completedCount}건)${koSuffix}`;
+          }
+
           function applyProjectRoleFilter() {
             const filtering = activeProjectRoleFilter !== "all";
             section.querySelectorAll("[data-project-role-filter]").forEach((button) => {
@@ -371,10 +389,17 @@ extra_styles:
               button.setAttribute("aria-pressed", active ? "true" : "false");
             });
 
+            let visibleCurrent = 0;
             section.querySelectorAll(".project-current-list .project-card").forEach((card) => {
               const roles = (card.dataset.projectRoles || "").split(/\s+/).filter(Boolean);
-              card.classList.toggle("is-hidden", filtering && !roles.includes(activeProjectRoleFilter));
+              const hidden = filtering && !roles.includes(activeProjectRoleFilter);
+              card.classList.toggle("is-hidden", hidden);
+              if (!hidden) visibleCurrent += 1;
             });
+
+            if (currentCountEl) {
+              currentCountEl.textContent = filtering ? `${visibleCurrent} / ${currentCount}` : String(currentCount);
+            }
 
             section.querySelector(".project-completed-group").hidden = filtering;
           }

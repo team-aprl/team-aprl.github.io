@@ -23,26 +23,89 @@
     if (previous) previous.addEventListener("click", () => show(index - 1));
     if (next) next.addEventListener("click", () => show(index + 1));
     show(index);
-    if (slides.length > 1) advanceCarousels.push(() => show(index + 1));
+    if (slides.length > 1) advanceCarousels.push({ carousel, advance: () => show(index + 1) });
   });
 
   // A shared timer keeps every carousel on the same three-second cadence.
   if (advanceCarousels.length > 0) {
     window.setInterval(() => {
       if (document.hidden || document.body.classList.contains("lightbox-open")) return;
-      advanceCarousels.forEach((advance) => advance());
+      advanceCarousels.forEach(({ carousel, advance }) => {
+        const yearGroup = carousel.closest(".gallery-year-group");
+        if (yearGroup && (yearGroup.hidden || yearGroup.classList.contains("is-collapsed"))) return;
+        advance();
+      });
     }, 3000);
   }
 
   // Year selector zone for filtering gallery sections while preserving deep links.
   const yearTabsContainer = document.querySelector(".gallery-year-tabs");
   const toolbarMeta = document.querySelector(".gallery-toolbar-meta");
+  const collapseActions = document.querySelector(".gallery-collapse-actions");
+  const collapseAllBtn = document.querySelector("[data-gallery-collapse-all]");
+  const expandAllBtn = document.querySelector("[data-gallery-expand-all]");
   const yearGroups = Array.from(document.querySelectorAll(".gallery-year-group")).map((group) => {
     const heading = group.querySelector(".gallery-year-heading");
     const year = (group.dataset.galleryYear || (heading ? heading.textContent : "") || "").trim();
     const count = group.querySelectorAll(".gallery-grid > figure").length;
-    return { group, year, count };
+    return { group, heading, year, count };
   }).filter((entry) => entry.year);
+
+  const setYearCollapsed = (entry, collapsed) => {
+    entry.group.classList.toggle("is-collapsed", collapsed);
+    if (entry.toggle) {
+      entry.toggle.setAttribute("aria-expanded", String(!collapsed));
+      entry.toggle.setAttribute("aria-label", `${collapsed ? "Expand" : "Collapse"} ${entry.year}`);
+    }
+    if (entry.chevron) {
+      entry.chevron.textContent = collapsed ? "▸" : "▾";
+    }
+  };
+
+  if (yearGroups.length > 0) {
+    yearGroups.forEach((entry) => {
+      if (!entry.heading) return;
+      const toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "gallery-year-toggle";
+      toggle.setAttribute("aria-expanded", "true");
+      toggle.setAttribute("aria-label", `Collapse ${entry.year}`);
+
+      const labelSpan = document.createElement("span");
+      labelSpan.className = "gallery-year-label";
+      labelSpan.textContent = entry.year;
+
+      const chevron = document.createElement("span");
+      chevron.className = "gallery-year-chevron";
+      chevron.setAttribute("aria-hidden", "true");
+      chevron.textContent = "▾";
+
+      const countSpan = document.createElement("span");
+      countSpan.className = "gallery-year-count";
+      countSpan.textContent = `${entry.count} ${entry.count === 1 ? "moment" : "moments"}`;
+
+      toggle.append(labelSpan, chevron, countSpan);
+      entry.heading.textContent = "";
+      entry.heading.appendChild(toggle);
+      entry.toggle = toggle;
+      entry.chevron = chevron;
+
+      toggle.addEventListener("click", () => {
+        setYearCollapsed(entry, !entry.group.classList.contains("is-collapsed"));
+      });
+    });
+
+    if (collapseAllBtn) {
+      collapseAllBtn.addEventListener("click", () => {
+        yearGroups.forEach((entry) => setYearCollapsed(entry, true));
+      });
+    }
+    if (expandAllBtn) {
+      expandAllBtn.addEventListener("click", () => {
+        yearGroups.forEach((entry) => setYearCollapsed(entry, false));
+      });
+    }
+  }
 
   if (yearTabsContainer && yearGroups.length > 0) {
     const totalCount = yearGroups.reduce((sum, entry) => sum + entry.count, 0);
@@ -83,7 +146,8 @@
       let firstVisibleAssigned = false;
       let activeCount = totalCount;
 
-      yearGroups.forEach(({ group, year, count }) => {
+      yearGroups.forEach((entry) => {
+        const { group, year, count } = entry;
         const visible = activeYear === "all" || year === activeYear;
         group.hidden = !visible;
         group.classList.toggle("is-first-visible", visible && !firstVisibleAssigned);
@@ -92,8 +156,13 @@
         }
         if (visible && activeYear !== "all") {
           activeCount = count;
+          setYearCollapsed(entry, false);
         }
       });
+
+      if (collapseActions) {
+        collapseActions.hidden = activeYear !== "all";
+      }
 
       buttons.forEach((btn) => {
         const isActive = btn.dataset.galleryYearTab === activeYear;
@@ -137,12 +206,20 @@
     const hashGroup = getHashTargetGroup();
     const urlYear = new URLSearchParams(window.location.search).get("year") || "all";
     const initialYear = hashGroup ? "all" : (validYears.has(urlYear) ? urlYear : "all");
+    yearGroups.forEach((entry, index) => {
+      const shouldExpand = index === 0 || entry === hashGroup;
+      setYearCollapsed(entry, !shouldExpand);
+    });
     applyYearFilter(initialYear, { updateUrl: false });
 
     window.addEventListener("hashchange", () => {
       const targetGroup = getHashTargetGroup();
-      if (targetGroup && targetGroup.group.hidden) {
+      if (!targetGroup) return;
+      if (targetGroup.group.hidden) {
         applyYearFilter("all", { updateUrl: true });
+      }
+      if (targetGroup.group.classList.contains("is-collapsed")) {
+        setYearCollapsed(targetGroup, false);
       }
     });
   }
