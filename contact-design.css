@@ -40,10 +40,15 @@ body.theme-dark .contact-page .contact-copy-address:focus-visible { background: 
 }
 .earth canvas:active { cursor: grabbing; }
 .breakdown { padding: 16px 6%; min-width: 0; }
-#totals {
-  margin: 0;
+#visitors .visitor-since {
+  margin: 3px 0 0;
+  font-size: .82rem;
+  color: var(--muted);
   padding-bottom: 12px;
   border-bottom: 1px solid var(--light-line);
+}
+#totals {
+  margin: 0;
   font-size: 1.1rem;
   font-weight: 700;
   color: var(--aprl-ink);
