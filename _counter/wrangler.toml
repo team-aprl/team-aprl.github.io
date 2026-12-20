@@ -1,0 +1,13 @@
+name = "aprl-pageviews"
+main = "index.mjs"
+compatibility_date = "2026-01-01"
+workers_dev = true
+preview_urls = false
+
+[observability]
+enabled = false
+
+[[d1_databases]]
+binding = "DB"
+database_name = "aprl-pageviews"
+database_id = "865da8ad-99d4-40c7-9bcf-78335a7aaeed"

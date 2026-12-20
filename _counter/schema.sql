@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS totals (
+  country TEXT PRIMARY KEY CHECK (country GLOB '[A-Z][A-Z]'),
+  views INTEGER NOT NULL CHECK (views>0)
+) WITHOUT ROWID;

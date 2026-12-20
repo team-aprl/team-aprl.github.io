@@ -48,20 +48,20 @@ both English and Korean news entries link to the corresponding preview.
 
 The site loads pageviews.js once in the shared layout and once in the standalone
 CV viewer. Each HTML document loaded on the production origin sends one empty
-POST without credentials or referrer to https://aprl-pageviews.vercel.app/api/views.
-Local previews and tab focus refreshes use GET only. The contact globe displays
-cumulative page loads, including reloads. Script blockers, offline requests,
-storage limits and automated traffic affect the count. Origin checks prevent
-casual cross-site browser writes but cannot authenticate arbitrary HTTP clients.
+POST without credentials or referrer to the Cloudflare Worker at
+https://aprl-pageviews.gskim-webbooks-gateway.workers.dev/api/count.
+Contact uses /api/views to get totals in the same request. GET is read-only.
+Local builds do not record views. Reloads count. Script blockers, bots and free
+plan limits affect totals. Origin checks cannot authenticate arbitrary clients.
 
-The separately deployed Vercel project aprl-pageviews uses the files in
-_counter/ as its project root. Connect a private Blob store via the project's
-storage settings before deployment. Keep BLOB_READ_WRITE_TOKEN in Vercel.
-The handler reads the platform country header and stores only a map of country
-codes to counts in countries.json, using conditional writes to avoid lost updates.
-ZZ represents unknown locations. No raw IP, cookie, page URL or visitor record
-is persisted by the counter. Hosting providers have their own operational logs.
-Monitor the Blob operation quota since each successful POST uses one write.
+The Worker uses request.cf.country and atomically increments one D1 row.
+Only country codes and cumulative counts are stored. ZZ represents unknown
+locations. No IP, cookie, page URL or visitor record is persisted by the
+counter. Worker logs are disabled. Hosts have independent operational logs.
+
+Run node test.mjs inside _counter/ with Node 24. Initialize new D1 instances
+with schema.sql and set the binding in wrangler.toml. Run npx wrangler deploy
+in _counter/ to update the Worker. Keep the production database intact.
 
 Build with bundle exec jekyll build. Check that each generated HTML file has
 one pageviews.js reference and no room number. Compare GET totals before and
