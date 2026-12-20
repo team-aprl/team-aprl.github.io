@@ -1695,16 +1695,20 @@ body #funded-projects .project-status-row .project-summary-label.is-active span 
   color: #ffffff;
 }
 
-#funded-projects .project-card .publication-title-row h3::before {
-  background: linear-gradient(180deg, #1e7cf8, #5b6cf9);
+#funded-projects .project-current-list .project-card .publication-title-row h3::before {
+  background: linear-gradient(180deg, var(--aprl-brand), var(--aprl-brand-mid));
 }
 
-#funded-projects .project-current-list .project-card[data-project-roles~="pi"] .publication-title-row h3::before {
-  background: linear-gradient(180deg, #1e7cf8, #ff7a1a);
+#funded-projects .project-current-list .project-card:is([data-project-roles~="pi"], [data-project-roles~="co"]) .publication-title-row h3::before {
+  background: linear-gradient(180deg, var(--aprl-brand-warm), var(--aprl-brand-accent));
 }
 
-#funded-projects .project-current-list .project-card[data-project-roles~="co"] .publication-title-row h3::before {
-  background: linear-gradient(180deg, #ff7a1a, #ffc93c);
+#funded-projects .project-current-list .project-card[data-funding="dgist"] .publication-title-row h3::before {
+  background: linear-gradient(180deg, var(--aprl-brand-pink), #cc427a);
+}
+
+#funded-projects .project-current-list .project-card[data-funding="industry"] .publication-title-row h3::before {
+  background: linear-gradient(180deg, #0d9488, #0f766e);
 }
 
 #funded-projects .project-card .project-current {
