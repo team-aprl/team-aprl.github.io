@@ -4,10 +4,14 @@
   const totals = document.querySelector("#totals");
   const g = APRLGeo, projection = g.geoOrthographic().translate([450,450]).scale(400);
   const path = g.geoPath(projection,ctx), grid = g.geoGraticule10();
-  const sea = ctx.createRadialGradient(320,240,10,450,450,405);
-  sea.addColorStop(0,"#265587");
-  sea.addColorStop(.88,"#112c51");
-  sea.addColorStop(1,"#295785");
+  function ocean(scale) {
+    const sea = ctx.createRadialGradient(450-130*scale,450-210*scale,10*scale,450,450,405*scale);
+    sea.addColorStop(0,"#265587");
+    sea.addColorStop(.88,"#112c51");
+    sea.addColorStop(1,"#295785");
+    return sea;
+  }
+  const sea=ocean(1);
   let world, points, rows, markers, zoom=1, lon=115, lat=23, active, drag, timer, visible;
   let spinning = !matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -23,7 +27,7 @@
     ctx.clearRect(0,0,900,900);
     ctx.shadowBlur=34;
     ctx.shadowColor="#53b5ff88";
-    shape({type:"Sphere"},sea,"#8fc9ff");
+    shape({type:"Sphere"},zoom===1 ? sea : ocean(zoom),"#8fc9ff");
     ctx.shadowBlur=0;
     shape(grid,null,"#a2d4ff32");
     shape(world,"#49759a","#234769");
@@ -31,7 +35,7 @@
     for(const point of markers) {
       if(g.geoDistance(point,[lon,lat])>Math.PI/2) continue;
       const [x,y]=projection(point);
-      for(const [radius,color] of [[12,"#45ffdb55"],[7,"#49e6c7"],[3.5,"white"]]) {
+      for(const [radius,color] of [[14,"#45ffdb55"],[9,"#07566d"],[6.5,"#49e6c7"],[3.5,"white"]]) {
         ctx.beginPath();
         ctx.arc(x,y,radius,0,2*Math.PI);
         ctx.fillStyle=color;
@@ -106,19 +110,50 @@
   }
   window.addEventListener("focus",()=>refresh(window.aprlViews.read()).catch(()=>{}));
   spin.onclick=()=>{zoom=1; select(null); rotate(!spinning);};
+  function pointer(e) {
+    const rect=canvas.getBoundingClientRect();
+    return [(e.clientX-rect.left)*900/rect.width,(e.clientY-rect.top)*900/rect.height];
+  }
+  const onGlobe=([x,y])=>Math.hypot(x-450,y-450)<=400*zoom;
+
+  // Solve the orthographic rotation that keeps a geographic anchor under the cursor.
+  function follow([longitude,latitude],[px,py]) {
+    const rad=Math.PI/180, phi=latitude*rad;
+    const x=(px-450)/(400*zoom), y=(450-py)/(400*zoom);
+    const z=Math.sqrt(Math.max(0,1-x*x-y*y));
+    const delta=Math.asin(Math.max(-1,Math.min(1,x/Math.cos(phi))));
+    lon=longitude-delta/rad;
+    const tilt=Math.atan2(Math.sin(phi),Math.cos(phi)*Math.cos(delta))-Math.atan2(y,z);
+    lat=Math.max(-90,Math.min(90,tilt/rad));
+  }
+  canvas.addEventListener("wheel",e=>{
+    const pos=pointer(e);
+    if(!onGlobe(pos) || !e.deltaY || e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    const pixels=e.deltaY*(e.deltaMode===1 ? 16 : e.deltaMode===2 ? canvas.clientHeight : 1);
+    const next=Math.max(1,Math.min(64,zoom*Math.exp(-pixels*.0025)));
+    if(next===zoom) return;
+    rotate(false);
+    const anchor=projection.invert(pos);
+    zoom=next;
+    follow(anchor,pos);
+    draw();
+    if(drag) drag.anchor=projection.invert(pos);
+  },{passive:false});
   canvas.onpointerdown=e=>{
+    const pos=pointer(e);
+    if(e.button!==0 || drag || !onGlobe(pos)) return;
     canvas.setPointerCapture(e.pointerId);
-    drag=[e.clientX,e.clientY,lon,lat];
+    drag={id:e.pointerId,anchor:projection.invert(pos)};
     rotate(false);
     select(null);
   };
   canvas.onpointermove=e=>{
-    if(!drag) return;
-    lon=drag[2]-(e.clientX-drag[0])*150/(zoom*canvas.clientWidth);
-    lat=Math.max(-85,Math.min(85,drag[3]+(e.clientY-drag[1])*150/(zoom*canvas.clientWidth)));
+    if(drag?.id!==e.pointerId) return;
+    follow(drag.anchor,pointer(e));
     draw();
   };
-  canvas.onlostpointercapture=()=>{drag=null;};
+  canvas.onlostpointercapture=e=>{if(drag?.id===e.pointerId) drag=null;};
   new IntersectionObserver(([entry])=>{
     visible=entry.isIntersecting;
     rotate(spinning);
