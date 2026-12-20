@@ -43,3 +43,34 @@ The winning Best Paper Award and WiRA finalist certificate photos are cropped
 and rotated from the original photographs without generated content. Their
 full-resolution PNG edits and bounded WebP previews are kept in `assets/news/`;
 both English and Korean news entries link to the corresponding preview.
+
+## Country-level page views
+
+The site loads pageviews.js once in the shared layout and once in the standalone
+CV viewer. Each HTML document loaded on the production origin sends one empty
+POST without credentials or referrer to https://aprl-pageviews.vercel.app/api/views.
+Local previews and tab focus refreshes use GET only. The contact globe displays
+cumulative page loads, including reloads. Script blockers, offline requests,
+storage limits and automated traffic affect the count. Origin checks prevent
+casual cross-site browser writes but cannot authenticate arbitrary HTTP clients.
+
+The separately deployed Vercel project aprl-pageviews uses the files in
+_counter/ as its project root. Connect a private Blob store via the project's
+storage settings before deployment. Keep BLOB_READ_WRITE_TOKEN in Vercel.
+The handler reads the platform country header and stores only a map of country
+codes to counts in countries.json, using conditional writes to avoid lost updates.
+ZZ represents unknown locations. No raw IP, cookie, page URL or visitor record
+is persisted by the counter. Hosting providers have their own operational logs.
+Monitor the Blob operation quota since each successful POST uses one write.
+
+Build with bundle exec jekyll build. Check that each generated HTML file has
+one pageviews.js reference and no room number. Compare GET totals before and
+after opening a production page, then test rotation and country selection on
+contact.html#visitors. The Jekyll build excludes _counter/ from the public site.
+GitHub Pages publishes from main. Deploy backend changes separately.
+
+Map data comes from world-atlas 2.0.2 (Natural Earth). geo.min.js bundles
+d3-geo and topojson-client, with notices in geo-licenses.txt. globe-points.json
+contains country IDs and fallback centroids adapted from
+[world-countries 5.1.0](https://github.com/mledoze/countries) under
+[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).

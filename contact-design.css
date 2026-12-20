@@ -21,3 +21,27 @@ body.theme-dark .contact-page .contact-copy-address:focus-visible { background: 
   body .contact-page .contact-card { padding: 16px; }
   .contact-page .contact-map-placeholder iframe { height: 460px; min-height: 460px; }
 }
+
+.visitors { margin-top:24px; border-radius:22px; overflow:hidden; background:radial-gradient(ellipse at 24% 45%,#183b61,transparent 55%),#0d172e; color:white; display:grid; grid-template-columns:54% 46%; align-items:center; padding:30px 4%; gap:0; }
+.earth { position:relative; text-align:center; }
+.earth canvas { width:100%; max-width:490px; height:auto; display:block; margin:auto; cursor:grab; touch-action:pan-y; }
+.earth canvas:active {cursor:grabbing}
+.visitors button { font:inherit; color:inherit; background:transparent; border:none; cursor:pointer; }
+.visitors button:focus-visible { outline:2px solid #72ebdf; }
+#spin { border:1px solid #ffffff45; border-radius:40px; font-size:12px; padding:8px 14px; }
+.breakdown { padding:12px 5%; }
+.breakdown small { font-weight:700; letter-spacing:.12em; font-size:11px; color:#77e7da; }
+.visitors .breakdown h2 { font-size:clamp(23px,2.45vw,34px); color:white; line-height:1.25; letter-spacing:-.035em; margin:10px 0; }
+.visitors .breakdown p {color:#c4d2e7; margin:8px 0 18px; font-size:15px; line-height:1.5;}
+.visitors .breakdown .hint {font-size:12px; margin:16px 0 0;}
+#countries button { display:grid; grid-template-columns: 42% 1fr 16%; width:100%; align-items:center; text-align:left; padding:9px 6px; font-size:14px; border-radius:6px; }
+#countries button:hover,#countries button[aria-pressed=true],#spin:hover { background:#ffffff15; color:#7ff4df; }
+#countries b { text-align:right; font-variant-numeric:tabular-nums; }
+#countries i { height:5px; background:#65dacc; border-radius:4px; }
+@media(max-width:760px){
+ .visitors { grid-template-columns:100%; padding:16px 4%; background-position:top; }
+ .breakdown {padding:24px 2% 4px;}
+ #countries button {font-size:13px;}
+}
+#countries { max-height: 320px; overflow-y: auto; scrollbar-color: #6198bc transparent; }
+#countries button { grid-template-columns: minmax(0, 46%) 1fr minmax(62px, 19%); overflow-wrap:anywhere; }
