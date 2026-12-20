@@ -59,17 +59,24 @@ extra_styles:
             allowfullscreen
           ></iframe>
         </div>
-        <section class="visitors" id="visitors" aria-label="Worldwide visitors">
-          <div class="earth">
-            <canvas width="900" height="900" aria-label="Visitor globe. Choose a country from the list to rotate the globe."></canvas>
-            <button type="button" id="spin">Pause rotation</button>
+        <section class="contact-map-placeholder" id="visitors" aria-labelledby="visitor-title">
+          <div class="contact-map-header">
+            <strong id="visitor-title">APRL Visitors (World Map)</strong>
+            <button class="contact-map-open-link" type="button" id="spin">Pause rotation</button>
           </div>
-          <div class="breakdown">
-            <small>UNIQUE VISITORS</small>
-            <h2>APRL around the world</h2>
-            <p id="totals" aria-live="polite">Loading visitors…</p>
-            <div id="countries"></div>
-            <p class="hint">Drag the globe or select a country. Each browser profile counts once. We store a random ID in your browser and its hash separately from country totals. Locations are approximate.</p>
+          <div class="visitors">
+            <div class="earth">
+              <canvas width="900" height="900" aria-label="Visitor globe. Choose a country from the list to rotate the globe."></canvas>
+            </div>
+            <div class="breakdown">
+              <p id="totals" aria-live="polite">Loading visitors…</p>
+              <div id="countries"></div>
+              <p class="hint">Drag the globe or select a country to explore.</p>
+              <details>
+                <summary>How we count visitors</summary>
+                Each browser profile counts once. We store a random ID in your browser and its hash separately from country totals. Locations are approximate.
+              </details>
+            </div>
           </div>
         </section>
       </section>
