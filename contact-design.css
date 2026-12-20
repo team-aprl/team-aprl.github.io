@@ -36,7 +36,7 @@ body.theme-dark .contact-page .contact-copy-address:focus-visible { background: 
   height: auto;
   margin: auto;
   cursor: grab;
-  touch-action: pan-y;
+  touch-action: none;
 }
 .earth canvas:active { cursor: grabbing; }
 .breakdown { padding: 16px 6%; min-width: 0; }

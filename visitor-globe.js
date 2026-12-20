@@ -12,7 +12,7 @@
     return sea;
   }
   const sea=ocean(1);
-  let world, points, rows, markers, zoom=1, lon=115, lat=23, active, drag, timer, visible;
+  let world, points, rows, markers, zoom=1, lon=115, lat=23, active, timer, visible;
   let spinning = !matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function shape(data,fill,stroke) {
@@ -126,34 +126,54 @@
     const tilt=Math.atan2(Math.sin(phi),Math.cos(phi)*Math.cos(delta))-Math.atan2(y,z);
     lat=Math.max(-90,Math.min(90,tilt/rad));
   }
+  const pointers=new Map();
+  const clampZoom=value=>Math.max(1,Math.min(64,value));
+  let gesture;
+  function contacts() {
+    const [a,b]=pointers.values();
+    if(!b) return {center:a};
+    return {center:[(a[0]+b[0])/2,(a[1]+b[1])/2],
+      distance:Math.max(1,Math.hypot(a[0]-b[0],a[1]-b[1]))};
+  }
+  // Re-anchor when switching between a drag and a pinch.
+  function beginGesture() {
+    const {center,distance}=contacts();
+    gesture={anchor:projection.invert(center),distance,zoom};
+  }
   canvas.addEventListener("wheel",e=>{
     const pos=pointer(e);
     if(!onGlobe(pos) || !e.deltaY || e.ctrlKey || e.metaKey) return;
     e.preventDefault();
     const pixels=e.deltaY*(e.deltaMode===1 ? 16 : e.deltaMode===2 ? canvas.clientHeight : 1);
-    const next=Math.max(1,Math.min(64,zoom*Math.exp(-pixels*.0025)));
+    const next=clampZoom(zoom*Math.exp(-pixels*.0025));
     if(next===zoom) return;
     rotate(false);
     const anchor=projection.invert(pos);
     zoom=next;
     follow(anchor,pos);
     draw();
-    if(drag) drag.anchor=projection.invert(pos);
+    if(pointers.size) beginGesture();
   },{passive:false});
   canvas.onpointerdown=e=>{
     const pos=pointer(e);
-    if(e.button!==0 || drag || !onGlobe(pos)) return;
+    if(e.button!==0 || pointers.size>=2 || (!pointers.size && !onGlobe(pos))) return;
     canvas.setPointerCapture(e.pointerId);
-    drag={id:e.pointerId,anchor:projection.invert(pos)};
+    pointers.set(e.pointerId,pos);
+    beginGesture();
     rotate(false);
     select(null);
   };
   canvas.onpointermove=e=>{
-    if(drag?.id!==e.pointerId) return;
-    follow(drag.anchor,pointer(e));
+    if(!pointers.has(e.pointerId)) return;
+    pointers.set(e.pointerId,pointer(e));
+    const {center,distance}=contacts();
+    if(distance) zoom=clampZoom(gesture.zoom*distance/gesture.distance);
+    follow(gesture.anchor,center);
     draw();
   };
-  canvas.onlostpointercapture=e=>{if(drag?.id===e.pointerId) drag=null;};
+  canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{
+    if(pointers.delete(e.pointerId) && pointers.size) beginGesture();
+  };
   new IntersectionObserver(([entry])=>{
     visible=entry.isIntersecting;
     rotate(spinning);
