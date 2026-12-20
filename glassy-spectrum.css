@@ -725,16 +725,32 @@ body.home-brand .home-page .home-hero {
   max-width: none;
 }
 
-body .home-page .home-bullet-badge {
+.home-page .home-hero-points > li {
+  display: grid;
+  grid-template-columns: minmax(5.75rem, max-content) minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: start;
+}
+
+.home-page .home-hero-point-text {
+  min-width: 0;
+}
+
+body .home-page .home-bullet-badge,
+body .home-page .home-vision-label {
   display: inline-flex;
   align-items: center;
-  margin: 0 8px 0 0;
+  justify-content: center;
+  width: 100%;
+  margin: 2px 0 0;
   padding: 2px 10px;
   border-radius: 999px;
   font-size: 0.74rem;
   font-weight: 700;
   line-height: 1.45;
-  vertical-align: 1px;
+  vertical-align: baseline;
+  white-space: nowrap;
+  box-sizing: border-box;
 }
 
 body .home-page .home-lab-label {
@@ -747,7 +763,6 @@ body .home-page .home-vision-label {
   background: var(--aprl-orange-soft);
   border: 1px solid rgba(255, 122, 26, 0.28);
   color: #c95300;
-  margin-right: 8px;
 }
 
 .home-page .home-hero-cta {
@@ -857,6 +872,18 @@ body .home-page .home-recruiting {
   body.home-brand .home-page .home-hero {
     padding: 24px 20px;
     border-radius: 20px;
+  }
+
+  .home-page .home-hero-points > li {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 6px;
+  }
+
+  body .home-page .home-bullet-badge,
+  body .home-page .home-vision-label {
+    width: fit-content;
+    justify-self: start;
+    margin-top: 0;
   }
 
   .home-page .home-photo-track > a {
