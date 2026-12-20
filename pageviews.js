@@ -1,7 +1,7 @@
 (() => {
-  const api = "https://aprl-pageviews.gskim-webbooks-gateway.workers.dev/api/visitors";
+  const api = "https://aprl-pageviews.gskim-webbooks-gateway.workers.dev/api/visitors/v2";
   const options = { credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store" };
-  const key = "aprl.browser.v1";
+  const key = "aprl.browser.v2";
   const read = () => fetch(api, options).then(r => r.ok ? r.json() : null).catch(() => null);
 
   async function record() {

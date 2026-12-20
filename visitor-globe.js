@@ -8,7 +8,7 @@
   sea.addColorStop(0,"#265587");
   sea.addColorStop(.88,"#112c51");
   sea.addColorStop(1,"#295785");
-  let world, points, rows, lon=115, lat=23, active, drag, timer, visible;
+  let world, points, rows, markers, zoom=1, lon=115, lat=23, active, drag, timer, visible;
   let spinning = !matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function shape(data,fill,stroke) {
@@ -19,7 +19,7 @@
     ctx.stroke();
   }
   function draw() {
-    projection.rotate([-lon,-lat]);
+    projection.scale(400*zoom).rotate([-lon,-lat]);
     ctx.clearRect(0,0,900,900);
     ctx.shadowBlur=34;
     ctx.shadowColor="#53b5ff88";
@@ -28,11 +28,10 @@
     shape(grid,null,"#a2d4ff32");
     shape(world,"#49759a","#234769");
     for(const row of rows) if(row.country) shape(row.country,row.id===active?"#83dbdd":"#6198bc","#24496e");
-    for(const row of rows) {
-      if(!row.point || g.geoDistance(row.point,[lon,lat])>Math.PI/2) continue;
-      const [x,y]=projection(row.point);
-      const r=5+10*Math.sqrt(row.count/rows[0].count);
-      for(const [radius,color] of [[r+9,"#45ffdb55"],[r,"#49e6c7"],[r*.52,"white"]]) {
+    for(const point of markers) {
+      if(g.geoDistance(point,[lon,lat])>Math.PI/2) continue;
+      const [x,y]=projection(point);
+      for(const [radius,color] of [[12,"#45ffdb55"],[7,"#49e6c7"],[3.5,"white"]]) {
         ctx.beginPath();
         ctx.arc(x,y,radius,0,2*Math.PI);
         ctx.fillStyle=color;
@@ -53,7 +52,9 @@
   }
   const names = new Intl.DisplayNames(["en"], {type:"region"});
   async function refresh(result) {
-    const data = await result;
+    const payload = await result;
+    const data = payload?.countries ?? payload;
+    markers = payload?.markers ?? [];
     if(!data) throw Error();
     rows=Object.entries(data).map(([id,count])=>{
       const [numeric,x,y]=points[id] || [];
@@ -79,6 +80,14 @@
       button.onclick=()=>{
         rotate(false);
         [lon,lat]=row.point;
+        // Fit the selected country in the canvas, including small countries.
+        let extent=0;
+        function measure(coords) {
+          if(typeof coords[0]==="number") extent=Math.max(extent,g.geoDistance(row.point,coords));
+          else coords.forEach(measure);
+        }
+        if(row.country) measure(row.country.geometry.coordinates);
+        zoom=extent ? Math.min(20,1/Math.sin(Math.min(extent,Math.PI/2))) : 6;
         select(row.id);
       };
       list.append(button);
@@ -96,7 +105,7 @@
     return;
   }
   window.addEventListener("focus",()=>refresh(window.aprlViews.read()).catch(()=>{}));
-  spin.onclick=()=>{select(null); rotate(!spinning);};
+  spin.onclick=()=>{zoom=1; select(null); rotate(!spinning);};
   canvas.onpointerdown=e=>{
     canvas.setPointerCapture(e.pointerId);
     drag=[e.clientX,e.clientY,lon,lat];
@@ -105,8 +114,8 @@
   };
   canvas.onpointermove=e=>{
     if(!drag) return;
-    lon=drag[2]-(e.clientX-drag[0])*150/canvas.clientWidth;
-    lat=Math.max(-85,Math.min(85,drag[3]+(e.clientY-drag[1])*150/canvas.clientWidth));
+    lon=drag[2]-(e.clientX-drag[0])*150/(zoom*canvas.clientWidth);
+    lat=Math.max(-85,Math.min(85,drag[3]+(e.clientY-drag[1])*150/(zoom*canvas.clientWidth)));
     draw();
   };
   canvas.onlostpointercapture=()=>{drag=null;};
