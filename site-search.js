@@ -17,7 +17,7 @@
     { title: "Teaching", url: "teaching.html" },
     { title: "Contact", url: "contact.html" },
     { title: "Joining APRL", url: "joining-aprl.html" },
-    { title: "Similar Labs", url: "aprl-similar-labs.html" },
+    { title: "Related Research Labs", url: "aprl-similar-labs.html" },
   ];
 
   let indexPromise;
