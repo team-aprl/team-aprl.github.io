@@ -670,7 +670,7 @@ body :is(
   border: 1px solid transparent !important;
 }
 .news-tag.tag-publication { background: var(--aprl-blue-soft, #eaf3ff) !important; color: #1261cb !important; border-color: rgba(30, 124, 248, 0.24) !important; }
-.news-tag.tag-funding { background: var(--aprl-orange-soft, #fff2e8) !important; color: #c95300 !important; border-color: rgba(255, 122, 26, 0.28) !important; }
+.news-tag.tag-funding { background: var(--tag-funding-bg) !important; color: var(--tag-funding-text) !important; border-color: var(--tag-funding-border) !important; }
 .news-tag.tag-award { background: var(--aprl-yellow-soft, #fff8df) !important; color: #8d6500 !important; border-color: rgba(255, 201, 60, 0.42) !important; }
 .news-tag.tag-people { background: #eef0ff !important; color: #4350c9 !important; border-color: rgba(91, 108, 249, 0.26) !important; }
 .news-tag.tag-service { background: #e8f6ff !important; color: #0c628d !important; border-color: rgba(14, 165, 233, 0.26) !important; }
@@ -1141,7 +1141,14 @@ body .news-page .news-filter-buttons button[data-news-filter].is-active {
   box-shadow: 0 3px 10px rgba(27, 34, 60, 0.16);
 }
 
-body .news-page .news-filter-buttons button[data-news-filter].is-active .news-tab-count {
+body .news-page .news-filter-buttons button[data-news-filter="funding"].is-active,
+body.theme-dark .news-page .news-filter-buttons button[data-news-filter="funding"].is-active {
+  background: #09683d;
+  color: #fff;
+}
+
+body .news-page .news-filter-buttons button[data-news-filter].is-active .news-tab-count,
+body.theme-dark .news-page .news-filter-buttons button[data-news-filter="funding"].is-active .news-tab-count {
   background: rgba(255, 255, 255, 0.18);
   color: #ffffff;
 }

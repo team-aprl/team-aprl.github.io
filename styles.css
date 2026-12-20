@@ -15,9 +15,9 @@
   --aprl-yellow: #f7c600;
   --aprl-coral: #f26a21;
   --aprl-pink: #ef3f72;
-  --tag-funding-text: #854d0e;
-  --tag-funding-bg: #fef3c7;
-  --tag-funding-border: #fde68a;
+  --tag-funding-text: #09683d;
+  --tag-funding-bg: #e6f8ed;
+  --tag-funding-border: #a6e2bd;
   --tag-publication-text: #075985;
   --tag-publication-bg: #e0f2fe;
   --tag-publication-border: #bae6fd;
@@ -82,9 +82,9 @@ body.theme-dark {
   --header-accent: #71d6ff;
   --header-mid: #d8e6f2;
   --header-start: #eff6fb;
-  --tag-funding-text: #fde68a;
-  --tag-funding-bg: #451a03;
-  --tag-funding-border: #92400e;
+  --tag-funding-text: #a7f3c7;
+  --tag-funding-bg: #0b3825;
+  --tag-funding-border: #238455;
   --tag-publication-text: #bae6fd;
   --tag-publication-bg: #082f49;
   --tag-publication-border: #0369a1;
@@ -3797,12 +3797,6 @@ h1 {
   border-color: var(--link);
 }
 
-.news-filter-buttons button[data-news-filter="funding"].is-active {
-  color: #854d0e;
-  background: #fef3c7;
-  border-color: #facc15;
-}
-
 .news-filter-buttons button[data-news-filter="publication"].is-active {
   color: #075985;
   background: #e0f2fe;
@@ -4132,6 +4126,8 @@ h1 {
   border: 1px solid transparent;
 }
 
+.news-filter-buttons button[data-news-filter="funding"].is-active,
+body.theme-dark .news-filter-buttons button[data-news-filter="funding"].is-active,
 .tag-funding {
   color: var(--tag-funding-text);
   background: var(--tag-funding-bg);
@@ -6399,12 +6395,6 @@ body.theme-dark .publication-filter-panel button[data-filter-group="type"][data-
   color: #fff;
   background: var(--type-workshop-active);
   border-color: var(--type-workshop-active);
-}
-
-body.theme-dark .news-filter-buttons button[data-news-filter="funding"].is-active {
-  color: #854d0e;
-  background: #fef3c7;
-  border-color: #facc15;
 }
 
 body.theme-dark .news-filter-buttons button[data-news-filter="publication"].is-active {
