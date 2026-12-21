@@ -92,6 +92,11 @@ body.theme-dark .gallery-section .gallery-year-tabs button.is-active .gallery-ta
 .gallery-section .gallery-year-group[hidden] { display: none; }
 .gallery-section .gallery-year-group + .gallery-year-group { margin-top: 30px; }
 .gallery-section .gallery-year-group.is-first-visible { margin-top: 0; }
+.gallery-section .gallery-empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--muted);
+}
 .gallery-section .gallery-year-heading { color: var(--text); font-size: 1.35rem; font-weight: 650; letter-spacing: -.025em; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
 body .gallery-section .gallery-grid figure {
   background: var(--paper);
@@ -151,6 +156,10 @@ body .gallery-section .gallery-caption-text { color: var(--text); font-size: .88
   z-index: 2;
 }
 @media (max-width: 600px) {
+  body .gallery-section .gallery-year-tabs button[data-gallery-year-tab] {
+    gap: 4px;
+    padding-inline: 7px;
+  }
   .gallery-image-lightbox .image-carousel-stage img {
     max-height: calc(100vh - 160px);
     max-height: calc(100dvh - 160px);

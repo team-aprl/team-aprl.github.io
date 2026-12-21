@@ -47,7 +47,14 @@
   const yearGroups = Array.from(document.querySelectorAll(".gallery-year-group")).map((group) => {
     const heading = group.querySelector(".gallery-year-heading");
     const year = (group.dataset.galleryYear || (heading ? heading.textContent : "") || "").trim();
-    const count = group.querySelectorAll(".gallery-grid > figure").length;
+    const grid = group.querySelector(".gallery-grid");
+    const count = grid.querySelectorAll(":scope > figure").length;
+    if (count === 0) {
+      const note = document.createElement("p");
+      note.className = "gallery-empty";
+      note.textContent = `No photos from ${year} yet.`;
+      grid.appendChild(note);
+    }
     return { group, heading, year, count };
   }).filter((entry) => entry.year);
 
@@ -206,8 +213,9 @@
     const hashGroup = getHashTargetGroup();
     const urlYear = new URLSearchParams(window.location.search).get("year") || "all";
     const initialYear = hashGroup ? "all" : (validYears.has(urlYear) ? urlYear : "all");
-    yearGroups.forEach((entry, index) => {
-      const shouldExpand = index === 0 || entry === hashGroup;
+    const latestWithPhotos = yearGroups.find((entry) => entry.count > 0) || yearGroups[0];
+    yearGroups.forEach((entry) => {
+      const shouldExpand = entry === latestWithPhotos || entry === hashGroup;
       setYearCollapsed(entry, !shouldExpand);
     });
     applyYearFilter(initialYear, { updateUrl: false });

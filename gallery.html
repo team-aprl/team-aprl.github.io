@@ -6,7 +6,7 @@ lang: "en"
 extra_styles:
   - /gallery-design.css
 extra_scripts:
-  - "gallery-carousel.js?v=20261220-year-collapse"
+  - "gallery-carousel.js?v=20261222-gallery-2027"
 ---
 
 <main class="page">
@@ -21,11 +21,12 @@ extra_scripts:
         <div class="gallery-toolbar" aria-label="Gallery year filter">
           <div class="gallery-year-tabs" role="tablist" aria-label="Filter gallery by year">
             <button class="is-active" type="button" role="tab" data-gallery-year-tab="all" aria-selected="true"><span>All</span><span class="gallery-tab-count">23</span></button>
+            <button type="button" role="tab" data-gallery-year-tab="2027" aria-selected="false"><span>2027</span><span class="gallery-tab-count">0</span></button>
             <button type="button" role="tab" data-gallery-year-tab="2026" aria-selected="false"><span>2026</span><span class="gallery-tab-count">14</span></button>
             <button type="button" role="tab" data-gallery-year-tab="2025" aria-selected="false"><span>2025</span><span class="gallery-tab-count">9</span></button>
           </div>
           <div class="gallery-toolbar-right">
-            <p class="gallery-toolbar-meta" aria-live="polite">23 moments &middot; 2025–2026</p>
+            <p class="gallery-toolbar-meta" aria-live="polite">23 moments &middot; 2025–2027</p>
             <div class="gallery-collapse-actions" aria-label="Gallery year visibility controls">
               <button type="button" data-gallery-collapse-all>Collapse all</button>
               <button type="button" data-gallery-expand-all>Expand all</button>
@@ -33,7 +34,12 @@ extra_scripts:
           </div>
         </div>
 
-        <section class="gallery-year-group is-first-visible" data-gallery-year="2026" aria-labelledby="gallery-year-2026">
+        <section class="gallery-year-group is-first-visible" data-gallery-year="2027" aria-labelledby="gallery-year-2027">
+          <h2 id="gallery-year-2027" class="gallery-year-heading">2027</h2>
+          <div class="gallery-grid gallery-feature-grid"></div>
+        </section>
+
+        <section class="gallery-year-group" data-gallery-year="2026" aria-labelledby="gallery-year-2026">
           <h2 id="gallery-year-2026" class="gallery-year-heading">2026</h2>
           <div class="gallery-grid gallery-feature-grid">
           <figure id="year-end-party-2026">

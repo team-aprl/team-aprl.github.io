@@ -25,6 +25,10 @@ assets/gallery; WebP thumbnails and bounded lightbox previews are stored in
 assets/gallery/thumbs and assets/gallery/previews. Image generation and
 validation guidance is in skills/aprl-site-images/SKILL.md.
 
+The gallery opens the newest year with photos by default. The 2027 section
+remains selectable while empty. Add its first event as a figure in the
+2027 grid and update the static tab counts and total in `gallery.html`.
+
 The 2026 gallery includes a photo from the joint i-SAIRAS and iSpaRo conference
 in Cologne (November 3–6).
 
