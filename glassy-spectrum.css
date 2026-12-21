@@ -1067,7 +1067,7 @@ body .home-page .home-recruiting {
 /* Hide disabled placeholder social/CV icons to remove false affordance */
 .team-page .member-contact-links .member-home-link-placeholder,
 .team-page .member-contact-links .member-scholar-link-placeholder {
-  display: none !important;
+  filter: grayscale(1);
 }
 
 .team-page .member-contact-links :is(.member-email-link, .member-scholar-link, .member-home-link) {
