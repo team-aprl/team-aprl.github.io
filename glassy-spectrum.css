@@ -1064,7 +1064,7 @@ body .home-page .home-recruiting {
   background: linear-gradient(145deg, rgba(234, 243, 255, 0.9), rgba(255, 242, 232, 0.9));
 }
 
-/* Hide disabled placeholder social/CV icons to remove false affordance */
+/* Keep unavailable contact and CV icons visible in gray */
 .team-page .member-contact-links .member-home-link-placeholder,
 .team-page .member-contact-links .member-scholar-link-placeholder {
   filter: grayscale(1);
