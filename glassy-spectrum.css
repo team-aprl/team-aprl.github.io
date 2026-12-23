@@ -2148,6 +2148,44 @@ body .gallery-section .gallery-year-tabs button.is-active .gallery-tab-count {
 }
 
 /* Distinct static keyword tags vs clickable resource links */
+.joining-page .keyword-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 14px 0 18px;
+}
+
+.joining-page .keyword-group {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(244, 247, 253, 0.56);
+  border: 1px solid rgba(27, 34, 60, 0.07);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82);
+}
+
+.joining-page .keyword-group.keyword-group-engineering {
+  background: rgba(238, 246, 252, 0.62);
+  border-color: rgba(30, 124, 248, 0.14);
+}
+
+body .joining-page .keyword-group-label {
+  margin: 0 0 9px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--aprl-ink-subtle);
+  line-height: 1.2;
+}
+
+body .joining-page .keyword-group-engineering .keyword-group-label {
+  color: var(--aprl-brand-dark);
+}
+
+.joining-page .keyword-group .keyword-chip-list {
+  margin: 0;
+}
+
 body .joining-page .keyword-chip-list span {
   background: linear-gradient(135deg, rgba(234, 243, 255, 0.86), rgba(255, 242, 232, 0.72));
   color: #344162;
@@ -2158,6 +2196,12 @@ body .joining-page .keyword-chip-list span {
   padding: 4px 10px;
   cursor: default;
   box-shadow: none;
+}
+
+body .joining-page .keyword-group-engineering .keyword-chip-list span {
+  background: linear-gradient(135deg, rgba(224, 242, 254, 0.92), rgba(236, 253, 245, 0.84));
+  color: #1e3a5f;
+  border-color: rgba(30, 124, 248, 0.16);
 }
 
 body .joining-page .joining-links a {
