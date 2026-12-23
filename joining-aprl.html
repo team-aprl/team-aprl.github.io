@@ -2,7 +2,7 @@
 layout: default
 title: "Joining APRL | APRL"
 description: "Guide for students interested in joining APRL at DGIST."
-lang: "ko"
+lang: "en"
 extra_styles:
   - /joining-design.css
 ---
@@ -11,17 +11,17 @@ extra_styles:
       <section class="joining-page">
         <div class="publications-heading">
           <div>
-            <h1 class="joining-heading-title" data-text-ko="APRL 합류 가이드" data-text-en="A Guide to Joining APRL">APRL 합류 가이드</h1>
-            <p class="joining-subtitle" data-text-ko="연구실 및 석박사과정 진학문의 또는 관련분야 진로상담을 원하는 학생들을 위한 안내입니다." data-text-en="This guide is for students interested in joining APRL for graduate study or seeking career counseling in related fields.">연구실 및 석박사과정 진학문의 또는 관련분야 진로상담을 원하는 학생들을 위한 안내입니다.</p>
+            <h1 class="joining-heading-title" data-text-ko="APRL 합류 가이드" data-text-en="A Guide to Joining APRL">A Guide to Joining APRL</h1>
+            <p class="joining-subtitle" data-text-ko="연구실 및 석박사과정 진학문의 또는 관련분야 진로상담을 원하는 학생들을 위한 안내입니다." data-text-en="This guide is for students interested in joining APRL for graduate study or seeking career counseling in related fields.">This guide is for students interested in joining APRL for graduate study or seeking career counseling in related fields.</p>
           </div>
         </div>
 
         <div class="joining-language-tabs language-control" role="tablist" aria-label="Guide language">
-          <button class="is-active" type="button" role="tab" aria-selected="true" aria-controls="joining-ko" data-joining-language="ko">한국어</button>
-          <button type="button" role="tab" aria-selected="false" aria-controls="joining-en" data-joining-language="en">EN</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="joining-ko" data-joining-language="ko">한국어</button>
+          <button class="is-active" type="button" role="tab" aria-selected="true" aria-controls="joining-en" data-joining-language="en">EN</button>
         </div>
 
-        <div id="joining-ko" class="joining-language-panel is-active" role="tabpanel">
+        <div id="joining-ko" class="joining-language-panel" role="tabpanel" hidden>
         <section class="joining-card">
           <h2>현재 모집 중인 포지션</h2>
           <ul>
@@ -150,7 +150,7 @@ extra_styles:
         </section>
         </div>
 
-        <div id="joining-en" class="joining-language-panel" role="tabpanel" hidden>
+        <div id="joining-en" class="joining-language-panel is-active" role="tabpanel">
         <section class="joining-card">
           <h2>Current Lab Openings</h2>
           <ul>
@@ -288,6 +288,7 @@ extra_styles:
       joiningTabButtons.forEach((button) => {
         button.addEventListener("click", () => {
           const language = button.dataset.joiningLanguage;
+          document.documentElement.lang = language;
           joiningTabButtons.forEach((tab) => {
             const active = tab.dataset.joiningLanguage === language;
             tab.classList.toggle("is-active", active);
