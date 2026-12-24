@@ -91,6 +91,30 @@ body.theme-dark #research .research-section-header h2 {
   text-align: right;
 }
 
+#research .research-questions {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: question;
+}
+#research .research-questions li {
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  gap: 10px;
+  margin: 0;
+  padding: 13px 0;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  line-height: 1.6;
+  text-wrap: pretty;
+  counter-increment: question;
+}
+#research .research-questions li::before {
+  content: "Q" counter(question);
+  color: var(--link);
+  font-weight: 650;
+}
+
 /* Inline links inside Research. */
 #research .research-reading-step a,
 #research .research-links a,
