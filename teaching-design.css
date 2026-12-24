@@ -1,4 +1,4 @@
-/* Teaching: full-width editorial layout, hairline accordions, and 2x2 open resources. */
+/* Teaching: full-width editorial layout, hairline accordions, and 3-column open resources. */
 #teaching {
   --link: var(--aprl-brand);
   --link-dark: var(--aprl-brand-dark);
@@ -335,10 +335,10 @@ body.theme-dark #teaching .teaching-row:hover {
   text-decoration: underline;
 }
 
-/* 02 · Balanced 2x2 clickable grid for Academic Materials. */
+/* 02 · 3-column clickable grid for Academic Materials. */
 #teaching .teaching-material-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 #teaching .teaching-material-card,
@@ -411,6 +411,11 @@ body.theme-dark #teaching .teaching-material-card:focus-visible {
 }
 
 /* Responsive layout. */
+@media (max-width: 960px) {
+  #teaching .teaching-material-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 @media (max-width: 760px) {
   #teaching .publications-heading,
   #teaching .teaching-section-header {
