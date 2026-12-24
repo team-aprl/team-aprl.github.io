@@ -62,11 +62,15 @@ extra_styles:
         <section class="contact-map-placeholder" id="visitors" aria-labelledby="visitor-title">
           <div class="contact-map-header">
             <strong id="visitor-title">APRL Visitors (World Map)</strong>
-            <button class="contact-map-open-link" type="button" id="spin">Pause rotation</button>
+            <div class="visitor-header-actions">
+              <button class="contact-map-open-link visitor-reset-btn" type="button" id="reset-globe">Reset view</button>
+              <button class="contact-map-open-link" type="button" id="spin">Pause rotation</button>
+            </div>
           </div>
           <div class="visitors">
             <div class="earth">
-              <canvas width="900" height="900" aria-label="Visitor globe. Choose a country from the list to rotate the globe."></canvas>
+              <div id="visitor-globe" class="earth-stage" role="img" aria-label="Visitor globe. Pinch or scroll to zoom, drag to explore, or choose a country from the list."></div>
+              <canvas class="earth-fallback" width="900" height="900" hidden aria-label="Visitor globe. Choose a country from the list to rotate the globe."></canvas>
             </div>
             <div class="breakdown">
               <p id="totals" aria-live="polite">Loading visitors…</p>
@@ -82,5 +86,6 @@ extra_styles:
         </section>
       </section>
     </main>
+    <script defer src="https://unpkg.com/globe.gl@2.35.1/dist/globe.gl.min.js"></script>
     <script defer src="/geo.min.js"></script>
-    <script defer src="/visitor-globe.js?v=pinch20261221"></script>
+    <script defer src="/visitor-globe.js?v=earth3d-20261224"></script>
