@@ -7,7 +7,8 @@ Published at: https://team-aprl.github.io
 
 In `publications.html`, prefer the published DOI. Place the DOI link after
 Bib in the action row with `target="_blank"` and `rel="noopener"`. Generated
-Bib buttons are inserted before this link. Keep page ranges in Info. For arXiv preprints, use
+Bib buttons are inserted before this link. Omit the Info row from
+publication cards. Keep existing citation details in BibTeX. For arXiv preprints, use
 the DataCite DOI in the BibTeX `doi` field. When only the preprint DOI is
 verified for a conference or workshop paper, label it "arXiv DOI" in
 the BibTeX `note` field. Keep explicit `data-bibtex` entries aligned with the page and
