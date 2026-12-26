@@ -267,6 +267,61 @@ body.theme-dark #research .research-reading-details strong {
   font-size: .83rem;
 }
 
+/* 04 · Full-width v3.0 MTV convergence capstone inside the framework frame. */
+#research .research-reading-step-v3,
+body.theme-dark #research .research-reading-step-v3 {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 18px 34px;
+  align-items: center;
+  padding: 24px 26px;
+  border-left: 0;
+  border-top: 1px solid var(--light-line);
+  background: linear-gradient(125deg, color-mix(in srgb, var(--aprl-brand) 6%, var(--research-card)) 0%, var(--research-surface) 100%);
+  position: relative;
+}
+body.theme-dark #research .research-reading-step-v3 {
+  background: linear-gradient(125deg, color-mix(in srgb, var(--aprl-brand-on-dark) 8%, var(--research-card)) 0%, var(--research-surface) 100%);
+}
+#research .research-reading-step-v3::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--aprl-spectrum-bar, var(--aprl-brand));
+}
+#research .research-reading-step-v3 h3,
+body.theme-dark #research .research-reading-step-v3 h3 {
+  min-height: 0;
+  font-size: 1.14rem;
+}
+#research .research-reading-step-v3 p,
+body.theme-dark #research .research-reading-step-v3 p {
+  margin: 9px 0 14px;
+}
+#research .research-reading-step-v3 .research-reading-details {
+  margin: 0;
+}
+#research .research-v3-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--aprl-brand);
+  color: #fff;
+  font-size: .64rem;
+  font-weight: 750;
+  letter-spacing: .06em;
+  vertical-align: middle;
+}
+body.theme-dark #research .research-v3-badge {
+  background: var(--aprl-brand-on-dark);
+  color: #0c141f;
+}
+
 /* 02 · Borderless 2-column pillars + 2-column guiding questions callout. */
 #research .research-interest-panel,
 body.theme-dark #research .research-interest-panel {
@@ -712,6 +767,11 @@ body.theme-dark #research .research-method-card p {
   #research .research-reading-step h3,
   body.theme-dark #research .research-reading-step h3 {
     min-height: 0;
+  }
+  #research .research-reading-step-v3,
+  body.theme-dark #research .research-reading-step-v3 {
+    grid-template-columns: 1fr;
+    gap: 14px;
   }
 }
 @media (max-width: 780px) {
