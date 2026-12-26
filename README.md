@@ -5,6 +5,12 @@ Department of Robotics and Mechatronics Engineering, DGIST.
 
 Published at: https://team-aprl.github.io
 
+In `publications.html`, prefer the published DOI. For arXiv preprints, use
+the DataCite DOI in the BibTeX `doi` field. When only the preprint DOI is
+verified for a conference or workshop paper, label it "arXiv DOI" and put
+it in `note`. Keep explicit `data-bibtex` entries aligned with the page and
+check the exported .bib file after edits.
+
 The shared header's city scenery turns its streetlights on in dark mode and off
 in light mode. Lamp lighting follows the theme and scenery switches automatically.
 The garden scenery also shows subtle stars in dark mode, away from the header text.
