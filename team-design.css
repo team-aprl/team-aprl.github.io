@@ -38,6 +38,8 @@ body .team-page .team-member-card {
   border-radius: 10px;
   box-shadow: none;
 }
+/* Crop the white strip above Hyoseok's portrait inside the rounded frame. */
+#team-member-hyoseok-ju .team-member-photo { object-position: center center; }
 .team-page .team-member-card h3 a { color: var(--link); font-weight: 600; }
 .team-page .team-member-card h3 { font-weight: 600; }
 body .team-page .team-members-section > h2,
