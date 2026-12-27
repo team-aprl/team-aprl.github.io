@@ -4,6 +4,12 @@ const publicationFilters = { ...defaultPublicationFilters, type: [...defaultPubl
 const publicationCards = Array.from(document.querySelectorAll(".publication-card"));
 const publicationCount = document.querySelector("#publication-count");
 const publicationFilterTotal = document.querySelector(".publication-filter-total");
+// Keep venues available when only the current filters yield zero matches.
+const publishedVenues = new Set(publicationCards.map(card => card.dataset.venue));
+document.querySelectorAll('[data-filter-group="venue"]').forEach(button => {
+  if (publishedVenues.has(button.dataset.filterValue)) button.hidden = false;
+  else button.remove();
+});
 const filterButtons = Array.from(document.querySelectorAll("[data-filter-group]"));
 const yearRangeSelects = Array.from(document.querySelectorAll("[data-year-range]"));
 let publicationCopyTooltipTimer;

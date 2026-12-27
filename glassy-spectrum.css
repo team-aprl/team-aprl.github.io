@@ -1371,7 +1371,7 @@ body.theme-dark #research .research-question-list {
 
 #publications .pub-year-strip button,
 #publications .pub-chip-row button,
-#publications .publication-advanced-facets .facet-buttons button {
+#publications .publication-advanced-facets .facet-buttons button:where(:not([hidden])) {
   display: inline-flex;
   align-items: center;
   border-radius: 999px;

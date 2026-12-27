@@ -35,6 +35,8 @@ The test blocks third-party requests. Check the live visitor map separately.
 ## Content guidelines
 
 Keep the year range and venue filters visible on desktop and mobile.
+Venue buttons follow their HTML order. Only venues with at least one paper
+in the full list appear. Use `data-venue="cvpr"` for CVPR papers.
 
 In `publications.html`, prefer the published DOI. Place the DOI link after
 Bib in the action row with `target="_blank"` and `rel="noopener"`. Generated
