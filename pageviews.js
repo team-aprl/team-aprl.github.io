@@ -27,7 +27,6 @@
     }
   }
   const ready = register();
-  if (location.pathname === "/contact.html") {
-    window.aprlViews = { initial: ready.then(read), read };
-  }
+  // Contact can open without a document load. Only read totals when the globe starts.
+  window.aprlViews = { get initial() { return ready.then(read); }, read };
 })();

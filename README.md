@@ -5,6 +5,35 @@ Department of Robotics and Mechatronics Engineering, DGIST.
 
 Published at: https://team-aprl.github.io
 
+## Primary navigation
+
+Each URL is a standalone Jekyll page. After the first render, the shared
+[navigation script](_includes/navigation.js) fetches up to three menu documents
+at a time at low priority. The ten other pages together cost about 100 KB
+compressed when starting at Contact. Templates keep images, videos and maps
+inactive. Browsers reporting Save-Data or 2G skip this step.
+
+For ten minutes, plain menu clicks on ready pages from the same build can reuse
+the header and footer. Cache misses, modified clicks and links outside the
+primary menu use normal browser navigation. Leaving an active globe or an open
+lightbox also uses a full page load. The visitor globe starts on scroll into view.
+
+Keep page-specific styles in `extra_styles` and put page scripts in
+`extra_scripts` as local, repository-relative paths without query strings.
+[site.js](site.js) bundles each script once and runs it when its page opens.
+Use the provided `signal` for global listeners and fetches, and stop timers and
+observers on abort. Keep script tags outside the main content. The layout
+places page styles between [site-base.css](site-base.css) and
+[site-theme.css](site-theme.css) to preserve the cascade.
+
+Run `bundle exec jekyll build --safe` and `node --check _site/site.js`.
+With Google Chrome and Playwright for Python installed,
+`python _tests/navigation.py` runs two desktop and touch tours against the
+local build, including the language controls, gallery, video grid and history.
+The test blocks third-party requests. Check the live visitor map separately.
+
+## Content guidelines
+
 In `publications.html`, prefer the published DOI. Place the DOI link after
 Bib in the action row with `target="_blank"` and `rel="noopener"`. Generated
 Bib buttons are inserted before this link. Omit the Info row from

@@ -40,7 +40,8 @@ body .home-page .home-framework-overview-link { padding: 0; background: none; bo
 .home-page .home-video-scroll { max-height: none; overflow: visible; padding-right: 0; }
 .home-page .home-video-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .home-page .home-video-grid iframe { width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--light-line); border-radius: 12px; box-shadow: var(--card-shadow); background: #0b1220; }
-.home-page .home-video-grid.is-collapsed iframe:nth-child(n + 7) { display: none; }
+.home-page .home-video-grid .video-slot { width: 100%; aspect-ratio: 16 / 9; }
+.home-page .home-video-grid.is-collapsed > :nth-child(n + 7) { display: none; }
 .home-page .home-video-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-top: 24px; }
 .home-page .home-video-actions a,
 .home-page .home-video-actions button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 38px; padding: 0 20px; border-radius: 999px; font: inherit; font-weight: 600; font-size: .88rem; text-decoration: none; cursor: pointer; transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 140ms ease; }

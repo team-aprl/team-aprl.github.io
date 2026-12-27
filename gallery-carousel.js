@@ -28,7 +28,7 @@
 
   // A shared timer keeps every carousel on the same three-second cadence.
   if (advanceCarousels.length > 0) {
-    window.setInterval(() => {
+    const timer = window.setInterval(() => {
       if (document.hidden || document.body.classList.contains("lightbox-open")) return;
       advanceCarousels.forEach(({ carousel, advance }) => {
         const yearGroup = carousel.closest(".gallery-year-group");
@@ -36,6 +36,7 @@
         advance();
       });
     }, 3000);
+    signal.addEventListener("abort", () => clearInterval(timer));
   }
 
   // Year selector zone for filtering gallery sections while preserving deep links.
@@ -229,6 +230,6 @@
       if (targetGroup.group.classList.contains("is-collapsed")) {
         setYearCollapsed(targetGroup, false);
       }
-    });
+    }, { signal });
   }
 })();

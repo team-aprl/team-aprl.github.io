@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ page.lang | default: 'en' }}">
+<html data-build="{{ site.time | date: '%s' }}" lang="{{ page.lang | default: 'en' }}">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -7,32 +7,25 @@
     <meta name="description" content="{{ page.description }}" />
     <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/site/icons/aprl-avatar-32.png' | relative_url }}" />
     <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/site/icons/aprl-avatar-180.png' | relative_url }}" />
+    <script>{% include_relative brand-theme.js %}</script>
+    <link rel="stylesheet" href="{{ '/site-base.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
+    <style id="page-style" data-scripts="{{ page.extra_scripts | join: ' ' }}" data-body="{{ page.body_class }}" data-lang="{{ page.lang | default: 'en' }}" data-build="{{ site.time | date: '%s' }}">
+      {% for stylesheet in page.extra_styles %}
+      {% assign local_path = stylesheet | remove_first: '/' %}
+      {% include_relative {{ local_path }} %}
+      {% endfor %}
+    </style>
+    <link rel="stylesheet" href="{{ '/site-theme.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-    <link rel="stylesheet" href="{{ '/brand-theme.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
-    <script src="{{ '/brand-theme.js?v=20261219-brand-singleton' | relative_url }}"></script>
-    <link rel="stylesheet" href="{{ '/styles.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
-    <link rel="stylesheet" href="{{ '/header-design.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
-    {% for stylesheet in page.extra_styles %}
-    <link rel="stylesheet" href="{{ stylesheet | relative_url }}?v={{ site.time | date: '%s' }}" />
-    {% endfor %}
-    <link rel="stylesheet" href="{{ '/site-refresh.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
-    <link rel="stylesheet" href="{{ '/glassy-spectrum.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
-    <script defer src="/pageviews.js?v=city20261221"></script>
+    <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" />
+    <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <script defer src="/pageviews.js?v=lazy20261227"></script>
+    <script defer src="{{ '/site.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   </head>
   <body{% if page.body_class %} class="{{ page.body_class }}"{% endif %}>
     {% include header.html %}
     {{ content }}
     {% include footer.html %}
-    {% for script in page.extra_scripts %}
-    <script src="{{ script | relative_url }}"></script>
-    {% endfor %}
-    <script src="{{ '/lightbox.js?v=20261002-gallery-large-preview' | relative_url }}"></script>
-    <script src="{{ '/header-stickiness.js?v=20261219-header-redesign' | relative_url }}"></script>
-    <script src="{{ '/nav-toggle.js?v=20261219-header-redesign' | relative_url }}"></script>
-    <script src="{{ '/contact-copy.js?v=20261219-contact-copy' | relative_url }}"></script>
-    <script src="{{ '/site-search.js?v=20260626' | relative_url }}"></script>
   </body>
 </html>

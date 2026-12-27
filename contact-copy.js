@@ -2,9 +2,6 @@
   if (window.__aprlContactCopyInit) return;
   window.__aprlContactCopyInit = true;
 
-  const addresses = document.querySelectorAll(".contact-copy-address");
-  if (!addresses.length) return;
-
   let toastEl = null;
   let hideTimer = null;
 
@@ -88,20 +85,20 @@
     }
   }
 
-  addresses.forEach((el) => {
-    el.addEventListener("click", (event) => {
-      const selected = window.getSelection ? window.getSelection().toString().trim() : "";
-      if (selected) return;
-      if (el.tagName === "A" && !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) {
-        event.preventDefault();
-      }
+  document.addEventListener("click", (event) => {
+    const el = event.target.closest(".contact-copy-address");
+    if (!el || window.getSelection()?.toString().trim()) return;
+    if (el.tagName === "A" && !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) {
+      event.preventDefault();
+    }
+    handleCopy(el, event);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    const el = event.target.closest(".contact-copy-address");
+    if (el && (event.key === "Enter" || event.key === " ")) {
+      event.preventDefault();
       handleCopy(el, event);
-    });
-    el.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        handleCopy(el, event);
-      }
-    });
+    }
   });
 })();

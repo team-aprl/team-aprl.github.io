@@ -59,13 +59,15 @@
     window.history.replaceState(null, "", `${window.location.pathname}${query ? "?" + query : ""}${window.location.hash}`);
   }
 
+  const monthFormat = new Intl.DateTimeFormat("en-US", {
+    month: "short", year: "numeric", timeZone: "UTC"
+  });
   function formatNewsDate(time, language) {
     const [year, month] = String(time.getAttribute("datetime") || "").split("-");
     if (!year || !month) return;
     time.textContent = language === "ko"
       ? `${year}년 ${Number(month)}월`
-      : new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric", timeZone: "UTC" })
-          .format(new Date(`${year}-${month}-01T00:00:00Z`));
+      : monthFormat.format(new Date(`${year}-${month}-01T00:00:00Z`));
   }
 
   function translateNewsItems(language) {
@@ -74,7 +76,8 @@
       if (!paragraph) return;
       if (!paragraph.dataset.newsHtmlEn) paragraph.dataset.newsHtmlEn = paragraph.innerHTML;
       const korean = translations[item.dataset.newsId];
-      paragraph.innerHTML = language === "ko" && korean ? korean : paragraph.dataset.newsHtmlEn;
+      const html = language === "ko" && korean ? korean : paragraph.dataset.newsHtmlEn;
+      if (paragraph.innerHTML !== html) paragraph.innerHTML = html;
       const time = item.querySelector("time[datetime]");
       if (time) formatNewsDate(time, language);
     });
@@ -117,6 +120,7 @@
       return currentLanguage;
     },
   };
+  signal.addEventListener("abort", () => { delete window.aprlNewsLanguage; });
   clearLegacyPreference();
   applyLanguage("en");
 })();

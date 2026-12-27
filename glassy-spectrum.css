@@ -620,9 +620,9 @@ body :is(
   #research .research-guiding-question,
   .datasets-section .dataset-card
 ) {
+  /* Keep the translucent fill over the static gradient. A separate blur per
+     card creates dozens of compositor layers on longer pages. */
   background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--glass-border);
   border-radius: 18px;
   box-shadow: var(--glass-shadow-sm), 0 0 0 1px var(--glass-outline);

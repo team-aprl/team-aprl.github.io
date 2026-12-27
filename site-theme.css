@@ -1,0 +1,20 @@
+---
+---
+{% include_relative site-refresh.css %}
+{% include_relative glassy-spectrum.css %}
+
+/* Defer layout for long lists while keeping anchors and find-in-page usable. */
+@media screen {
+  #publications .publication-card {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 190px;
+  }
+  .research-section .research-block {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 520px;
+  }
+  .news-page .news-list > li {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 65px;
+  }
+}

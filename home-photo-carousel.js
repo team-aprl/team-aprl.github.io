@@ -52,9 +52,10 @@
   carousel.addEventListener('mouseleave', start);
   carousel.addEventListener('focusin', stop);
   carousel.addEventListener('focusout', (event) => { if (!carousel.contains(event.relatedTarget)) start(); });
-  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
-  reducedMotion.addEventListener('change', start);
-  window.addEventListener('resize', position);
+  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start(), { signal });
+  reducedMotion.addEventListener('change', start, { signal });
+  window.addEventListener('resize', position, { signal });
+  signal.addEventListener('abort', stop);
   position();
   start();
 })();

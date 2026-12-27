@@ -7,10 +7,11 @@ body_class: home-brand
 extra_styles:
   - /home-design.css
 extra_scripts:
-  - /home-photo-carousel.js
-  - /home-video-scroll.js?v=20260822-boundary-handoff
-  - /news-language.js?v=20261220-rita-talk
-  - /news-award-carousel.js?v=20260830-icros
+  - _includes/pages/index.js
+  - home-photo-carousel.js
+  - home-video-scroll.js
+  - news-language.js
+  - news-award-carousel.js
 ---
 
 <main class="page home-page">
@@ -56,27 +57,6 @@ extra_scripts:
         <ol id="home-news-list" aria-live="polite"></ol>
       </section>
 
-      <script>
-        (() => {
-          const list = document.querySelector("#home-news-list");
-          if (!list) return;
-
-          fetch("news.html", { cache: "no-store" })
-            .then((response) => {
-              if (!response.ok) throw new Error(`HTTP ${response.status}`);
-              return response.text();
-            })
-            .then((html) => {
-              const doc = new DOMParser().parseFromString(html, "text/html");
-              const items = Array.from(doc.querySelectorAll("[data-home-reveal='true']")).slice(0, 10);
-              list.replaceChildren(...items.map((item) => item.cloneNode(true)));
-              window.aprlNewsLanguage?.applyCurrent();
-            })
-            .catch(() => {
-              list.innerHTML = '<li><p><a href="news.html">View all news</a></p></li>';
-            });
-        })();
-      </script>
 
       <section class="home-research-videos" aria-label="Latest research videos">
         <div class="home-section-heading"><h2>Latest Research Videos</h2></div>
@@ -102,16 +82,4 @@ extra_scripts:
           <a href="https://www.youtube.com/@APRL-DGIST" target="_blank" rel="noopener noreferrer">More on YouTube <span aria-hidden="true">→</span></a>
         </div>
       </section>
-      <script>
-        (() => {
-          const grid = document.querySelector("#home-video-grid");
-          const btn = document.querySelector(".home-video-toggle");
-          if (!grid || !btn) return;
-          btn.addEventListener("click", () => {
-            const expanded = !grid.classList.toggle("is-collapsed");
-            btn.setAttribute("aria-expanded", String(expanded));
-            btn.textContent = expanded ? "Show fewer videos" : "Show all 13 videos";
-          });
-        })();
-      </script>
     </main>

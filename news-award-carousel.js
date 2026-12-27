@@ -120,20 +120,24 @@
     if (!trigger) return;
     event.preventDefault();
     open(trigger);
-  });
+  }, { signal });
 
   document.addEventListener("keydown", (event) => {
     if (!modal?.classList.contains("is-open")) return;
     if (event.key === "Escape") close();
     if (event.key === "ArrowLeft") show(currentIndex - 1);
     if (event.key === "ArrowRight") show(currentIndex + 1);
-  });
+  }, { signal });
 
   window.addEventListener("aprl:news-language", () => {
     syncTriggers();
     updateLabels();
     if (modal?.classList.contains("is-open")) show(currentIndex);
-  });
+  }, { signal });
 
+  signal.addEventListener("abort", () => {
+    modal?.remove();
+    document.body.classList.remove("news-award-carousel-open");
+  });
   syncTriggers();
 })();
