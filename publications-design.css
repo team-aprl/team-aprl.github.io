@@ -1,4 +1,4 @@
-/* Publications: editorial monochrome-first filter toolbar, collapsible venue drawer, and crisp paper cards. */
+/* Publications: editorial monochrome-first filter toolbar, visible venue filters, and crisp paper cards. */
 #publications {
   --link: var(--aprl-brand);
   --link-dark: var(--aprl-brand-dark);
@@ -123,10 +123,6 @@ body.theme-dark #publications {
   padding-top: 8px;
   padding-bottom: 0;
   background: transparent;
-  border-radius: 0;
-}
-
-#publications .publication-filter-panel:has(.publication-advanced-facets:not([hidden])) .pub-toolbar-secondary {
   border-radius: 0;
   border-bottom: 1px solid var(--light-line);
 }
@@ -316,7 +312,7 @@ body.theme-dark #publications .pub-chip-row button.is-active {
   padding-bottom: 7px;
 }
 
-/* Right-side utilities: count, Venues drawer toggle, Default/All/Export */
+/* Right-side utilities: count, Default/All/Export */
 #publications .publication-filter-total {
   margin: 0;
   padding: 0 4px;
@@ -325,52 +321,6 @@ body.theme-dark #publications .pub-chip-row button.is-active {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-}
-
-#publications .pub-drawer-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  width: auto;
-  min-width: 0;
-  min-height: 27px;
-  padding: 3px 10px;
-  background: var(--surface-subtle, #f8fafc);
-  color: var(--text);
-  border: 1px solid transparent;
-  border-radius: 7px;
-  font-size: 0.77rem;
-  font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: border-color 130ms ease, background-color 130ms ease, color 130ms ease;
-}
-
-#publications .pub-drawer-toggle:hover,
-#publications .pub-drawer-toggle.is-open {
-  border-color: var(--light-line);
-  background: var(--pub-brand-soft);
-  color: var(--pub-brand-ink);
-}
-
-body.theme-dark #publications .pub-drawer-toggle:hover,
-body.theme-dark #publications .pub-drawer-toggle.is-open {
-  border-color: var(--aprl-brand-on-dark-border);
-  background: var(--aprl-brand-on-dark-soft);
-  color: #f8fafc;
-}
-
-#publications .pub-drawer-toggle.is-open .pub-drawer-caret {
-  transform: rotate(180deg);
-}
-
-#publications .pub-drawer-toggle .pub-drawer-caret {
-  display: inline-block;
-  min-width: 0;
-  width: auto;
-  font-size: 0.72rem;
-  transition: transform 160ms ease;
 }
 
 #publications .publication-filter-actions {
@@ -403,7 +353,7 @@ body.theme-dark #publications .pub-drawer-toggle.is-open {
   color: var(--link);
 }
 
-/* 3. Collapsible Venues & Year Range drawer */
+/* 3. Venues and year range */
 #publications .publication-advanced-facets {
   margin: 0;
   padding: 12px 14px 14px;
@@ -411,10 +361,6 @@ body.theme-dark #publications .pub-drawer-toggle.is-open {
   gap: 10px;
   background: var(--surface-subtle, #f8fafc);
   border-radius: 0 0 8px 8px;
-}
-
-#publications .publication-advanced-facets[hidden] {
-  display: none;
 }
 
 #publications .publication-advanced-facets .facet-row {

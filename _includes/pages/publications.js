@@ -39,7 +39,7 @@ function updatePublicationYears() { document.querySelectorAll(".publication-year
 function updateFilterButtons() { filterButtons.forEach((button) => { const group = button.dataset.filterGroup; const value = button.dataset.filterValue; const current = publicationFilters[group]; const active = Array.isArray(current) ? current.includes(value) : current === value; button.classList.toggle("is-active", active); }); }
 function updateFacetCounts() { filterButtons.forEach((button) => { const count = button.querySelector("b"); if (!count) return; const group = button.dataset.filterGroup; const value = button.dataset.filterValue; const nextFilters = { ...publicationFilters, [group]: value }; const visible = publicationCards.filter((card) => publicationMatchesWithFilters(card, nextFilters)).length; const total = publicationCards.filter((card) => filterMatches(card, group, value) && cardMatchesSearch(card)).length; count.innerHTML = `<span class="facet-count-current">${visible}</span><span class="facet-count-total">/${total}</span>`; }); }
 function setPublicationFilters(nextFilters) { Object.entries(nextFilters).forEach(([group, value]) => { publicationFilters[group] = Array.isArray(value) ? [...value] : value; }); publicationSearchQuery = ""; applyPublicationFilters(); syncYearRangeControls(); updatePublicationQuery(); }
-function applyPublicationFilters() { let visible = 0; publicationCards.forEach((card) => { const matches = publicationMatches(card); card.classList.toggle("is-hidden", !matches); if (matches) visible += 1; }); if (publicationCount) publicationCount.textContent = visible + " of " + publicationCards.length + " entries"; if (publicationFilterTotal) publicationFilterTotal.textContent = visible + " / " + publicationCards.length + " papers"; const mobileCount = document.querySelector("[data-mobile-pub-count]"); if (mobileCount) mobileCount.textContent = visible + " / " + publicationCards.length; updatePublicationYears(); updateFilterButtons(); updateFacetCounts(); }
+function applyPublicationFilters() { let visible = 0; publicationCards.forEach((card) => { const matches = publicationMatches(card); card.classList.toggle("is-hidden", !matches); if (matches) visible += 1; }); if (publicationCount) publicationCount.textContent = visible + " of " + publicationCards.length + " entries"; if (publicationFilterTotal) publicationFilterTotal.textContent = visible + " / " + publicationCards.length + " papers"; updatePublicationYears(); updateFilterButtons(); updateFacetCounts(); }
 function serializePublicationFilter(value) { return Array.isArray(value) ? value.join(",") : value; }
 function updatePublicationQuery() { const params = new URLSearchParams(); if (publicationFilters.region !== "international") params.set("region", publicationFilters.region); const defaultTypes = ["conference", "journal", "book", "preprint"]; const currentTypes = Array.isArray(publicationFilters.type) ? publicationFilters.type : publicationFilters.type === "all" ? ["all"] : [publicationFilters.type]; if (publicationFilters.type === "all" || currentTypes.length !== defaultTypes.length || currentTypes.some((value) => !defaultTypes.includes(value))) params.set("type", serializePublicationFilter(publicationFilters.type)); if (publicationFilters.aprl !== "all") params.set("aprl", publicationFilters.aprl); if (publicationFilters.year !== "all") params.set("year", serializePublicationFilter(publicationFilters.year)); if (publicationFilters.venue !== "all") params.set("venue", serializePublicationFilter(publicationFilters.venue)); if (publicationSearchQuery) params.set("q", publicationSearchQuery); const query = params.toString(); const nextUrl = `${window.location.pathname}${query ? "?" + query : ""}${window.location.hash}`; window.history.replaceState(null, "", nextUrl); }
 function availableValues(group) { return new Set(filterButtons.filter((button) => button.dataset.filterGroup === group).map((button) => button.dataset.filterValue)); }
@@ -104,20 +104,4 @@ yearRangeSelects.forEach((select) => { select.addEventListener("change", () => {
 addPublicationBibtexButtons(); attachPublicationBibtexButtons();
 document.querySelectorAll("[data-filter-preset]").forEach((button) => { button.addEventListener("click", () => { const preset = button.dataset.filterPreset; button.classList.add("is-pressed"); window.setTimeout(() => button.classList.remove("is-pressed"), 180); setPublicationFilters(preset === "all" ? { region: "all", type: "all", aprl: "all", year: "all", venue: "all" } : defaultPublicationFilters); }); });
 document.querySelector("[data-export-bib]")?.addEventListener("click", exportPublicationBibtexFile);
-const advancedDrawer = document.querySelector("#publication-advanced-facets");
-const advancedToggle = document.querySelector("[data-toggle-advanced-facets]");
-function setAdvancedFacetsOpen(open) {
-  if (!advancedDrawer || !advancedToggle) return;
-  advancedDrawer.hidden = !open;
-  advancedToggle.setAttribute("aria-expanded", String(open));
-  advancedToggle.classList.toggle("is-open", open);
-}
-advancedToggle?.addEventListener("click", () => setAdvancedFacetsOpen(advancedDrawer?.hidden));
-const mobileFilterToggle = document.querySelector("[data-toggle-mobile-pub-filters]");
-const filterPanelEl = document.querySelector("#publication-filter-panel");
-mobileFilterToggle?.addEventListener("click", () => {
-  const collapsed = filterPanelEl.classList.toggle("is-mobile-collapsed");
-  mobileFilterToggle.setAttribute("aria-expanded", String(!collapsed));
-});
 enhanceYearRangeSelects(); syncAprlBadges(); syncPublicationBadgeColors(); applyPublicationQueryFilters(); applyPublicationFilters(); syncYearRangeControls();
-if (publicationFilters.venue !== "all") setAdvancedFacetsOpen(true);

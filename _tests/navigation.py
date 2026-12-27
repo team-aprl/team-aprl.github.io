@@ -68,7 +68,10 @@ def exercise(browser, base, touch):
                 page.locator("[data-news-language=ko]").click()
                 expect(page.locator("main h1")).to_have_text("소식")
             elif path == "/publications.html":
-                expect(page.locator("[data-year-range-combobox]")).to_have_count(2)
+                expect(page.locator("#publication-advanced-facets")).to_be_visible()
+                expect(page.locator("[data-toggle-advanced-facets], [data-toggle-mobile-pub-filters]")).to_have_count(0)
+                expect(page.locator("[data-year-range-combobox]:visible")).to_have_count(2)
+                expect(page.locator('[data-filter-group="venue"][data-filter-value="icra"]')).to_be_visible()
                 expect(page.locator("[data-bibtex-ready=true]").first).to_be_attached()
     page.go_back()
     expect(page.locator("main h1").first).to_have_text("Contact")

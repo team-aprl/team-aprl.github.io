@@ -34,6 +34,8 @@ The test blocks third-party requests. Check the live visitor map separately.
 
 ## Content guidelines
 
+Keep the year range and venue filters visible on desktop and mobile.
+
 In `publications.html`, prefer the published DOI. Place the DOI link after
 Bib in the action row with `target="_blank"` and `rel="noopener"`. Generated
 Bib buttons are inserted before this link. Omit the Info row from
