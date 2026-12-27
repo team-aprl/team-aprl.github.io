@@ -73,6 +73,18 @@ def exercise(browser, base, touch):
                 expect(page.locator("[data-year-range-combobox]:visible")).to_have_count(2)
                 expect(page.locator('[data-filter-group="venue"][data-filter-value="icra"]')).to_be_visible()
                 expect(page.locator("[data-bibtex-ready=true]").first).to_be_attached()
+                ijrr = page.locator('[data-filter-group="venue"][data-filter-value="ijrr"]')
+                for selector in (None, '[data-filter-group="year"][data-filter-value="2026"]'):
+                    if selector:
+                        page.locator(selector).click()
+                    before = page.url
+                    visible = page.locator(".publication-card:not(.is-hidden) h3")
+                    titles = visible.all_text_contents()
+                    ijrr.click()
+                    expect(ijrr).to_have_class("is-active")
+                    ijrr.click()
+                    expect(page).to_have_url(before)
+                    assert visible.all_text_contents() == titles
     page.go_back()
     expect(page.locator("main h1").first).to_have_text("Contact")
     page.go_forward()
