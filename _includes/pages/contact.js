@@ -20,7 +20,7 @@ async function startGlobe() {
       loadScript("/geo.min.js"),
     ]);
     // The visitor script provides a 2D fallback if Globe.gl is unavailable.
-    await loadScript("/visitor-globe.js?v=earth3d-20261224");
+    await loadScript("/visitor-globe.js?v=earth3d-20261230");
   } catch {
     document.getElementById("totals").textContent = "Visitor totals temporarily unavailable.";
   }

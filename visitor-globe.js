@@ -18,6 +18,7 @@
   let rows = [];
   let markers = [];
   let active = null;
+  let dragged = null;
   let visible = true;
   let spinning = !matchMedia("(prefers-reduced-motion: reduce)").matches;
   let globe = null;
@@ -39,6 +40,57 @@
     if (!extent) return 0.55;
     // Map angular radius (radians) to a comfortable globe.gl camera altitude.
     return Math.max(0.32, Math.min(1.55, Math.sin(Math.min(extent, Math.PI / 2)) * 2.6 + 0.18));
+  }
+
+  // In longitude / sin(latitude) coordinates, equal areas represent equal
+  // surface areas. Scan each island separately so small islands still count.
+  function sampleTerritory({ type, coordinates }) {
+    const samples = [];
+    const rad = Math.PI / 180;
+    const resolution = 64;
+    for (const polygon of type === "Polygon" ? [coordinates] : coordinates) {
+      const rings = polygon.map(ring => ring.map(([x, lat]) => [x, Math.sin(lat * rad)]));
+      const xs = rings[0].map(p => p[0]);
+      const ys = rings[0].map(p => p[1]);
+      const bottom = Math.min(...ys);
+      const dy = (Math.max(...ys) - bottom) / resolution;
+      const dx = (Math.max(...xs) - Math.min(...xs)) / resolution;
+      if (!dx || !dy) continue;
+      for (let j = 0; j < resolution; j++) {
+        const y = bottom + (j + 0.5) * dy;
+        const lat = Math.asin(y) / rad;
+        const cuts = [];
+        for (const ring of rings) {
+          for (let i = 1; i < ring.length; i++) {
+            const [a, b] = ring[i - 1], [c, d] = ring[i];
+            if ((b > y) !== (d > y)) cuts.push(a + (c - a) * (y - b) / (d - b));
+          }
+        }
+        // Pair crossings across all rings to exclude holes.
+        cuts.sort((a, b) => a - b);
+        for (let i = 1; i < cuts.length; i += 2) {
+          const width = cuts[i] - cuts[i - 1];
+          const count = Math.ceil(width / dx);
+          for (let k = 0; k < count; k++) {
+            const lng = cuts[i - 1] + width * (k + 0.5) / count;
+            samples.push({ point: [lng, lat], weight: width * dy / count });
+          }
+        }
+      }
+    }
+    return samples;
+  }
+
+  function checkDraggedCountry(inView) {
+    const row = rows.find(r => r.id === active);
+    if (!row?.country) return;
+    row.samples ??= sampleTerritory(row.country.geometry);
+    let total = 0, inside = 0;
+    for (const sample of row.samples) {
+      total += sample.weight;
+      if (inView(sample)) inside += sample.weight;
+    }
+    if (total && inside <= total * 0.30) select(null);
   }
 
   function syncRotation() {
@@ -76,6 +128,7 @@
   }
 
   function select(id, { fly = false } = {}) {
+    dragged = null;
     active = id;
     for (const button of list.children) {
       button.setAttribute("aria-pressed", String(button.dataset.id === id));
@@ -169,24 +222,61 @@
       }
 
       // Pause auto-rotation when the user drags or zooms the globe.
-      let pointerDown = null;
+      const camera = g.camera();
+      const projected = camera.position.clone();
+      let frame = 0;
+      function checkView() {
+        frame = 0;
+        if (!dragged || dragged !== active || spinning) return;
+        camera.updateMatrixWorld();
+        checkDraggedCountry(sample => {
+          const [lng, lat] = sample.point;
+          sample.xyz ??= camera.position.clone().copy(g.getCoords(lat, lng));
+          const p = sample.xyz;
+          // A point behind the horizon can still project inside the rectangle.
+          if (p.dot(camera.position) < p.lengthSq()) return false;
+          projected.copy(p).project(camera);
+          return Math.abs(projected.x) <= 1 && Math.abs(projected.y) <= 1;
+        });
+      }
+      // Include inertial rotation after release, but ignore zoom and fly-to.
+      let stopTimer;
+      function trackDrag() {
+        if (!dragged) return;
+        if (!frame) frame = requestAnimationFrame(checkView);
+        clearTimeout(stopTimer);
+        stopTimer = setTimeout(() => { dragged = null; }, 120);
+      }
+      controls?.addEventListener("change", trackDrag);
+      const pointers = new Map();
       stage.addEventListener("pointerdown", (e) => {
-        pointerDown = [e.clientX, e.clientY];
+        dragged = null;
+        pointers.set(e.pointerId, [e.clientX, e.clientY]);
       });
       stage.addEventListener("pointermove", (e) => {
-        if (!pointerDown) return;
-        const dx = e.clientX - pointerDown[0];
-        const dy = e.clientY - pointerDown[1];
+        const start = pointers.get(e.pointerId);
+        if (!start) return;
+        if (pointers.size > 1) {
+          pointers.set(e.pointerId, [e.clientX, e.clientY]);
+          if (spinning) setSpinning(false);
+          return;
+        }
+        const dx = e.clientX - start[0];
+        const dy = e.clientY - start[1];
         if (dx * dx + dy * dy > 16) {
-          pointerDown = null;
-          setSpinning(false);
-          if (active) select(null);
+          if (spinning) setSpinning(false);
+          dragged = active;
+          trackDrag();
         }
       });
-      const clearPointer = () => { pointerDown = null; };
+      const clearPointer = e => {
+        pointers.delete(e.pointerId);
+      };
       stage.addEventListener("pointerup", clearPointer);
       stage.addEventListener("pointercancel", clearPointer);
+      stage.addEventListener("lostpointercapture", clearPointer);
       stage.addEventListener("wheel", () => {
+        dragged = null;
         setSpinning(false);
       }, { passive: true });
 
@@ -281,7 +371,7 @@
     }
     function beginGesture() {
       const { center, distance } = contacts();
-      gesture = { anchor: projection.invert(center), distance, zoom };
+      gesture = { start: center, anchor: projection.invert(center), distance, zoom };
     }
     fallbackCanvas.addEventListener("wheel", (e) => {
       const pos = pointer(e);
@@ -304,7 +394,6 @@
       pointers.set(e.pointerId, pos);
       beginGesture();
       setSpinning(false);
-      select(null);
     };
     fallbackCanvas.onpointermove = (e) => {
       if (!pointers.has(e.pointerId)) return;
@@ -313,6 +402,13 @@
       if (distance) zoom = clampZoom((gesture.zoom * distance) / gesture.distance);
       follow(gesture.anchor, center);
       draw();
+      if (active && !distance && Math.hypot(center[0] - gesture.start[0], center[1] - gesture.start[1]) > 4) {
+        checkDraggedCountry(({ point }) => {
+          if (geo.geoDistance(point, [lon, lat]) > Math.PI / 2) return false;
+          const [x, y] = projection(point);
+          return x >= 0 && x <= 900 && y >= 0 && y <= 900;
+        });
+      }
     };
     fallbackCanvas.onpointerup = fallbackCanvas.onpointercancel = fallbackCanvas.onlostpointercapture = (e) => {
       if (pointers.delete(e.pointerId) && pointers.size) beginGesture();
